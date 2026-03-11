@@ -1,0 +1,258 @@
+/**
+ * Job Auto-Apply — Google Apps Script
+ * =====================================================
+ * HOW TO USE:
+ * 1. Open your Google Sheet
+ * 2. Click Extensions → Apps Script
+ * 3. DELETE all existing code in the editor
+ * 4. PASTE this entire file
+ * 5. Click Save (Ctrl+S)
+ * 6. Click "Deploy" → "Manage deployments" → update your existing deployment
+ *    (or create a new one: Deploy → New deployment → Web app → Anyone → Deploy)
+ * 7. Copy the new web app URL → update your GOOGLE_SCRIPT_URL secret on GitHub
+ * 8. Back in the editor, run setupAllSheets() ONCE:
+ *    - Click the function dropdown (top bar) → select "setupAllSheets"
+ *    - Click the ▶ Run button
+ *    - This adds dropdowns + color coding to BOTH sheets instantly
+ * =====================================================
+ */
+
+// ── Sheet names ──────────────────────────────────────
+const SHEET_CAREER  = 'Company Portal';
+const SHEET_LINKEDIN = 'LinkedIn Jobs';
+const SHEET_HIRING  = 'Hiring Post';
+
+// ── Column positions (1-based) ───────────────────────
+// Job sheets:  A=Date  B=JobID  C=Title  D=Company  E=Location  F=Score  G=Keywords  H=Status  I=URL
+const JOB_STATUS_COL = 8;   // Column H
+const JOB_ID_COL     = 2;   // Column B
+
+// Hiring post sheet:  A=Date  B=Name  C=Location  D=Preview  E=URL  F=MessageSent  G=PostID
+const POST_MSG_COL   = 6;   // Column F
+const POST_ID_COL    = 7;   // Column G
+
+const JOB_HEADERS  = ['Date Found','Job ID','Title','Company','Location','Score','Keywords','Status','Job URL'];
+const POST_HEADERS = ['Date Found','Poster Name','Location','Post Preview','Post URL','Message Sent','Post ID'];
+
+const STATUS_OPTIONS = ['new', 'applied', 'skipped', 'pending_review'];
+
+// ── Main entry point ─────────────────────────────────
+function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents);
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    if (data.action === 'updateStatus')
+      return updateJobStatus(ss, data.job_id, data.status);
+
+    if (data.action === 'updateHiringPostStatus')
+      return updateHiringPostStatus(ss, data.post_id, data.message_sent);
+
+    if (data.jobs && data.jobs.length > 0)
+      return addJobs(ss, data.jobs, data.source || 'career');
+
+    if (data.hiringPosts && data.hiringPosts.length > 0)
+      return addHiringPosts(ss, data.hiringPosts);
+
+    return jsonResponse({ success: true });
+  } catch (err) {
+    return jsonResponse({ success: false, error: err.message });
+  }
+}
+
+// ── Add new jobs ─────────────────────────────────────
+function addJobs(ss, jobs, source) {
+  const sheetName = (source === 'career') ? SHEET_CAREER : SHEET_LINKEDIN;
+  const sheet = getOrCreateSheet(ss, sheetName, JOB_HEADERS);
+
+  // Build duplicate set
+  const existingIds = new Set();
+  const lastRow = sheet.getLastRow();
+  if (lastRow > 1) {
+    sheet.getRange(2, JOB_ID_COL, lastRow - 1, 1).getValues()
+      .forEach(r => existingIds.add(r[0]));
+  }
+
+  let added = 0, skipped = 0;
+  jobs.forEach(job => {
+    if (existingIds.has(job.job_id)) { skipped++; return; }
+    sheet.appendRow([
+      job.date_found  || new Date().toISOString().split('T')[0],
+      job.job_id      || '',
+      job.title       || '',
+      job.company     || '',
+      job.location    || '',
+      job.score       || 0,
+      job.matched_keywords || '',
+      job.status      || 'new',
+      job.job_url     || ''
+    ]);
+    existingIds.add(job.job_id);
+    added++;
+  });
+
+  // Re-apply dropdown to cover newly added rows
+  if (added > 0) applyStatusDropdown(sheet);
+
+  return jsonResponse({ success: true, added, skipped });
+}
+
+// ── Update job status ─────────────────────────────────
+function updateJobStatus(ss, jobId, status) {
+  for (const name of [SHEET_CAREER, SHEET_LINKEDIN]) {
+    const sheet = ss.getSheetByName(name);
+    if (!sheet) continue;
+    const lastRow = sheet.getLastRow();
+    if (lastRow < 2) continue;
+    const ids = sheet.getRange(2, JOB_ID_COL, lastRow - 1, 1).getValues();
+    for (let i = 0; i < ids.length; i++) {
+      if (ids[i][0] === jobId) {
+        sheet.getRange(i + 2, JOB_STATUS_COL).setValue(status);
+        return jsonResponse({ success: true, updated: true });
+      }
+    }
+  }
+  return jsonResponse({ success: true, updated: false });
+}
+
+// ── Add hiring posts ──────────────────────────────────
+function addHiringPosts(ss, posts) {
+  const sheet = getOrCreateSheet(ss, SHEET_HIRING, POST_HEADERS);
+  const existingIds = new Set();
+  const lastRow = sheet.getLastRow();
+  if (lastRow > 1) {
+    sheet.getRange(2, POST_ID_COL, lastRow - 1, 1).getValues()
+      .forEach(r => existingIds.add(r[0]));
+  }
+  let added = 0, skipped = 0;
+  posts.forEach(post => {
+    if (existingIds.has(post.post_id)) { skipped++; return; }
+    sheet.appendRow([
+      (post.date_found || new Date().toISOString()).split('T')[0],
+      post.poster_name    || '',
+      post.location       || '',
+      post.post_preview   || '',
+      post.post_url       || '',
+      post.message_sent   || 'No',
+      post.post_id        || ''
+    ]);
+    existingIds.add(post.post_id);
+    added++;
+  });
+  return jsonResponse({ success: true, added, skipped });
+}
+
+// ── Update hiring post status ─────────────────────────
+function updateHiringPostStatus(ss, postId, messageSent) {
+  const sheet = ss.getSheetByName(SHEET_HIRING);
+  if (!sheet) return jsonResponse({ success: false, updated: false });
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return jsonResponse({ success: true, updated: false });
+  const ids = sheet.getRange(2, POST_ID_COL, lastRow - 1, 1).getValues();
+  for (let i = 0; i < ids.length; i++) {
+    if (ids[i][0] === postId) {
+      sheet.getRange(i + 2, POST_MSG_COL).setValue(messageSent);
+      return jsonResponse({ success: true, updated: true });
+    }
+  }
+  return jsonResponse({ success: true, updated: false });
+}
+
+// ── Sheet setup helpers ───────────────────────────────
+function getOrCreateSheet(ss, name, headers) {
+  let sheet = ss.getSheetByName(name);
+  if (!sheet) {
+    sheet = ss.insertSheet(name);
+    const headerRange = sheet.getRange(1, 1, 1, headers.length);
+    headerRange.setValues([headers])
+               .setFontWeight('bold')
+               .setBackground('#4a86e8')
+               .setFontColor('#ffffff');
+    sheet.setFrozenRows(1);
+    if (name !== SHEET_HIRING) {
+      applyStatusDropdown(sheet);
+      applyStatusColors(sheet);
+    }
+  }
+  return sheet;
+}
+
+function applyStatusDropdown(sheet) {
+  const maxRows = 2000;
+  const range = sheet.getRange(2, JOB_STATUS_COL, maxRows, 1);
+  const rule = SpreadsheetApp.newDataValidation()
+    .requireValueInList(STATUS_OPTIONS, true)  // true = show dropdown arrow
+    .setAllowInvalid(true)                      // allow scraper to write "new" freely
+    .setHelpText('new = fresh | applied = you applied | skipped = not interested | pending_review = review later')
+    .build();
+  range.setDataValidation(rule);
+}
+
+function applyStatusColors(sheet) {
+  const maxRows = 2000;
+  const range = sheet.getRange(2, JOB_STATUS_COL, maxRows, 1);
+
+  const rules = [
+    // new → blue
+    SpreadsheetApp.newConditionalFormatRule()
+      .whenTextEqualTo('new')
+      .setBackground('#cfe2f3').setFontColor('#1c4587')
+      .setRanges([range]).build(),
+
+    // applied → green
+    SpreadsheetApp.newConditionalFormatRule()
+      .whenTextEqualTo('applied')
+      .setBackground('#b6d7a8').setFontColor('#274e13')
+      .setRanges([range]).build(),
+
+    // skipped → gray
+    SpreadsheetApp.newConditionalFormatRule()
+      .whenTextEqualTo('skipped')
+      .setBackground('#efefef').setFontColor('#999999')
+      .setRanges([range]).build(),
+
+    // pending_review → yellow
+    SpreadsheetApp.newConditionalFormatRule()
+      .whenTextEqualTo('pending_review')
+      .setBackground('#fff2cc').setFontColor('#7f6000')
+      .setRanges([range]).build(),
+  ];
+  sheet.setConditionalFormatRules(rules);
+}
+
+// ── Run this ONCE manually to set up existing sheets ──
+// Select "setupAllSheets" in the function dropdown → click ▶ Run
+function setupAllSheets() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  [SHEET_CAREER, SHEET_LINKEDIN].forEach(name => {
+    let sheet = ss.getSheetByName(name);
+    if (!sheet) {
+      getOrCreateSheet(ss, name, JOB_HEADERS);
+    } else {
+      applyStatusDropdown(sheet);
+      applyStatusColors(sheet);
+    }
+    SpreadsheetApp.flush();
+  });
+
+  if (!ss.getSheetByName(SHEET_HIRING)) {
+    getOrCreateSheet(ss, SHEET_HIRING, POST_HEADERS);
+  }
+
+  SpreadsheetApp.getUi().alert(
+    '✅ Done!\n\n' +
+    'Dropdowns added to:\n' +
+    '  • Company Portal → Status column\n' +
+    '  • LinkedIn Jobs → Status column\n\n' +
+    'Color coding:\n' +
+    '  🔵 new  🟢 applied  ⚫ skipped  🟡 pending_review'
+  );
+}
+
+// ── Utility ───────────────────────────────────────────
+function jsonResponse(data) {
+  return ContentService
+    .createTextOutput(JSON.stringify(data))
+    .setMimeType(ContentService.MimeType.JSON);
+}
