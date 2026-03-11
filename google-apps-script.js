@@ -23,7 +23,7 @@ const SHEET_LINKEDIN = 'LinkedIn Jobs';
 const SHEET_HIRING  = 'Hiring Post';
 
 // ── Column positions (1-based) ───────────────────────
-// Job sheets:  A=Date  B=JobID  C=Title  D=Company  E=Location  F=Score  G=Keywords  H=Status  I=URL
+// Job sheets:  A=Date  B=JobID  C=Title  D=Company  E=Location  F=Score  G=Keywords  H=Applied  I=URL
 const JOB_STATUS_COL = 8;   // Column H
 const JOB_ID_COL     = 2;   // Column B
 
@@ -31,7 +31,7 @@ const JOB_ID_COL     = 2;   // Column B
 const POST_MSG_COL   = 6;   // Column F
 const POST_ID_COL    = 7;   // Column G
 
-const JOB_HEADERS  = ['Date Found','Job ID','Title','Company','Location','Score','Keywords','Status','Job URL'];
+const JOB_HEADERS  = ['Date Found','Job ID','Title','Company','Location','Score','Keywords','Applied','Job URL'];
 const POST_HEADERS = ['Date Found','Poster Name','Location','Post Preview','Post URL','Message Sent','Post ID'];
 
 const STATUS_OPTIONS = ['New', 'Applied', 'Skip', 'Interview', 'Pending Review', 'Selected'];
@@ -109,7 +109,7 @@ function addJobs(ss, jobs, source) {
       job.location    || '',
       job.score       || 0,
       job.matched_keywords || '',
-      job.status      || 'new',
+      job.status      || 'New',
       job.job_url     || ''
     ]);
     existingIds.add(job.job_id);
@@ -208,7 +208,7 @@ function applyStatusDropdown(sheet) {
   const rule = SpreadsheetApp.newDataValidation()
     .requireValueInList(STATUS_OPTIONS, true)  // true = show dropdown arrow
     .setAllowInvalid(true)                      // allow scraper to write "new" freely
-    .setHelpText('new = fresh | applied = you applied | skipped = not interested | pending_review = review later')
+    .setHelpText('New = just scraped | Applied = you applied | Skip = not interested | Interview = got interview | Pending Review = review later | Selected = got offer')
     .build();
   range.setDataValidation(rule);
 }
@@ -280,8 +280,8 @@ function setupAllSheets() {
   SpreadsheetApp.getUi().alert(
     '✅ Done!\n\n' +
     'Dropdowns added to:\n' +
-    '  • Company Portal → Status column\n' +
-    '  • LinkedIn Jobs → Status column\n\n' +
+    '  • Company Portal → Applied column\n' +
+    '  • LinkedIn Jobs → Applied column\n\n' +
     'Color coding:\n' +
     '  🔵 New  🟢 Applied  ⚫ Skip  🟡 Interview  🟠 Pending Review  🟣 Selected'
   );
