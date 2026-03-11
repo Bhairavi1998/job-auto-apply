@@ -267,6 +267,8 @@ function setupAllSheets() {
     if (!sheet) {
       getOrCreateSheet(ss, name, JOB_HEADERS);
     } else {
+      // Rename the header cell from "Status" → "Applied"
+      sheet.getRange(1, JOB_STATUS_COL).setValue('Applied');
       applyStatusDropdown(sheet);
       applyStatusColors(sheet);
     }
