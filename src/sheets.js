@@ -29,7 +29,7 @@ function jobToRow(job) {
     location: job.location || '',
     score: job.score != null ? job.score : '',
     matched_keywords: keywords,
-    status: job.status || 'new',
+    status: job.status === 'new' ? 'New' : (job.status || 'New'),
     job_url: url,
   };
 }

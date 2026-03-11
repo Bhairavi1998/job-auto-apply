@@ -34,7 +34,7 @@ const POST_ID_COL    = 7;   // Column G
 const JOB_HEADERS  = ['Date Found','Job ID','Title','Company','Location','Score','Keywords','Status','Job URL'];
 const POST_HEADERS = ['Date Found','Poster Name','Location','Post Preview','Post URL','Message Sent','Post ID'];
 
-const STATUS_OPTIONS = ['new', 'applied', 'skipped', 'pending_review'];
+const STATUS_OPTIONS = ['New', 'Applied', 'Skip', 'Interview', 'Pending Review', 'Selected'];
 
 // ── GET: return all existing job_ids (used by scraper to skip duplicates) ────
 // Called at the start of each GitHub Actions scrape run
@@ -218,28 +218,40 @@ function applyStatusColors(sheet) {
   const range = sheet.getRange(2, JOB_STATUS_COL, maxRows, 1);
 
   const rules = [
-    // new → blue
+    // New → blue
     SpreadsheetApp.newConditionalFormatRule()
-      .whenTextEqualTo('new')
-      .setBackground('#cfe2f3').setFontColor('#1c4587')
+      .whenTextEqualTo('New')
+      .setBackground('#c9daf8').setFontColor('#1155cc')
       .setRanges([range]).build(),
 
-    // applied → green
+    // Applied → green
     SpreadsheetApp.newConditionalFormatRule()
-      .whenTextEqualTo('applied')
+      .whenTextEqualTo('Applied')
       .setBackground('#b6d7a8').setFontColor('#274e13')
       .setRanges([range]).build(),
 
-    // skipped → gray
+    // Skip → gray
     SpreadsheetApp.newConditionalFormatRule()
-      .whenTextEqualTo('skipped')
-      .setBackground('#efefef').setFontColor('#999999')
+      .whenTextEqualTo('Skip')
+      .setBackground('#efefef').setFontColor('#666666')
       .setRanges([range]).build(),
 
-    // pending_review → yellow
+    // Interview → yellow
     SpreadsheetApp.newConditionalFormatRule()
-      .whenTextEqualTo('pending_review')
+      .whenTextEqualTo('Interview')
       .setBackground('#fff2cc').setFontColor('#7f6000')
+      .setRanges([range]).build(),
+
+    // Pending Review → orange/salmon
+    SpreadsheetApp.newConditionalFormatRule()
+      .whenTextEqualTo('Pending Review')
+      .setBackground('#fce5cd').setFontColor('#b45f06')
+      .setRanges([range]).build(),
+
+    // Selected → lavender/purple
+    SpreadsheetApp.newConditionalFormatRule()
+      .whenTextEqualTo('Selected')
+      .setBackground('#d9d2e9').setFontColor('#4a235a')
       .setRanges([range]).build(),
   ];
   sheet.setConditionalFormatRules(rules);
@@ -271,7 +283,7 @@ function setupAllSheets() {
     '  • Company Portal → Status column\n' +
     '  • LinkedIn Jobs → Status column\n\n' +
     'Color coding:\n' +
-    '  🔵 new  🟢 applied  ⚫ skipped  🟡 pending_review'
+    '  🔵 New  🟢 Applied  ⚫ Skip  🟡 Interview  🟠 Pending Review  🟣 Selected'
   );
 }
 
