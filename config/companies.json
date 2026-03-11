@@ -44,168 +44,24 @@
     "careersUrl": "https://careers.rivian.com/careers-home/jobs"
   },
   {
-    "name": "Fantuan",
-    "careersUrl": "https://fantuan.ca/en/jobs/"
-  },
-  {
-    "name": "Agenus Inc",
-    "careersUrl": "https://www.agenusbio.com/join-us"
-  },
-  {
-    "name": "Crawford & Company",
-    "careersUrl": "https://fa-esau-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/crawco-jobs/jobs"
-  },
-  {
-    "name": "Tata Consultancy Services",
-    "careersUrl": "https://www.tcs.com/careers"
-  },
-  {
-    "name": "Gen Digital",
-    "careersUrl": "https://www.gendigital.com/us/en/careers/"
-  },
-  {
-    "name": "Enterprise Solution Partners",
-    "careersUrl": "https://www.enterprisesolutionpartners.com/careers"
-  },
-  {
-    "name": "Mastek Inc",
-    "careersUrl": "https://www.mastek.com/careers/"
-  },
-  {
-    "name": "Moxtra Inc",
-    "careersUrl": "https://www.moxtra.com/company/careers/"
-  },
-  {
     "name": "Broadcom",
     "careersUrl": "https://www.broadcom.com/company/careers"
-  },
-  {
-    "name": "Akkodis Inc",
-    "careersUrl": "https://www.akkodis.com/en/careers/"
-  },
-  {
-    "name": "AKQA Inc",
-    "careersUrl": "https://www.akqa.com/careers/"
-  },
-  {
-    "name": "Age of Learning Inc",
-    "careersUrl": "https://www.ageoflearning.com/careers/"
-  },
-  {
-    "name": "Ancestry",
-    "careersUrl": "https://www.ancestry.com/corporate/careers"
-  },
-  {
-    "name": "Appian Corporation",
-    "careersUrl": "https://careers.appian.com/"
-  },
-  {
-    "name": "Ascend Learning",
-    "careersUrl": "https://careers.ascendlearning.com/"
   },
   {
     "name": "Autodesk Inc",
     "careersUrl": "https://www.autodesk.com/careers"
   },
   {
-    "name": "Avantax Wealth Management",
-    "careersUrl": "https://avantax.com/careers"
-  },
-  {
-    "name": "Balsam Brands",
-    "careersUrl": "https://www.balsambrands.com/careers/"
-  },
-  {
-    "name": "Berkley Insurance Company",
-    "careersUrl": "https://www.berkley.com/careers"
-  },
-  {
-    "name": "Big Lots",
-    "careersUrl": "https://careers.biglots.com/"
-  },
-  {
-    "name": "Blue Yonder Inc",
-    "careersUrl": "https://blueyonder.com/careers"
-  },
-  {
-    "name": "Brambles USA",
-    "careersUrl": "https://www.brambles.com/careers"
-  },
-  {
-    "name": "FastSpring",
-    "careersUrl": "https://fastspring.com/company/careers/"
-  },
-  {
-    "name": "CA Fan Tuan Inc",
-    "careersUrl": "https://cafantuan.com/"
-  },
-  {
     "name": "CarGurus Inc",
     "careersUrl": "https://careers.cargurus.com/"
-  },
-  {
-    "name": "Cengage Learning",
-    "careersUrl": "https://www.cengagegroup.com/careers/"
-  },
-  {
-    "name": "Centene Management Company",
-    "careersUrl": "https://jobs.centene.com/"
   },
   {
     "name": "Cisco Systems Inc",
     "careersUrl": "https://jobs.cisco.com/"
   },
   {
-    "name": "Coding Dojo Inc",
-    "careersUrl": "https://www.codingdojo.com/careers"
-  },
-  {
-    "name": "Concentric Sky Inc",
-    "careersUrl": "https://www.concentricsky.com/careers"
-  },
-  {
-    "name": "Credit One Bank",
-    "careersUrl": "https://www.creditonebank.com/careers"
-  },
-  {
-    "name": "Critical Mass",
-    "careersUrl": "https://www.criticalmass.com/careers"
-  },
-  {
-    "name": "Crocs Inc",
-    "careersUrl": "https://careers.crocs.com/"
-  },
-  {
-    "name": "Data Theorem Inc",
-    "careersUrl": "https://www.datatheorem.com/careers/"
-  },
-  {
-    "name": "Daxko LLC",
-    "careersUrl": "https://www.daxko.com/careers/"
-  },
-  {
-    "name": "Denken Solutions Inc",
-    "careersUrl": "https://www.denkensolutions.com/careers/"
-  },
-  {
-    "name": "Dynamic Enterprise Solutions",
-    "careersUrl": "https://www.des-inc.com/"
-  },
-  {
-    "name": "EAB Global Inc",
-    "careersUrl": "https://eab.com/careers/"
-  },
-  {
-    "name": "Egnyte Inc",
-    "careersUrl": "https://www.egnyte.com/careers"
-  },
-  {
     "name": "ESRI",
     "careersUrl": "https://www.esri.com/en-us/about/careers"
-  },
-  {
-    "name": "Epitec Inc",
-    "careersUrl": "https://www.epitec.com/careers"
   },
   {
     "name": "Expedia Inc",
@@ -216,16 +72,8 @@
     "careersUrl": "https://jobs.fidelity.com/"
   },
   {
-    "name": "Fluke Electronics",
-    "careersUrl": "https://careers.fluke.com/"
-  },
-  {
     "name": "Ford Motor Company",
     "careersUrl": "https://corporate.ford.com/careers.html"
-  },
-  {
-    "name": "Fuzzy Math",
-    "careersUrl": "https://fuzzymath.com/careers/"
   },
   {
     "name": "Instacart",
@@ -236,24 +84,12 @@
     "careersUrl": "https://careers.homedepot.com/"
   },
   {
-    "name": "Informa",
-    "careersUrl": "https://informa.com/careers/"
-  },
-  {
     "name": "Informatica LLC",
     "careersUrl": "https://careers.informatica.com/"
   },
   {
     "name": "IBM",
     "careersUrl": "https://www.ibm.com/careers"
-  },
-  {
-    "name": "Intelligaia LLC",
-    "careersUrl": "https://intelligaia.com/careers/"
-  },
-  {
-    "name": "ISBX",
-    "careersUrl": "https://www.isbx.com/careers"
   },
   {
     "name": "LinkedIn Corporation",
@@ -272,10 +108,6 @@
     "careersUrl": "https://www.medidata.com/en/careers/"
   },
   {
-    "name": "Mercari Inc",
-    "careersUrl": "https://careers.mercari.com/"
-  },
-  {
     "name": "MicroStrategy Inc",
     "careersUrl": "https://careers.microstrategy.com/"
   },
@@ -292,84 +124,16 @@
     "careersUrl": "https://www.motorolasolutions.com/en_us/about/careers.html"
   },
   {
-    "name": "MRI Software LLC",
-    "careersUrl": "https://www.mrisoftware.com/careers/"
-  },
-  {
-    "name": "Nagarro Inc",
-    "careersUrl": "https://www.nagarro.com/en/careers"
-  },
-  {
-    "name": "Papa Inc",
-    "careersUrl": "https://www.joinpapa.com/careers"
-  },
-  {
-    "name": "PCS Retirement",
-    "careersUrl": "https://www.pcsretirement.com/careers/"
-  },
-  {
     "name": "Planview Inc",
     "careersUrl": "https://careers.planview.com/"
-  },
-  {
-    "name": "Populus Group",
-    "careersUrl": "https://www.populusgroup.com/careers/"
-  },
-  {
-    "name": "Premera Blue Cross",
-    "careersUrl": "https://www.premera.com/about-premera/careers/"
-  },
-  {
-    "name": "Prosper Marketplace",
-    "careersUrl": "https://www.prosper.com/about/careers/"
-  },
-  {
-    "name": "Protecht Inc",
-    "careersUrl": "https://www.protechtgroup.com/en-us/careers/"
   },
   {
     "name": "Thomson Reuters",
     "careersUrl": "https://www.thomsonreuters.com/en/careers.html"
   },
   {
-    "name": "RoundGlass Partners",
-    "careersUrl": "https://round.glass/careers"
-  },
-  {
-    "name": "Russell Investments",
-    "careersUrl": "https://russellinvestments.com/careers"
-  },
-  {
-    "name": "SoftServe Inc",
-    "careersUrl": "https://www.softserveinc.com/en-us/careers"
-  },
-  {
-    "name": "Sonos Inc",
-    "careersUrl": "https://www.sonos.com/en-us/careers"
-  },
-  {
     "name": "Sprinklr Inc",
     "careersUrl": "https://careers.sprinklr.com/"
-  },
-  {
-    "name": "Striim Inc",
-    "careersUrl": "https://www.striim.com/company/careers/"
-  },
-  {
-    "name": "Precisely",
-    "careersUrl": "https://www.precisely.com/company/careers"
-  },
-  {
-    "name": "SymSoft Solutions",
-    "careersUrl": "https://www.symsoftsolutions.com/careers/"
-  },
-  {
-    "name": "Taylor & Francis Group",
-    "careersUrl": "https://careers.taylorandfrancis.com/"
-  },
-  {
-    "name": "Tek Leaders Inc",
-    "careersUrl": "https://tekleaders.com/careers/"
   },
   {
     "name": "The MathWorks Inc",
@@ -384,128 +148,12 @@
     "careersUrl": "https://jobs.prudential.com/"
   },
   {
-    "name": "Princeton University",
-    "careersUrl": "https://careers.princeton.edu/"
-  },
-  {
-    "name": "University of Southern California",
-    "careersUrl": "https://usccareers.usc.edu/"
-  },
-  {
     "name": "ThoughtWorks Inc",
     "careersUrl": "https://www.thoughtworks.com/careers"
   },
   {
-    "name": "Tommy John Inc",
-    "careersUrl": "https://www.tommyjohn.com/pages/careers"
-  },
-  {
-    "name": "Turnberry Solutions",
-    "careersUrl": "https://www.turnberrysolutions.com/careers/"
-  },
-  {
-    "name": "Ubiquiti Inc",
-    "careersUrl": "https://www.ui.com/careers/"
-  },
-  {
-    "name": "UL LLC",
-    "careersUrl": "https://www.ul.com/careers"
-  },
-  {
-    "name": "US Holocaust Memorial Museum",
-    "careersUrl": "https://www.ushmm.org/information/careers"
-  },
-  {
-    "name": "Venafi Inc",
-    "careersUrl": "https://www.venafi.com/company/careers"
-  },
-  {
-    "name": "VF Corporation",
-    "careersUrl": "https://careers.vfc.com/"
-  },
-  {
-    "name": "Whipsaw Inc",
-    "careersUrl": "https://www.whipsaw.com/careers"
-  },
-  {
-    "name": "Washington Post",
-    "careersUrl": "https://careers.washingtonpost.com/"
-  },
-  {
-    "name": "Xactly Corporation",
-    "careersUrl": "https://www.xactlycorp.com/company/careers/"
-  },
-  {
-    "name": "ZS Associates Inc",
-    "careersUrl": "https://www.zs.com/careers"
-  },
-  {
-    "name": "Indiana University",
-    "careersUrl": "https://jobs.iu.edu/"
-  },
-  {
-    "name": "Hamsa Pay Inc",
-    "careersUrl": "https://www.hamsapay.com/"
-  },
-  {
-    "name": "Hoverstate",
-    "careersUrl": "https://hoverstate.com/careers/"
-  },
-  {
-    "name": "Ellipsis Travel",
-    "careersUrl": "https://www.ellipsis.travel/"
-  },
-  {
-    "name": "Nest GSV Silicon Valley",
-    "careersUrl": "https://nestgsv.com/"
-  },
-  {
-    "name": "Accolade",
-    "careersUrl": "https://www.accolade.com/careers"
-  },
-  {
     "name": "Akamai Technologies Inc",
     "careersUrl": "https://www.akamai.com/careers"
-  },
-  {
-    "name": "Allen Institute for AI",
-    "careersUrl": "https://allenai.org/careers"
-  },
-  {
-    "name": "Anyscale Inc",
-    "careersUrl": "https://www.anyscale.com/careers"
-  },
-  {
-    "name": "Bolt Financial Inc",
-    "careersUrl": "https://www.bolt.com/careers"
-  },
-  {
-    "name": "CBT Nuggets LLC",
-    "careersUrl": "https://www.cbtnuggets.com/about/careers"
-  },
-  {
-    "name": "Chan Zuckerberg Initiative",
-    "careersUrl": "https://chanzuckerberg.com/careers/"
-  },
-  {
-    "name": "Comrise Technology Inc",
-    "careersUrl": "https://comrise.com/job-seekers/current-client-openings/"
-  },
-  {
-    "name": "Concept Art House Inc",
-    "careersUrl": "https://www.conceptarthouse.com/careers"
-  },
-  {
-    "name": "Concept Labs Inc",
-    "careersUrl": "https://www.conceptlabsinc.com/careers"
-  },
-  {
-    "name": "G2O LLC",
-    "careersUrl": "https://www.g2o.com/careers/"
-  },
-  {
-    "name": "Intellipro Group Inc",
-    "careersUrl": "https://www.intelliprog.com/careers/"
   },
   {
     "name": "Lenovo",
@@ -524,10 +172,6 @@
     "careersUrl": "https://www.mtb.com/careers"
   },
   {
-    "name": "Move Inc",
-    "careersUrl": "https://www.move.com/careers/"
-  },
-  {
     "name": "NVIDIA",
     "careersUrl": "https://www.nvidia.com/en-us/about-nvidia/careers/"
   },
@@ -540,100 +184,36 @@
     "careersUrl": "https://www.ptc.com/en/careers"
   },
   {
-    "name": "Scopus IT Inc",
-    "careersUrl": "https://www.scopusit.com/careers/"
-  },
-  {
     "name": "ServiceTitan Inc",
     "careersUrl": "https://www.servicetitan.com/careers"
-  },
-  {
-    "name": "Tangible Play Inc",
-    "careersUrl": "https://www.tangibleplay.com/careers/"
-  },
-  {
-    "name": "TGS Technology LLC",
-    "careersUrl": "https://tgsincusa.com/careers/"
   },
   {
     "name": "Truist Bank",
     "careersUrl": "https://careers.truist.com/"
   },
   {
-    "name": "University of Virginia",
-    "careersUrl": "https://jobs.virginia.edu/"
-  },
-  {
-    "name": "UTAC LLC",
-    "careersUrl": "https://www.utac.com/career"
-  },
-  {
-    "name": "Valtech",
-    "careersUrl": "https://www.valtech.com/careers/"
-  },
-  {
     "name": "Verily Life Sciences",
     "careersUrl": "https://verily.com/careers/"
-  },
-  {
-    "name": "Vignet Inc",
-    "careersUrl": "https://www.vignet.com/careers/"
-  },
-  {
-    "name": "Weee! Inc",
-    "careersUrl": "https://www.sayweee.com/en/careers"
   },
   {
     "name": "ByteDance Inc",
     "careersUrl": "https://jobs.bytedance.com/en"
   },
   {
-    "name": "FESPRO International",
-    "careersUrl": "https://www.fesprointernational.com/"
-  },
-  {
-    "name": "Anthro-Tech Inc",
-    "careersUrl": "https://www.anthrotech.com/careers"
-  },
-  {
     "name": "Blizzard Entertainment",
     "careersUrl": "https://careers.blizzard.com/"
-  },
-  {
-    "name": "Eliassen Group LLC",
-    "careersUrl": "https://careers.eliassen.com/"
-  },
-  {
-    "name": "Chaione Inc",
-    "careersUrl": "https://www.chaione.com/careers"
   },
   {
     "name": "Epic Games Inc",
     "careersUrl": "https://www.epicgames.com/site/en-US/careers"
   },
   {
-    "name": "Greenhouse",
-    "careersUrl": "https://www.greenhouse.io/careers"
-  },
-  {
     "name": "Care.com Inc",
     "careersUrl": "https://www.care.com/careers"
   },
   {
-    "name": "American Air Liquide Inc",
-    "careersUrl": "https://www.airliquide.com/careers"
-  },
-  {
-    "name": "Ellucian Company",
-    "careersUrl": "https://www.ellucian.com/careers"
-  },
-  {
     "name": "Activision Publishing",
     "careersUrl": "https://careers.activision.com/"
-  },
-  {
-    "name": "SAG-AFTRA Plans",
-    "careersUrl": "https://www.sagaftraplans.org/"
   },
   {
     "name": "Splunk Inc",
@@ -664,36 +244,8 @@
     "careersUrl": "https://careers.outreach.io/"
   },
   {
-    "name": "1X Technologies Inc",
-    "careersUrl": "https://www.1x.tech/careers"
-  },
-  {
     "name": "Grammarly Inc",
     "careersUrl": "https://www.grammarly.com/jobs"
-  },
-  {
-    "name": "Prince Technology Solutions",
-    "careersUrl": "https://www.princetechnology.com/careers"
-  },
-  {
-    "name": "Peak Activity LLC",
-    "careersUrl": "https://www.peakactivity.com/careers"
-  },
-  {
-    "name": "Aaron's LLC",
-    "careersUrl": "https://careers.aarons.com/"
-  },
-  {
-    "name": "Sterling Software Inc",
-    "careersUrl": "https://www.sterling.com/careers/"
-  },
-  {
-    "name": "Wonderlic Inc",
-    "careersUrl": "https://www.wonderlic.com/company/careers/"
-  },
-  {
-    "name": "Simpplr Inc",
-    "careersUrl": "https://www.simpplr.com/company/careers/"
   },
   {
     "name": "Siemens Healthineers",
@@ -704,32 +256,12 @@
     "careersUrl": "https://jobs.siemens.com/"
   },
   {
-    "name": "Amplify Education Inc",
-    "careersUrl": "https://amplify.com/careers/"
-  },
-  {
     "name": "McKesson Corporation",
     "careersUrl": "https://careers.mckesson.com/"
   },
   {
-    "name": "ENGIE Impact",
-    "careersUrl": "https://www.engieimpact.com/careers"
-  },
-  {
-    "name": "Akoya LLC",
-    "careersUrl": "https://akoya.com/careers/"
-  },
-  {
     "name": "Dun & Bradstreet Inc",
     "careersUrl": "https://careers.dnb.com/"
-  },
-  {
-    "name": "Robust Intelligence Inc",
-    "careersUrl": "https://www.robustintelligence.com/careers"
-  },
-  {
-    "name": "Vimo Inc",
-    "careersUrl": "https://www.vimo.com/careers/"
   },
   {
     "name": "Bose Corporation",
@@ -740,76 +272,12 @@
     "careersUrl": "https://careers.dish.com/"
   },
   {
-    "name": "Shutterfly LLC",
-    "careersUrl": "https://careers.shutterfly.com/"
-  },
-  {
     "name": "Yahoo",
     "careersUrl": "https://www.yahooinc.com/careers/"
   },
   {
-    "name": "People Tech",
-    "careersUrl": "https://www.peopletech.com/careers/"
-  },
-  {
-    "name": "Elysian Cards LLC",
-    "careersUrl": "https://www.elysiancards.com/"
-  },
-  {
-    "name": "Mighty Proud Media Inc",
-    "careersUrl": "https://www.mightyproud.com/"
-  },
-  {
-    "name": "Precision Technologies Corp",
-    "careersUrl": "https://www.prectechnologies.com/careers/"
-  },
-  {
-    "name": "Computact Systems Inc",
-    "careersUrl": "https://www.computact.com/careers/"
-  },
-  {
-    "name": "Bright Mind Solutions LLC",
-    "careersUrl": "https://www.brightminds.com/careers/"
-  },
-  {
-    "name": "Innova Solutions Inc",
-    "careersUrl": "https://www.innovasolutions.com/careers/"
-  },
-  {
-    "name": "Beacon Hill Staffing Group",
-    "careersUrl": "https://www.beaconhillstaffing.com/careers/"
-  },
-  {
-    "name": "Clinc Inc",
-    "careersUrl": "https://clinc.com/careers/"
-  },
-  {
-    "name": "Hire IT People Inc",
-    "careersUrl": "https://www.hireitpeople.com/careers"
-  },
-  {
     "name": "Juniper Networks Inc",
     "careersUrl": "https://careers.juniper.net/"
-  },
-  {
-    "name": "Panzer Solutions LLC",
-    "careersUrl": "https://www.panzersolutions.com/careers/"
-  },
-  {
-    "name": "Insight Global LLC",
-    "careersUrl": "https://insightglobal.com/careers/"
-  },
-  {
-    "name": "Adecco Group",
-    "careersUrl": "https://www.adeccogroup.com/careers/"
-  },
-  {
-    "name": "Advantis Global Inc",
-    "careersUrl": "https://www.advantisglobal.com/careers/"
-  },
-  {
-    "name": "System Soft Technologies",
-    "careersUrl": "https://www.systemsoft.com/careers/"
   },
   {
     "name": "Ansys Inc",
@@ -834,10 +302,6 @@
   {
     "name": "New Relic Inc",
     "careersUrl": "https://newrelic.com/careers"
-  },
-  {
-    "name": "University of Michigan",
-    "careersUrl": "https://careers.umich.edu/"
   },
   {
     "name": "Northwestern Mutual",
@@ -916,76 +380,16 @@
     "careersUrl": "https://www.q2.com/company/careers"
   },
   {
-    "name": "GoTo",
-    "careersUrl": "https://careers.go-to.com"
-  },
-  {
-    "name": "Constant Contact Inc",
-    "careersUrl": "https://www.constantcontact.com/about-us/careers"
-  },
-  {
     "name": "Chewy Inc",
     "careersUrl": "https://careers.chewy.com"
-  },
-  {
-    "name": "New Balance",
-    "careersUrl": "https://jobs.newbalance.com"
   },
   {
     "name": "Starbucks",
     "careersUrl": "https://www.starbucks.com/careers"
   },
   {
-    "name": "Dollar Shave Club",
-    "careersUrl": "https://www.dollarshaveclub.com/pages/careers"
-  },
-  {
-    "name": "GoPro Inc",
-    "careersUrl": "https://gopro.com/en/us/careers"
-  },
-  {
     "name": "SeatGeek Inc",
     "careersUrl": "https://seatgeek.com/jobs"
-  },
-  {
-    "name": "Dexian LLC",
-    "careersUrl": "https://www.dexian.com/careers"
-  },
-  {
-    "name": "Randstad Technologies",
-    "careersUrl": "https://www.randstadusa.com/jobs"
-  },
-  {
-    "name": "Mindlance Inc",
-    "careersUrl": "https://www.mindlance.com/careers"
-  },
-  {
-    "name": "Ventera Corporation",
-    "careersUrl": "https://www.ventera.com/careers"
-  },
-  {
-    "name": "Akraya Inc",
-    "careersUrl": "https://www.akraya.com/careers"
-  },
-  {
-    "name": "AGAP Technologies Inc",
-    "careersUrl": "https://www.agaptech.com/careers"
-  },
-  {
-    "name": "BayOne Solutions Inc",
-    "careersUrl": "https://www.bayonesolutions.com/careers"
-  },
-  {
-    "name": "Ascendum Solutions LLC",
-    "careersUrl": "https://www.ascendum.com/careers"
-  },
-  {
-    "name": "Solstice Consulting LLC",
-    "careersUrl": "https://www.solstice.com/careers"
-  },
-  {
-    "name": "Bold Insight Inc",
-    "careersUrl": "https://boldinsight.com/careers"
   },
   {
     "name": "Zoom Video Communications",
@@ -1004,492 +408,40 @@
     "careersUrl": "https://supernal.aero/careers"
   },
   {
-    "name": "Grooters Productions LLC",
-    "careersUrl": "https://www.grootersproductions.com/careers"
-  },
-  {
-    "name": "Inverse Paradox LLC",
-    "careersUrl": "https://www.inverseparadox.com/careers"
-  },
-  {
-    "name": "CheersYou International Consulting Inc",
-    "careersUrl": "https://www.cheersyou.com/careers"
-  },
-  {
-    "name": "Onward Technologies Inc",
-    "careersUrl": "https://www.onwardgroup.com/careers"
-  },
-  {
-    "name": "FF Skyline Inc",
-    "careersUrl": "https://www.ffskyline.com/careers"
-  },
-  {
-    "name": "Watabot Inc",
-    "careersUrl": "https://www.watabot.ai/careers"
-  },
-  {
-    "name": "SymbasTech Corp",
-    "careersUrl": "https://www.symbastech.com/careers"
-  },
-  {
-    "name": "Kelsa LLC",
-    "careersUrl": "https://www.kelsa.com/careers"
-  },
-  {
-    "name": "HD Consulting Service LLC",
-    "careersUrl": "https://www.hdconsultingservice.com/careers"
-  },
-  {
-    "name": "Han IT Staffing Inc",
-    "careersUrl": "https://www.hanitstaffing.com/careers"
-  },
-  {
-    "name": "Dabbers LLC",
-    "careersUrl": "https://www.dabbers.com/careers"
-  },
-  {
-    "name": "Apexus Tech LLC",
-    "careersUrl": "https://www.apexustech.com/careers"
-  },
-  {
-    "name": "Supernova Lending LLC",
-    "careersUrl": "https://www.supernovalending.com/careers"
-  },
-  {
-    "name": "Kal Design LLC",
-    "careersUrl": "https://www.kaldesign.com/careers"
-  },
-  {
-    "name": "TAO9999 Inc",
-    "careersUrl": "https://www.tao9999.com/careers"
-  },
-  {
-    "name": "Citizen Best LLC",
-    "careersUrl": "https://www.citizenbest.com/careers"
-  },
-  {
-    "name": "KingdomWorks Studios LLC",
-    "careersUrl": "https://www.kingdomworksstudios.com/careers"
-  },
-  {
-    "name": "New Century Media Corporation",
-    "careersUrl": "https://www.newcenturymedia.com/careers"
-  },
-  {
-    "name": "Bleachr LLC",
-    "careersUrl": "https://www.bleachr.com/careers"
-  },
-  {
-    "name": "Help Half Plus Inc",
-    "careersUrl": "https://www.helphalfplus.com/careers"
-  },
-  {
-    "name": "Semperis Inc",
-    "careersUrl": "https://www.semperis.com/company/careers"
-  },
-  {
-    "name": "Erdos Technologies Inc",
-    "careersUrl": "https://www.erdostechnologies.com/careers"
-  },
-  {
-    "name": "HyperTrack Inc",
-    "careersUrl": "https://www.hypertrack.com/careers"
-  },
-  {
-    "name": "500 Designs LLC",
-    "careersUrl": "https://www.500designs.com/careers"
-  },
-  {
-    "name": "Elle Media LLC",
-    "careersUrl": "https://www.ellemedia.com/careers"
-  },
-  {
-    "name": "Geoh Inc",
-    "careersUrl": "https://www.geoh.com/careers"
-  },
-  {
-    "name": "Brillio LLC",
-    "careersUrl": "https://www.brillio.com/careers"
-  },
-  {
-    "name": "Bowen Media Inc",
-    "careersUrl": "https://www.bowenmedia.com/careers"
-  },
-  {
-    "name": "Digital Mobile Innovations LLC",
-    "careersUrl": "https://www.digitalmobileinnovations.com/careers"
-  },
-  {
-    "name": "Stat Health Informatics Inc",
-    "careersUrl": "https://www.stathealthinformatics.com/careers"
-  },
-  {
-    "name": "Uplift Inc",
-    "careersUrl": "https://www.uplift.com/careers"
-  },
-  {
-    "name": "Baanyan Software Services Inc",
-    "careersUrl": "https://www.baanyan.com/careers"
-  },
-  {
-    "name": "National Oilwell Varco LP",
-    "careersUrl": "https://www.nov.com/careers"
-  },
-  {
-    "name": "JobSource North America",
-    "careersUrl": "https://www.jobsourceamerica.com/careers"
-  },
-  {
     "name": "NBCUniversal Media LLC",
     "careersUrl": "https://www.nbcunicareers.com"
-  },
-  {
-    "name": "Finsbury Glover Hering",
-    "careersUrl": "https://www.fgh.com/careers"
-  },
-  {
-    "name": "Photon Infotech Inc",
-    "careersUrl": "https://www.photon.com/careers"
-  },
-  {
-    "name": "Avenue Code LLC",
-    "careersUrl": "https://www.avenuecode.com/careers"
-  },
-  {
-    "name": "RiderDash Inc",
-    "careersUrl": "https://www.riderdash.com/careers"
-  },
-  {
-    "name": "FableVision Inc",
-    "careersUrl": "https://www.fablevision.com/careers"
-  },
-  {
-    "name": "Vetro Inc",
-    "careersUrl": "https://www.vetrofibermap.com/careers"
-  },
-  {
-    "name": "Vicor Corporation",
-    "careersUrl": "https://www.vicorpower.com/careers"
-  },
-  {
-    "name": "Detroit Labs LLC",
-    "careersUrl": "https://www.detroitlabs.com/careers"
-  },
-  {
-    "name": "Denovo Systems Inc",
-    "careersUrl": "https://www.denovo-us.com/careers"
-  },
-  {
-    "name": "MDLand International Corporation",
-    "careersUrl": "https://www.mdland.com/careers"
-  },
-  {
-    "name": "SolTech LLC",
-    "careersUrl": "https://www.soltech.net/careers"
-  },
-  {
-    "name": "Verneek Inc",
-    "careersUrl": "https://www.verneek.com/careers"
-  },
-  {
-    "name": "Fiveable Inc",
-    "careersUrl": "https://www.fiveable.me/careers"
-  },
-  {
-    "name": "Insight Direct USA Inc",
-    "careersUrl": "https://www.insight.com/en_US/careers.html"
-  },
-  {
-    "name": "PureRed HP LLC",
-    "careersUrl": "https://www.purered.net/careers"
   },
   {
     "name": "Citizens Financial Group Inc",
     "careersUrl": "https://jobs.citizensbank.com"
   },
   {
-    "name": "Inizio Inc",
-    "careersUrl": "https://www.inizio.com/careers"
-  },
-  {
-    "name": "Election Systems & Software LLC",
-    "careersUrl": "https://www.essvote.com/company/careers"
-  },
-  {
     "name": "Sony Electronics Inc",
     "careersUrl": "https://www.sonyjobs.com"
-  },
-  {
-    "name": "Callaway Golf Company",
-    "careersUrl": "https://www.callawaygolf.com/company/careers"
-  },
-  {
-    "name": "Netpace Inc",
-    "careersUrl": "https://www.netpace.com/careers"
-  },
-  {
-    "name": "IMCS Group Inc",
-    "careersUrl": "https://www.imcsgroup.net/careers"
-  },
-  {
-    "name": "A&N Design Studio Inc",
-    "careersUrl": "https://www.andesignstudio.com/careers"
-  },
-  {
-    "name": "Dev Simplify LLC",
-    "careersUrl": "https://www.devsimplify.com/careers"
-  },
-  {
-    "name": "WGU Corporation",
-    "careersUrl": "https://www.wgu.edu/about/careers.html"
-  },
-  {
-    "name": "SimpliSafe Inc",
-    "careersUrl": "https://simplisafe.com/careers"
-  },
-  {
-    "name": "Soundable Health Inc",
-    "careersUrl": "https://www.soundablehealth.com/careers"
-  },
-  {
-    "name": "Northeastern University",
-    "careersUrl": "https://careers.northeastern.edu"
-  },
-  {
-    "name": "MagicDoor Inc",
-    "careersUrl": "https://www.magicdoor.ai/careers"
-  },
-  {
-    "name": "Infodyne Solutions LLC",
-    "careersUrl": "https://www.infodynesolutions.com/careers"
-  },
-  {
-    "name": "Finfare Financial Inc",
-    "careersUrl": "https://www.finfare.com/careers"
-  },
-  {
-    "name": "Sensormatic Electronics LLC",
-    "careersUrl": "https://www.sensormatic.com/company/careers"
-  },
-  {
-    "name": "One Sky Flight LLC",
-    "careersUrl": "https://www.oneskyflight.com/careers"
-  },
-  {
-    "name": "Fosphorus Inc",
-    "careersUrl": "https://www.fosphorus.com/careers"
-  },
-  {
-    "name": "Beach-Haus LLC",
-    "careersUrl": "https://www.beach-haus.com/careers"
-  },
-  {
-    "name": "Tech Fabric LLC",
-    "careersUrl": "https://www.techfabric.com/careers"
-  },
-  {
-    "name": "SparkCognition Inc",
-    "careersUrl": "https://www.sparkcognition.com/careers"
-  },
-  {
-    "name": "Viome Inc",
-    "careersUrl": "https://www.viome.com/careers"
   },
   {
     "name": "Hugging Face Inc",
     "careersUrl": "https://huggingface.co/careers"
   },
   {
-    "name": "Hungry Heart Media Inc",
-    "careersUrl": "https://www.hungryheartmedia.com/careers"
-  },
-  {
-    "name": "Komprise Inc",
-    "careersUrl": "https://www.komprise.com/company/careers"
-  },
-  {
-    "name": "GoGuardian (Liminex Inc)",
-    "careersUrl": "https://www.goguardian.com/careers"
-  },
-  {
-    "name": "XDIN Inc",
-    "careersUrl": "https://www.xdin.com/careers"
-  },
-  {
-    "name": "Viome Life Sciences Inc",
-    "careersUrl": "https://www.viomelifesciences.com/careers"
-  },
-  {
-    "name": "Micro Focus LLC",
-    "careersUrl": "https://careers.microfocus.com"
-  },
-  {
-    "name": "Reframe Data Services LLC",
-    "careersUrl": "https://www.reframedata.com/careers"
-  },
-  {
-    "name": "Excel IT Corp",
-    "careersUrl": "https://www.excelitcorp.com/careers"
-  },
-  {
-    "name": "TripShot Inc",
-    "careersUrl": "https://www.tripshot.com/careers"
-  },
-  {
-    "name": "iFlowSoft Solutions Inc",
-    "careersUrl": "https://www.iflowsoft.com/careers"
-  },
-  {
-    "name": "Applied Medical Resources Corporation",
-    "careersUrl": "https://www.appliedmedical.com/careers"
-  },
-  {
-    "name": "MosaicApp Inc",
-    "careersUrl": "https://www.mosaicapp.com/careers"
-  },
-  {
-    "name": "Plecosystems Inc",
-    "careersUrl": "https://www.plecosystems.com/careers"
-  },
-  {
-    "name": "Life Fitness LLC",
-    "careersUrl": "https://www.lifefitness.com/en-us/careers"
-  },
-  {
-    "name": "AFH Industries Inc",
-    "careersUrl": "https://www.afhindustries.com/careers"
-  },
-  {
-    "name": "NutsCom Inc",
-    "careersUrl": "https://www.nutscom.com/careers"
-  },
-  {
-    "name": "Melian Labs Inc",
-    "careersUrl": "https://www.melianlabs.com/careers"
-  },
-  {
-    "name": "Joyride Games Inc",
-    "careersUrl": "https://www.joyridegames.com/careers"
-  },
-  {
-    "name": "Virtual Therapeutics Corporation",
-    "careersUrl": "https://www.virtualtherapeutics.com/careers"
-  },
-  {
     "name": "ACE American Insurance Company (Chubb)",
     "careersUrl": "https://careers.chubb.com"
-  },
-  {
-    "name": "Orion Systems Integrators LLC",
-    "careersUrl": "https://www.orioninc.com/careers"
   },
   {
     "name": "CBS Interactive (Paramount)",
     "careersUrl": "https://www.paramount.com/careers"
   },
   {
-    "name": "mPulse Mobile",
-    "careersUrl": "https://www.mpulsemobile.com/careers"
-  },
-  {
-    "name": "Axle Informatics",
-    "careersUrl": "https://www.axleinfo.com/careers"
-  },
-  {
-    "name": "Y Media Labs LLC",
-    "careersUrl": "https://www.ymedialabs.com/careers"
-  },
-  {
-    "name": "Gene by Gene Ltd",
-    "careersUrl": "https://www.genebygene.com/careers"
-  },
-  {
     "name": "Fortinet Inc",
     "careersUrl": "https://www.fortinet.com/corporate/careers"
-  },
-  {
-    "name": "Thryv Inc",
-    "careersUrl": "https://www.thryv.com/careers"
-  },
-  {
-    "name": "JIGO AI Inc",
-    "careersUrl": "https://www.jigo.ai/careers"
-  },
-  {
-    "name": "OmniSci Inc (HEAVY.AI)",
-    "careersUrl": "https://www.heavy.ai/careers"
-  },
-  {
-    "name": "Unybrands LLC",
-    "careersUrl": "https://www.unybrands.com/careers"
-  },
-  {
-    "name": "International Solutions Group Inc",
-    "careersUrl": "https://www.isg-one.com/careers"
-  },
-  {
-    "name": "Bolster Inc",
-    "careersUrl": "https://bolster.ai/careers"
-  },
-  {
-    "name": "Headspring LLC",
-    "careersUrl": "https://www.headspring.com/careers"
-  },
-  {
-    "name": "OKCoin USA Inc",
-    "careersUrl": "https://www.okcoin.com/us/careers"
-  },
-  {
-    "name": "Eccalon LLC",
-    "careersUrl": "https://www.eccalon.com/careers"
-  },
-  {
-    "name": "Kluge Strategic Inc",
-    "careersUrl": "https://www.klugestrategic.com/careers"
-  },
-  {
-    "name": "Valorem LLC",
-    "careersUrl": "https://www.valorem.com/careers"
-  },
-  {
-    "name": "Elisity Inc",
-    "careersUrl": "https://www.elisity.com/careers"
-  },
-  {
-    "name": "Netlogic Solutions Inc",
-    "careersUrl": "https://www.netlogicsolutions.com/careers"
-  },
-  {
-    "name": "Digital Promise",
-    "careersUrl": "https://digitalpromise.org/about/careers"
   },
   {
     "name": "John Wiley & Sons Inc",
     "careersUrl": "https://careers.wiley.com"
   },
   {
-    "name": "ifolio LLC",
-    "careersUrl": "https://www.ifolio.com/careers"
-  },
-  {
-    "name": "Concord Worldwide Inc",
-    "careersUrl": "https://www.concordworldwide.com/careers"
-  },
-  {
-    "name": "L7 Informatics Inc",
-    "careersUrl": "https://www.l7informatics.com/careers"
-  },
-  {
     "name": "Magic Leap Inc",
     "careersUrl": "https://www.magicleap.com/careers"
-  },
-  {
-    "name": "Pienso Inc",
-    "careersUrl": "https://www.pienso.com/careers"
-  },
-  {
-    "name": "Cognosos Inc",
-    "careersUrl": "https://www.cognosos.com/careers"
   },
   {
     "name": "HTC America Innovation Inc",
@@ -1500,52 +452,8 @@
     "careersUrl": "https://careers.astrazeneca.com"
   },
   {
-    "name": "AstroBlox Inc",
-    "careersUrl": "https://www.astroblx.com/careers"
-  },
-  {
     "name": "Genentech USA Inc",
     "careersUrl": "https://careers.gene.com"
-  },
-  {
-    "name": "LBC Laboratories LLC",
-    "careersUrl": "https://www.lbclab.com"
-  },
-  {
-    "name": "Method Analytics LLC",
-    "careersUrl": "https://www.methodanalytics.com"
-  },
-  {
-    "name": "Green Valley Jewelers Inc",
-    "careersUrl": "https://www.greenvalleyjewelers.com"
-  },
-  {
-    "name": "TruAbutment Inc",
-    "careersUrl": "https://www.truabutment.com"
-  },
-  {
-    "name": "Ebin New York Inc",
-    "careersUrl": "https://www.ebinnewyork.com"
-  },
-  {
-    "name": "Designity Inc",
-    "careersUrl": "https://www.designity.com/careers"
-  },
-  {
-    "name": "Woobo Inc",
-    "careersUrl": "https://woobo.ai"
-  },
-  {
-    "name": "TekSystems Inc",
-    "careersUrl": "https://www.teksystems.com/en/careers"
-  },
-  {
-    "name": "Zageno Inc",
-    "careersUrl": "https://www.zageno.com/careers"
-  },
-  {
-    "name": "Digital Intelligence Systems LLC (DISYS)",
-    "careersUrl": "https://www.disys.com/careers"
   },
   {
     "name": "Intuit Inc",
@@ -1580,20 +488,8 @@
     "careersUrl": "https://careers.onepeloton.com"
   },
   {
-    "name": "Staples Inc",
-    "careersUrl": "https://careers.staples.com"
-  },
-  {
     "name": "UiPath Inc",
     "careersUrl": "https://www.uipath.com/careers"
-  },
-  {
-    "name": "HealthStream Inc",
-    "careersUrl": "https://www.healthstream.com/company/careers"
-  },
-  {
-    "name": "Altimetrik Corp",
-    "careersUrl": "https://www.altimetrik.com/careers"
   },
   {
     "name": "Amazon",
