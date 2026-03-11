@@ -392,6 +392,11 @@ function fixColumnOrder() {
     const correctAppliedCol = Math.min(appliedIdx, urlIdx) + 1; // 1-based
     const correctUrlCol     = Math.max(appliedIdx, urlIdx) + 1; // 1-based
 
+    // Clear validation from BOTH columns before writing — prevents rejection of URL values
+    sheet.getRange(2, correctAppliedCol, 2000, 1).setDataValidation(null);
+    sheet.getRange(2, correctUrlCol,     2000, 1).setDataValidation(null);
+    SpreadsheetApp.flush();
+
     // Fix row data: if Applied cell has a URL swap it with Job URL cell
     const numRows = lastRow - 1;
     const appliedVals = sheet.getRange(2, correctAppliedCol, numRows, 1).getValues();
@@ -401,7 +406,6 @@ function fixColumnOrder() {
     for (let i = 0; i < numRows; i++) {
       const aVal = String(appliedVals[i][0] || '');
       const uVal = String(urlVals[i][0] || '');
-      // If Applied cell looks like a URL and URL cell does not → swap
       if (aVal.startsWith('http') && !uVal.startsWith('http')) {
         appliedVals[i][0] = uVal;
         urlVals[i][0]     = aVal;
@@ -414,7 +418,7 @@ function fixColumnOrder() {
       sheet.getRange(2, correctUrlCol,     numRows, 1).setValues(urlVals);
     }
 
-    // Re-apply dropdown to the Applied column
+    // Re-apply dropdown only to the Applied column
     const range = sheet.getRange(2, correctAppliedCol, 2000, 1);
     const rule = SpreadsheetApp.newDataValidation()
       .requireValueInList(STATUS_OPTIONS, true).setAllowInvalid(true).build();
