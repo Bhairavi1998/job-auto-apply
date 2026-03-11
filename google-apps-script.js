@@ -300,17 +300,34 @@ function fixStatusColumn() {
     const lastCol = sheet.getLastColumn();
     const headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
 
+    // If "Applied" already exists, just ensure dropdown + colors and move on
+    if (headers.indexOf('Applied') !== -1) {
+      const appliedCol = headers.indexOf('Applied') + 1;
+      const range2 = sheet.getRange(2, appliedCol, 2000, 1);
+      const rule2 = SpreadsheetApp.newDataValidation().requireValueInList(STATUS_OPTIONS, true).setAllowInvalid(true).build();
+      range2.setDataValidation(rule2);
+      SpreadsheetApp.flush();
+      return;
+    }
+
     // Find "Status" column wherever it is
     const statusIdx = headers.indexOf('Status');
 
     if (statusIdx !== -1) {
-      // Delete the Status column entirely
-      sheet.deleteColumn(statusIdx + 1);
+      // Rename Status → Applied directly, no insert needed
+      sheet.getRange(1, statusIdx + 1).setValue('Applied')
+        .setFontWeight('bold')
+        .setBackground('#4a86e8')
+        .setFontColor('#ffffff');
+      const range2 = sheet.getRange(2, statusIdx + 1, 2000, 1);
+      const rule2 = SpreadsheetApp.newDataValidation().requireValueInList(STATUS_OPTIONS, true).setAllowInvalid(true).build();
+      range2.setDataValidation(rule2);
+      SpreadsheetApp.flush();
+      return;
     }
 
-    // Now find where "Keywords" is to insert "Applied" right after it
-    const updatedHeaders = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
-    const keywordsIdx = updatedHeaders.indexOf('Keywords');
+    // No Status or Applied column found — insert a new Applied column after Keywords
+    const keywordsIdx = headers.indexOf('Keywords');
     const insertAfter = keywordsIdx !== -1 ? keywordsIdx + 2 : sheet.getLastColumn() + 1;
 
     // Insert new "Applied" column
