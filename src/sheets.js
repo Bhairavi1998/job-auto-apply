@@ -238,9 +238,29 @@ async function updateHiringPostInSheet(postId, messageSent) {
   }
 }
 
+/**
+ * Fetch all job_ids already stored in Google Sheets.
+ * Called at the start of each scrape run so we can skip jobs that are
+ * already in the sheet — even if the local SQLite DB was wiped (GitHub Actions).
+ * Returns a Set of job_id strings, or an empty Set if unavailable.
+ */
+async function getExistingJobIds() {
+  const scriptUrl = process.env.GOOGLE_SCRIPT_URL;
+  if (!scriptUrl) return new Set();
+
+  try {
+    const response = await httpsRequest(scriptUrl, { method: 'GET' }, null);
+    const data = JSON.parse(response);
+    return new Set(data.job_ids || []);
+  } catch {
+    return new Set(); // Non-fatal — fall back to DB-only dedup
+  }
+}
+
 module.exports = {
   syncJobsToSheet,
   updateJobStatusInSheet,
   syncHiringPostsToSheet,
   updateHiringPostInSheet,
+  getExistingJobIds,
 };

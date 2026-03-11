@@ -36,6 +36,31 @@ const POST_HEADERS = ['Date Found','Poster Name','Location','Post Preview','Post
 
 const STATUS_OPTIONS = ['new', 'applied', 'skipped', 'pending_review'];
 
+// ── GET: return all existing job_ids (used by scraper to skip duplicates) ────
+// Called at the start of each GitHub Actions scrape run
+function doGet(e) {
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const ids = [];
+
+    [SHEET_CAREER, SHEET_LINKEDIN].forEach(name => {
+      const sheet = ss.getSheetByName(name);
+      if (!sheet || sheet.getLastRow() < 2) return;
+      sheet.getRange(2, JOB_ID_COL, sheet.getLastRow() - 1, 1)
+        .getValues()
+        .forEach(r => { if (r[0]) ids.push(String(r[0])); });
+    });
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ job_ids: ids }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ job_ids: [], error: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
 // ── Main entry point ─────────────────────────────────
 function doPost(e) {
   try {

@@ -15,7 +15,7 @@ const path = require('path');
 const chalk = require('chalk');
 const tracker = require('./tracker');
 const { scoreJob, passesFilters } = require('./matcher');
-const { syncJobsToSheet } = require('./sheets');
+const { syncJobsToSheet, getExistingJobIds } = require('./sheets');
 const notifier = require('./notifier');
 const { getBrowser, applyStealthPatch, closeBrowser } = require('./browser');
 
@@ -225,6 +225,14 @@ async function scrapeCareerPages(keywords) {
 
   notifier.notifyInfo(`Career page scrape: ${companies.length} company(ies) to check.`);
 
+  // Fetch job IDs already in Google Sheets so we never re-add them.
+  // This is critical on GitHub Actions where the SQLite DB resets each run.
+  notifier.notifyInfo('Checking Google Sheets for already-seen jobs...');
+  const sheetJobIds = await getExistingJobIds();
+  if (sheetJobIds.size > 0) {
+    notifier.notifyInfo(`${sheetJobIds.size} job(s) already in Google Sheets — will be skipped automatically.`);
+  }
+
   const { browser, context, isLocalChrome } = await getBrowser({
     requireLocalChrome: !process.env.CI,
     purpose: 'Career page scraping'
@@ -273,16 +281,10 @@ async function scrapeCareerPages(keywords) {
         for (const job of scoredJobs) {
           const jobId = tracker.generateJobId(company.name, job.title, job.url);
 
-          if (tracker.isDuplicate(jobId)) {
+          // Skip if already in Google Sheets (survives DB resets on GitHub Actions)
+          // or already in the local SQLite DB
+          if (sheetJobIds.has(jobId) || tracker.isDuplicate(jobId)) {
             companyDup++;
-            // Re-sync to sheet if this job was never successfully synced
-            // (handles: sheet cleared manually, sync failed on previous run)
-            const existingJob = tracker.getJobById(jobId);
-            if (existingJob && !existingJob.sheet_synced) {
-              syncJobsToSheet([existingJob], 'career')
-                .then(() => tracker.markJobSheetSynced(jobId))
-                .catch(() => {});
-            }
             continue;
           }
 
