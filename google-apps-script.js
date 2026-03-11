@@ -289,6 +289,62 @@ function setupAllSheets() {
   );
 }
 
+// ── Run this to directly delete Status column and add Applied column ──
+function fixStatusColumn() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  [SHEET_CAREER, SHEET_LINKEDIN].forEach(name => {
+    const sheet = ss.getSheetByName(name);
+    if (!sheet) return;
+
+    const lastCol = sheet.getLastColumn();
+    const headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
+
+    // Find "Status" column wherever it is
+    const statusIdx = headers.indexOf('Status');
+
+    if (statusIdx !== -1) {
+      // Delete the Status column entirely
+      sheet.deleteColumn(statusIdx + 1);
+    }
+
+    // Now find where "Keywords" is to insert "Applied" right after it
+    const updatedHeaders = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+    const keywordsIdx = updatedHeaders.indexOf('Keywords');
+    const insertAfter = keywordsIdx !== -1 ? keywordsIdx + 2 : sheet.getLastColumn() + 1;
+
+    // Insert new "Applied" column
+    sheet.insertColumnBefore(insertAfter);
+    sheet.getRange(1, insertAfter).setValue('Applied')
+      .setFontWeight('bold')
+      .setBackground('#4a86e8')
+      .setFontColor('#ffffff');
+
+    // Apply dropdown and colors to new column
+    const maxRows = 2000;
+    const range = sheet.getRange(2, insertAfter, maxRows, 1);
+    const rule = SpreadsheetApp.newDataValidation()
+      .requireValueInList(STATUS_OPTIONS, true)
+      .setAllowInvalid(true)
+      .build();
+    range.setDataValidation(rule);
+
+    const rules = [
+      SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('New').setBackground('#c9daf8').setFontColor('#1155cc').setRanges([range]).build(),
+      SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Applied').setBackground('#b6d7a8').setFontColor('#274e13').setRanges([range]).build(),
+      SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Skip').setBackground('#efefef').setFontColor('#666666').setRanges([range]).build(),
+      SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Interview').setBackground('#fff2cc').setFontColor('#7f6000').setRanges([range]).build(),
+      SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Pending Review').setBackground('#fce5cd').setFontColor('#b45f06').setRanges([range]).build(),
+      SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Selected').setBackground('#d9d2e9').setFontColor('#4a235a').setRanges([range]).build(),
+    ];
+    sheet.setConditionalFormatRules(rules);
+
+    SpreadsheetApp.flush();
+  });
+
+  SpreadsheetApp.getUi().alert('✅ Done! Status column deleted and Applied column added to both sheets.');
+}
+
 // ── Utility ───────────────────────────────────────────
 function jsonResponse(data) {
   return ContentService
