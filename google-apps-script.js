@@ -362,6 +362,70 @@ function fixStatusColumn() {
   SpreadsheetApp.getUi().alert('✅ Done! Status column deleted and Applied column added to both sheets.');
 }
 
+// ── Fix swapped Applied / Job URL columns ─────────────
+function fixColumnOrder() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  [SHEET_CAREER, SHEET_LINKEDIN].forEach(name => {
+    const sheet = ss.getSheetByName(name);
+    if (!sheet) return;
+
+    const lastRow = sheet.getLastRow();
+    const lastCol = sheet.getLastColumn();
+    if (lastRow < 2) return;
+
+    const headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
+    const appliedIdx = headers.indexOf('Applied'); // 0-based
+    const urlIdx     = headers.indexOf('Job URL'); // 0-based
+
+    if (appliedIdx === -1 || urlIdx === -1) return;
+
+    // Fix headers if swapped
+    if (appliedIdx > urlIdx) {
+      sheet.getRange(1, urlIdx + 1).setValue('Applied')
+        .setFontWeight('bold').setBackground('#4a86e8').setFontColor('#ffffff');
+      sheet.getRange(1, appliedIdx + 1).setValue('Job URL')
+        .setFontWeight('bold').setBackground('#4a86e8').setFontColor('#ffffff');
+    }
+
+    // The correct Applied column is whichever is at the lower index
+    const correctAppliedCol = Math.min(appliedIdx, urlIdx) + 1; // 1-based
+    const correctUrlCol     = Math.max(appliedIdx, urlIdx) + 1; // 1-based
+
+    // Fix row data: if Applied cell has a URL swap it with Job URL cell
+    const numRows = lastRow - 1;
+    const appliedVals = sheet.getRange(2, correctAppliedCol, numRows, 1).getValues();
+    const urlVals     = sheet.getRange(2, correctUrlCol,     numRows, 1).getValues();
+
+    let fixed = 0;
+    for (let i = 0; i < numRows; i++) {
+      const aVal = String(appliedVals[i][0] || '');
+      const uVal = String(urlVals[i][0] || '');
+      // If Applied cell looks like a URL and URL cell does not → swap
+      if (aVal.startsWith('http') && !uVal.startsWith('http')) {
+        appliedVals[i][0] = uVal;
+        urlVals[i][0]     = aVal;
+        fixed++;
+      }
+    }
+
+    if (fixed > 0) {
+      sheet.getRange(2, correctAppliedCol, numRows, 1).setValues(appliedVals);
+      sheet.getRange(2, correctUrlCol,     numRows, 1).setValues(urlVals);
+    }
+
+    // Re-apply dropdown to the Applied column
+    const range = sheet.getRange(2, correctAppliedCol, 2000, 1);
+    const rule = SpreadsheetApp.newDataValidation()
+      .requireValueInList(STATUS_OPTIONS, true).setAllowInvalid(true).build();
+    range.setDataValidation(rule);
+
+    SpreadsheetApp.flush();
+  });
+
+  SpreadsheetApp.getUi().alert('✅ Column order fixed! Applied and Job URL are now correct on both sheets.');
+}
+
 // ── Utility ───────────────────────────────────────────
 function jsonResponse(data) {
   return ContentService
