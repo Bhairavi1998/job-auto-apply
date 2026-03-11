@@ -44,10 +44,6 @@
     "careersUrl": "https://careers.rivian.com/careers-home/jobs"
   },
   {
-    "name": "Broadcom",
-    "careersUrl": "https://www.broadcom.com/company/careers"
-  },
-  {
     "name": "Autodesk Inc",
     "careersUrl": "https://www.autodesk.com/careers"
   },
@@ -168,10 +164,6 @@
     "careersUrl": "https://mtch.com/careers/"
   },
   {
-    "name": "M&T Bank Corporation",
-    "careersUrl": "https://www.mtb.com/careers"
-  },
-  {
     "name": "NVIDIA",
     "careersUrl": "https://www.nvidia.com/en-us/about-nvidia/careers/"
   },
@@ -256,10 +248,6 @@
     "careersUrl": "https://jobs.siemens.com/"
   },
   {
-    "name": "McKesson Corporation",
-    "careersUrl": "https://careers.mckesson.com/"
-  },
-  {
     "name": "Dun & Bradstreet Inc",
     "careersUrl": "https://careers.dnb.com/"
   },
@@ -274,14 +262,6 @@
   {
     "name": "Yahoo",
     "careersUrl": "https://www.yahooinc.com/careers/"
-  },
-  {
-    "name": "Juniper Networks Inc",
-    "careersUrl": "https://careers.juniper.net/"
-  },
-  {
-    "name": "Ansys Inc",
-    "careersUrl": "https://careers.ansys.com/"
   },
   {
     "name": "Indeed Inc",
@@ -302,14 +282,6 @@
   {
     "name": "New Relic Inc",
     "careersUrl": "https://newrelic.com/careers"
-  },
-  {
-    "name": "Northwestern Mutual",
-    "careersUrl": "https://careers.northwesternmutual.com/"
-  },
-  {
-    "name": "LabCorp",
-    "careersUrl": "https://careers.labcorp.com/"
   },
   {
     "name": "Stripe Inc",
@@ -360,10 +332,6 @@
     "careersUrl": "https://www.roku.com/jobs"
   },
   {
-    "name": "Sumo Logic Inc",
-    "careersUrl": "https://www.sumologic.com/company/careers"
-  },
-  {
     "name": "Red Hat Inc",
     "careersUrl": "https://www.redhat.com/en/jobs"
   },
@@ -394,10 +362,6 @@
   {
     "name": "Zoom Video Communications",
     "careersUrl": "https://careers.zoom.us"
-  },
-  {
-    "name": "Eli Lilly and Company",
-    "careersUrl": "https://careers.lilly.com"
   },
   {
     "name": "iHeartMedia",
@@ -436,24 +400,12 @@
     "careersUrl": "https://www.fortinet.com/corporate/careers"
   },
   {
-    "name": "John Wiley & Sons Inc",
-    "careersUrl": "https://careers.wiley.com"
-  },
-  {
     "name": "Magic Leap Inc",
     "careersUrl": "https://www.magicleap.com/careers"
   },
   {
     "name": "HTC America Innovation Inc",
     "careersUrl": "https://careers.htc.com"
-  },
-  {
-    "name": "AstraZeneca Pharmaceuticals LP",
-    "careersUrl": "https://careers.astrazeneca.com"
-  },
-  {
-    "name": "Genentech USA Inc",
-    "careersUrl": "https://careers.gene.com"
   },
   {
     "name": "Intuit Inc",
@@ -470,10 +422,6 @@
   {
     "name": "Samsung Semiconductor Inc",
     "careersUrl": "https://semiconductor.samsung.com/us/careers"
-  },
-  {
-    "name": "Proofpoint Inc",
-    "careersUrl": "https://www.proofpoint.com/us/company/careers"
   },
   {
     "name": "Shopify Inc",
@@ -508,10 +456,6 @@
     "careersUrl": "https://search-careers.gm.com/"
   },
   {
-    "name": "Boeing",
-    "careersUrl": "https://jobs.boeing.com/"
-  },
-  {
     "name": "Airbnb",
     "careersUrl": "https://careers.airbnb.com/"
   },
@@ -526,5 +470,173 @@
   {
     "name": "Accenture",
     "careersUrl": "https://www.accenture.com/us-en/careers"
+  },
+  {
+    "name": "Atlassian",
+    "careersUrl": "https://www.atlassian.com/company/careers"
+  },
+  {
+    "name": "PayPal",
+    "careersUrl": "https://careers.pypl.com/"
+  },
+  {
+    "name": "Intel Corporation",
+    "careersUrl": "https://jobs.intel.com/"
+  },
+  {
+    "name": "Dell Technologies",
+    "careersUrl": "https://jobs.dell.com/"
+  },
+  {
+    "name": "Palo Alto Networks",
+    "careersUrl": "https://jobs.paloaltonetworks.com/"
+  },
+  {
+    "name": "Datadog",
+    "careersUrl": "https://careers.datadoghq.com/"
+  },
+  {
+    "name": "Databricks",
+    "careersUrl": "https://www.databricks.com/company/careers"
+  },
+  {
+    "name": "CrowdStrike",
+    "careersUrl": "https://careers.crowdstrike.com/"
+  },
+  {
+    "name": "Snap Inc",
+    "careersUrl": "https://careers.snap.com/"
+  },
+  {
+    "name": "Capital One",
+    "careersUrl": "https://www.capitalonecareers.com/"
+  },
+  {
+    "name": "Walmart Global Tech",
+    "careersUrl": "https://careers.walmart.com/"
+  },
+  {
+    "name": "Cloudflare",
+    "careersUrl": "https://www.cloudflare.com/careers/"
+  },
+  {
+    "name": "Twilio",
+    "careersUrl": "https://www.twilio.com/en-us/company/jobs"
+  },
+  {
+    "name": "Spotify",
+    "careersUrl": "https://www.lifeatspotify.com/jobs"
+  },
+  {
+    "name": "DoorDash",
+    "careersUrl": "https://careers.doordash.com/"
+  },
+  {
+    "name": "Visa Inc",
+    "careersUrl": "https://careers.visa.com/"
+  },
+  {
+    "name": "Dropbox",
+    "careersUrl": "https://jobs.dropbox.com/"
+  },
+  {
+    "name": "Block Inc",
+    "careersUrl": "https://block.xyz/careers"
+  },
+  {
+    "name": "Coinbase",
+    "careersUrl": "https://www.coinbase.com/careers"
+  },
+  {
+    "name": "HP Inc",
+    "careersUrl": "https://careers.hp.com/"
+  },
+  {
+    "name": "Zscaler",
+    "careersUrl": "https://www.zscaler.com/company/careers"
+  },
+  {
+    "name": "Elastic",
+    "careersUrl": "https://www.elastic.co/about/careers"
+  },
+  {
+    "name": "Lucid Software",
+    "careersUrl": "https://www.lucid.co/careers"
+  },
+  {
+    "name": "Netflix",
+    "careersUrl": "https://jobs.netflix.com/"
+  },
+  {
+    "name": "Canva",
+    "careersUrl": "https://www.canva.com/careers/"
+  },
+  {
+    "name": "Miro",
+    "careersUrl": "https://miro.com/careers/"
+  },
+  {
+    "name": "Duolingo",
+    "careersUrl": "https://careers.duolingo.com/"
+  },
+  {
+    "name": "The Walt Disney Company",
+    "careersUrl": "https://jobs.disneycareers.com/"
+  },
+  {
+    "name": "Electronic Arts",
+    "careersUrl": "https://careers.ea.com/"
+  },
+  {
+    "name": "Roblox",
+    "careersUrl": "https://corp.roblox.com/careers/"
+  },
+  {
+    "name": "Unity Technologies",
+    "careersUrl": "https://careers.unity.com/"
+  },
+  {
+    "name": "Airtable",
+    "careersUrl": "https://airtable.com/careers"
+  },
+  {
+    "name": "Intercom",
+    "careersUrl": "https://www.intercom.com/careers"
+  },
+  {
+    "name": "Zendesk",
+    "careersUrl": "https://jobs.zendesk.com/"
+  },
+  {
+    "name": "Asana",
+    "careersUrl": "https://asana.com/jobs"
+  },
+  {
+    "name": "eBay",
+    "careersUrl": "https://careers.ebayinc.com/"
+  },
+  {
+    "name": "Etsy",
+    "careersUrl": "https://careers.etsy.com/"
+  },
+  {
+    "name": "Robinhood",
+    "careersUrl": "https://careers.robinhood.com/"
+  },
+  {
+    "name": "Webflow",
+    "careersUrl": "https://webflow.com/careers"
+  },
+  {
+    "name": "Riot Games",
+    "careersUrl": "https://www.riotgames.com/en/work-with-us"
+  },
+  {
+    "name": "OpenAI",
+    "careersUrl": "https://openai.com/careers/"
+  },
+  {
+    "name": "Anthropic",
+    "careersUrl": "https://www.anthropic.com/careers"
   }
 ]

@@ -2,15 +2,20 @@ name: Daily Job Scraper
 
 on:
   schedule:
-    # Runs at 9:00 AM UTC daily = 2:00 AM Arizona (MST) / 3:00 AM Arizona (MDT)
+    # Run 1: 8:00 AM Arizona (MST, UTC-7) on weekdays = 15:00 UTC Mon-Fri
+    #   → Catches fresh East/West Coast postings before the 10 AM applicant flood
+    # Run 2: 9:00 PM Arizona on Sunday = 04:00 UTC Monday
+    #   → Catches big-company posts scheduled Sunday night to go live Monday morning
+    # Arizona does NOT observe daylight saving, so UTC-7 is permanent
     # Adjust time: https://crontab.guru
-    - cron: '0 9 * * *'
+    - cron: '0 15 * * 1-5'
+    - cron: '0 4 * * 1'
   workflow_dispatch: # allows manual trigger from GitHub Actions tab
 
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
 
     steps:
       - name: Checkout repo
