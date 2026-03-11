@@ -226,7 +226,7 @@ async function scrapeCareerPages(keywords) {
   notifier.notifyInfo(`Career page scrape: ${companies.length} company(ies) to check.`);
 
   const { browser, context, isLocalChrome } = await getBrowser({
-    requireLocalChrome: true,
+    requireLocalChrome: !process.env.CI,
     purpose: 'Career page scraping'
   });
 

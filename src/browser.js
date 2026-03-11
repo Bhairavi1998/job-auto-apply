@@ -78,7 +78,7 @@ async function tryAutoStartLocalChrome() {
  */
 async function launchFreshBrowser() {
   const browser = await chromium.launch({
-    headless: false,
+    headless: !!process.env.CI,
     args: [
       '--disable-blink-features=AutomationControlled',
       '--no-sandbox',
