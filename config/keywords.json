@@ -120,6 +120,7 @@
   "filters": {
     "datePostedWithin": 1,
     "excludeEasyApply": true,
+    "h1bOnly": true,
     "jobTypes": ["fulltime", "contract", "internship"],
     "experienceLevel": ["entry", "mid"]
   },

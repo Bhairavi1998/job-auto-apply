@@ -1,6 +1,35 @@
 'use strict';
 
-// Pure scoring function — no side effects, no DB access, no imports needed
+const path = require('path');
+
+// Load H1B company list once at module startup
+let H1B_COMPANIES = [];
+try {
+  const h1bData = require(path.join(__dirname, '../config/h1b-companies.json'));
+  H1B_COMPANIES = (h1bData.companies || []).map(normalizeCompanyName);
+} catch {
+  // If file is missing, H1B filter will pass all companies through
+}
+
+function normalizeCompanyName(name) {
+  return (name || '')
+    .toLowerCase()
+    .replace(/\b(inc|llc|corp|corporation|co|ltd|limited|technologies|technology|tech|software|systems|solutions|group|holdings|international|global|enterprises|services|consulting|digital|labs|studio|studios)\b/g, '')
+    .replace(/[.,&]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function isKnownH1BSponsor(companyName) {
+  if (!H1B_COMPANIES.length) return true; // no list loaded → don't filter
+  const normalized = normalizeCompanyName(companyName);
+  if (!normalized) return false;
+  return H1B_COMPANIES.some(h1bCo => {
+    if (!h1bCo) return false;
+    // Match if either name contains the other (handles "Amazon Web Services" ↔ "Amazon")
+    return normalized.includes(h1bCo) || h1bCo.includes(normalized);
+  });
+}
 
 function getHoursAgo(dateStr) {
   if (!dateStr) return 999;
@@ -112,6 +141,11 @@ function passesFilters(job, keywords) {
 
   // Skip Easy Apply jobs if configured
   if (filters.excludeEasyApply && job.easy_apply) {
+    return false;
+  }
+
+  // H1B sponsor filter — only keep jobs at known large H1B-sponsoring companies
+  if (filters.h1bOnly && !isKnownH1BSponsor(job.company)) {
     return false;
   }
 
