@@ -29,20 +29,12 @@ jobs:
         run: npx playwright install chromium --with-deps
 
       - name: Create required directories
-        run: mkdir -p data output/resumes output/screenshots resume
-
-      - name: Write config files from secrets
-        env:
-          PROFILE_JSON: ${{ secrets.PROFILE_JSON }}
-          ANSWERS_JSON: ${{ secrets.ANSWERS_JSON }}
-        run: |
-          echo "$PROFILE_JSON" > config/profile.json
-          echo "$ANSWERS_JSON" > config/answers.json
+        run: mkdir -p data output/resumes output/screenshots
 
       - name: Initialize database
         run: node index.js --mode=setup
 
-      - name: Run career page scraper
+      - name: Run career page scraper → syncs to Google Sheets automatically
         env:
           GOOGLE_SCRIPT_URL: ${{ secrets.GOOGLE_SCRIPT_URL }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
