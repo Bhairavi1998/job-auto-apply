@@ -1,0 +1,31 @@
+{
+  "name": "job-auto-apply",
+  "version": "1.0.0",
+  "description": "Automated job application system",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "setup": "node index.js --mode=setup",
+    "session": "node index.js --mode=session",
+    "scrape": "node index.js --mode=scrape",
+    "apply": "node index.js --mode=apply",
+    "dashboard": "node index.js --mode=dashboard"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.5.0",
+    "chalk": "^4.1.2",
+    "cli-table3": "^0.6.5",
+    "docx": "^9.0.2",
+    "dotenv": "^16.4.7",
+    "googleapis": "^171.4.0",
+    "inquirer": "^8.2.6",
+    "node-cron": "^3.0.3",
+    "nodemailer": "^6.9.16",
+    "ora": "^5.4.1",
+    "playwright": "^1.49.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

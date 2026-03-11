@@ -1,0 +1,19 @@
+node_modules/
+data/
+output/
+resume/
+.env
+*.db
+*.db-journal
+config/profile.json
+config/answers.json
+config/*.local.json
+
+# Claude Code local settings
+.claude/
+
+# Scratch / dev files
+_*.js
+_*.txt
+_*.ps1
+_nul

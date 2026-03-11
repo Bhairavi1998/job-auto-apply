@@ -1,0 +1,59 @@
+name: Daily Job Scraper
+
+on:
+  schedule:
+    # Runs at 9:00 AM UTC daily = 2:00 AM Arizona (MST) / 3:00 AM Arizona (MDT)
+    # Adjust time: https://crontab.guru
+    - cron: '0 9 * * *'
+  workflow_dispatch: # allows manual trigger from GitHub Actions tab
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browser
+        run: npx playwright install chromium --with-deps
+
+      - name: Create required directories
+        run: mkdir -p data output/resumes output/screenshots resume
+
+      - name: Write config files from secrets
+        env:
+          PROFILE_JSON: ${{ secrets.PROFILE_JSON }}
+          ANSWERS_JSON: ${{ secrets.ANSWERS_JSON }}
+        run: |
+          echo "$PROFILE_JSON" > config/profile.json
+          echo "$ANSWERS_JSON" > config/answers.json
+
+      - name: Initialize database
+        run: node index.js --mode=setup
+
+      - name: Run career page scraper
+        env:
+          GOOGLE_SCRIPT_URL: ${{ secrets.GOOGLE_SCRIPT_URL }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+        run: node index.js --mode=scrape --source=career
+
+      - name: Upload database as artifact (for debugging)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: applications-db-${{ github.run_number }}
+          path: data/applications.db
+          retention-days: 30
