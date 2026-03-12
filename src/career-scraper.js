@@ -101,12 +101,22 @@ function httpsPost(url, body) {
 
 // ── US location check (shared by all ATS fetchers) ───────────────────────────
 
+const US_STATES = new Set([
+  'al','ak','az','ar','ca','co','ct','de','fl','ga','hi','id','il','in','ia','ks','ky',
+  'la','me','md','ma','mi','mn','ms','mo','mt','ne','nv','nh','nj','nm','ny','nc','nd',
+  'oh','ok','or','pa','ri','sc','sd','tn','tx','ut','vt','va','wa','wv','wi','wy','dc'
+]);
+
 function isUSLocation(location) {
   if (!location) return true; // unknown location → don't filter out
   const loc = location.toLowerCase();
-  if (loc.includes('remote') || loc.includes('united states') || loc.includes('anywhere')) return true;
-  // "City, ST" or "City, CA" patterns common in ATS
-  if (/,\s*[a-z]{2}$/i.test(loc)) return true;
+  if (loc.includes('remote') || loc.includes('united states') || loc.includes('anywhere') || loc.includes('usa') || loc.includes('u.s.')) return true;
+  // Reject explicitly non-US countries
+  const nonUS = ['canada','uk','united kingdom','india','germany','france','australia','netherlands','singapore','ireland','brazil','mexico','spain','italy','poland','sweden','israel'];
+  if (nonUS.some(c => loc.includes(c))) return false;
+  // "City, ST" — only accept known US state abbreviations
+  const stateMatch = loc.match(/,\s*([a-z]{2})(?:\s|$)/i);
+  if (stateMatch && US_STATES.has(stateMatch[1].toLowerCase())) return true;
   return false;
 }
 
