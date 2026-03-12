@@ -198,7 +198,8 @@ function scoreAndFilter(rawJobs, keywords) {
     if (!passesFilters({
       easy_apply:  0,
       date_posted: null,
-      location:    ''
+      location:    '',
+      source:      'career_page'
     }, keywords)) continue;
 
     scored.push({ ...raw, score, matchedKeywords });

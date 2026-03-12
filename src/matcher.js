@@ -144,8 +144,8 @@ function passesFilters(job, keywords) {
     return false;
   }
 
-  // H1B sponsor filter — only keep jobs at known large H1B-sponsoring companies
-  if (filters.h1bOnly && !isKnownH1BSponsor(job.company)) {
+  // H1B sponsor filter — only applies to LinkedIn jobs (career_page jobs are already curated via companies.json)
+  if (filters.h1bOnly && job.source === 'linkedin' && !isKnownH1BSponsor(job.company)) {
     return false;
   }
 

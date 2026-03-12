@@ -300,7 +300,9 @@ async function scrapeAll(keywords) {
           if (!passesFilters({
             easy_apply: raw.isEasyApply ? 1 : 0,
             date_posted: null,
-            location: raw.location
+            location: raw.location,
+            company: raw.company,
+            source: 'linkedin'
           }, keywords)) {
             termSkippedFilter++;
             continue;
