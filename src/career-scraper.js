@@ -700,6 +700,21 @@ async function scrapeCareerPages(keywords) {
     }
   }
 
+  // Sync any jobs that are in the local DB but never made it to Google Sheets
+  // (e.g. sync failed silently in a previous run)
+  try {
+    const unsynced = tracker.getUnsyncedJobs();
+    if (unsynced.length > 0) {
+      console.log(chalk.yellow(`\n  Retrying sync for ${unsynced.length} job(s) not yet in Google Sheets...`));
+      const careerUnsynced = unsynced.filter(j => !j.linkedin_url);
+      const linkedinUnsynced = unsynced.filter(j => !!j.linkedin_url);
+      if (careerUnsynced.length > 0) await syncJobsToSheet(careerUnsynced, 'career');
+      if (linkedinUnsynced.length > 0) await syncJobsToSheet(linkedinUnsynced, 'linkedin');
+      // Mark them all as synced
+      for (const j of unsynced) tracker.markJobSheetSynced(j.job_id);
+    }
+  } catch { /* non-fatal */ }
+
   return allNewJobs;
 }
 
