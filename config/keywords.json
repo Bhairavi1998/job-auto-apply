@@ -121,7 +121,7 @@
     "datePostedWithin": 1,
     "excludeEasyApply": true,
     "h1bOnly": false,
-    "useCompanyWhitelist": true,
+    "useCompanyWhitelist": false,
     "jobTypes": ["fulltime", "contract", "internship"],
     "experienceLevel": ["entry", "mid"]
   },
