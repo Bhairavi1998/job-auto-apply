@@ -100,9 +100,12 @@ async function fetchGreenhouseJobs(company, keywords) {
 
     if (rejectedReason || score < (keywords.minimumScore || 20)) continue;
 
+    // Pass date_posted: null to passesFilters so the datePostedWithin filter
+    // (designed for LinkedIn freshness) doesn't hard-reject career page jobs.
+    // Career page listings stay open for weeks/months — recency is irrelevant.
     if (!passesFilters({
       easy_apply: 0,
-      date_posted: datePosted,
+      date_posted: null,
       location,
       source: 'career_page'
     }, keywords)) continue;
@@ -151,9 +154,11 @@ async function fetchLeverJobs(company, keywords) {
 
     if (rejectedReason || score < (keywords.minimumScore || 20)) continue;
 
+    // Pass date_posted: null to passesFilters so the datePostedWithin filter
+    // (designed for LinkedIn freshness) doesn't hard-reject career page jobs.
     if (!passesFilters({
       easy_apply: 0,
-      date_posted: datePosted,
+      date_posted: null,
       location,
       source: 'career_page'
     }, keywords)) continue;
