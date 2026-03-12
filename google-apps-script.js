@@ -131,8 +131,11 @@ function addJobs(ss, jobs, source) {
     added++;
   });
 
-  // Re-apply dropdown to cover newly added rows
-  if (added > 0) applyStatusDropdown(sheet);
+  // Re-apply dropdown and color coding to cover newly added rows
+  if (added > 0) {
+    applyStatusDropdown(sheet);
+    applyStatusColors(sheet);
+  }
 
   return jsonResponse({ success: true, added, skipped });
 }
