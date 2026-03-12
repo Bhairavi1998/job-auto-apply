@@ -418,9 +418,18 @@ async function scrapeCareerPages(keywords) {
     notifier.notifyInfo(`${sheetJobIds.size} job(s) already in Google Sheets — will be skipped automatically.`);
   }
 
-  // Separate API companies from browser-only companies
+  // Separate API companies from browser-only companies.
+  // On CI (GitHub Actions), skip browser scraping entirely — JS-heavy pages
+  // always timeout on AWS IPs and return 0 results, wasting 40+ minutes.
   const apiCompanies = companies.filter(c => c.ats && c.atsSlug);
-  const browserCompanies = companies.filter(c => !(c.ats && c.atsSlug) && c.careersUrl);
+  const browserCompanies = process.env.CI
+    ? []
+    : companies.filter(c => !(c.ats && c.atsSlug) && c.careersUrl);
+
+  if (process.env.CI && apiCompanies.length < companies.length) {
+    const skipped = companies.length - apiCompanies.length;
+    console.log(chalk.gray(`  CI mode: skipping ${skipped} browser-only companies (no ATS API configured)`));
+  }
 
   const allNewJobs = [];
 
@@ -498,7 +507,7 @@ async function scrapeCareerPages(keywords) {
           // Navigate to career page
           await page.goto(company.careersUrl, {
             waitUntil: 'domcontentloaded',
-            timeout: 30000
+            timeout: 15000
           });
           await randomDelay(2000, 4000);
 
