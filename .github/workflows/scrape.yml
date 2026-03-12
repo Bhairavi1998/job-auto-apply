@@ -39,13 +39,14 @@ jobs:
       - name: Initialize database
         run: node index.js --mode=setup
 
-      - name: Run career page scraper → syncs to Google Sheets automatically
+      - name: Run LinkedIn scraper (companies from companies.json) → syncs to Google Sheets
         env:
           GOOGLE_SCRIPT_URL: ${{ secrets.GOOGLE_SCRIPT_URL }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
-        run: node index.js --mode=scrape --source=career
+          CI: true
+        run: node index.js --mode=scrape --source=linkedin
 
       - name: Upload database as artifact (for debugging)
         if: always()

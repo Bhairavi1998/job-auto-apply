@@ -11,6 +11,24 @@ try {
   // If file is missing, H1B filter will pass all companies through
 }
 
+// Load target company whitelist from companies.json once at module startup
+let WHITELISTED_COMPANIES = [];
+try {
+  const companiesData = require(path.join(__dirname, '../config/companies.json'));
+  WHITELISTED_COMPANIES = (Array.isArray(companiesData) ? companiesData : [])
+    .map(c => normalizeCompanyName(c.name))
+    .filter(Boolean);
+} catch {
+  // If file is missing, whitelist filter passes all companies through
+}
+
+function isWhitelistedCompany(companyName) {
+  if (!WHITELISTED_COMPANIES.length) return true;
+  const normalized = normalizeCompanyName(companyName);
+  if (!normalized) return false;
+  return WHITELISTED_COMPANIES.some(wl => normalized.includes(wl) || wl.includes(normalized));
+}
+
 function normalizeCompanyName(name) {
   return (name || '')
     .toLowerCase()
@@ -146,6 +164,11 @@ function passesFilters(job, keywords) {
 
   // H1B sponsor filter — only applies to LinkedIn jobs (career_page jobs are already curated via companies.json)
   if (filters.h1bOnly && job.source === 'linkedin' && !isKnownH1BSponsor(job.company)) {
+    return false;
+  }
+
+  // Company whitelist filter — only keep LinkedIn jobs from companies in companies.json
+  if (filters.useCompanyWhitelist && job.source === 'linkedin' && !isWhitelistedCompany(job.company)) {
     return false;
   }
 
