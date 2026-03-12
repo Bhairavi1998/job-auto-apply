@@ -266,6 +266,16 @@ function getUnsyncedJobs() {
   });
 }
 
+// Get all jobs (used to reconcile DB vs Google Sheets)
+function getAllJobs() {
+  const db = getDb();
+  const rows = db.prepare('SELECT * FROM jobs ORDER BY date_found DESC').all();
+  return rows.map(r => {
+    if (r.matched_keywords) r.matched_keywords = JSON.parse(r.matched_keywords);
+    return r;
+  });
+}
+
 function getStats() {
   const db = getDb();
   const rows = db.prepare('SELECT status, COUNT(*) as count FROM jobs GROUP BY status').all();
@@ -516,6 +526,7 @@ module.exports = {
   isDuplicate,
   markJobSheetSynced,
   getUnsyncedJobs,
+  getAllJobs,
   getStats,
   getRecentJobs,
   createApplication,

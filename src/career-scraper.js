@@ -700,20 +700,28 @@ async function scrapeCareerPages(keywords) {
     }
   }
 
-  // Sync any jobs that are in the local DB but never made it to Google Sheets
-  // (e.g. sync failed silently in a previous run)
+  // Reconcile: find all jobs in local DB that are NOT in Google Sheets
+  // Use sheetJobIds (fetched fresh from the real sheet) as source of truth —
+  // sheet_synced flag is unreliable (marked done even when Apps Script silently failed).
   try {
-    const unsynced = tracker.getUnsyncedJobs();
-    if (unsynced.length > 0) {
-      console.log(chalk.yellow(`\n  Retrying sync for ${unsynced.length} job(s) not yet in Google Sheets...`));
-      const careerUnsynced = unsynced.filter(j => !j.linkedin_url);
-      const linkedinUnsynced = unsynced.filter(j => !!j.linkedin_url);
-      if (careerUnsynced.length > 0) await syncJobsToSheet(careerUnsynced, 'career');
-      if (linkedinUnsynced.length > 0) await syncJobsToSheet(linkedinUnsynced, 'linkedin');
-      // Mark them all as synced
-      for (const j of unsynced) tracker.markJobSheetSynced(j.job_id);
+    const allDbJobs = tracker.getAllJobs();
+    const missingFromSheet = allDbJobs.filter(j => !sheetJobIds.has(j.job_id));
+    if (missingFromSheet.length > 0) {
+      console.log(chalk.yellow(`\n  Syncing ${missingFromSheet.length} job(s) missing from Google Sheets...`));
+      const careerJobs   = missingFromSheet.filter(j => !j.linkedin_url);
+      const linkedinJobs = missingFromSheet.filter(j => !!j.linkedin_url);
+      // Send in batches of 50 to avoid Apps Script timeout
+      const BATCH = 50;
+      for (let i = 0; i < careerJobs.length; i += BATCH)
+        await syncJobsToSheet(careerJobs.slice(i, i + BATCH), 'career');
+      for (let i = 0; i < linkedinJobs.length; i += BATCH)
+        await syncJobsToSheet(linkedinJobs.slice(i, i + BATCH), 'linkedin');
+      // Mark all as synced
+      for (const j of missingFromSheet) tracker.markJobSheetSynced(j.job_id);
     }
-  } catch { /* non-fatal */ }
+  } catch (err) {
+    console.log(chalk.yellow(`  Sheet reconciliation error: ${err.message}`));
+  }
 
   return allNewJobs;
 }
