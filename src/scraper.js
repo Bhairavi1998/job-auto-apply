@@ -4,6 +4,7 @@ const tracker = require('./tracker');
 const { scoreJob, passesFilters } = require('./matcher');
 const notifier = require('./notifier');
 const { getBrowser, applyStealthPatch, closeBrowser } = require('./browser');
+const { getExistingJobIds } = require('./sheets');
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -127,8 +128,13 @@ async function scrapeJobsFromPage(page) {
           const hasEasyApply = cardText.includes('Easy Apply') ||
             !!card.querySelector('.job-card-container__apply-method, [class*="easy-apply"]');
 
+          // Detect "Applied" badge — LinkedIn shows this on jobs you already applied to
+          const hasApplied = cardText.includes('Applied') &&
+            (!!card.querySelector('.job-card-container__footer-item--applied, [class*="applied"], .tvm__text--positive') ||
+             /\bApplied\b/.test(cardText));
+
           if (title && company) {
-            results.push({ jobId, title, company, location, linkedinUrl, isEasyApply: hasEasyApply });
+            results.push({ jobId, title, company, location, linkedinUrl, isEasyApply: hasEasyApply, isApplied: hasApplied });
           }
         } catch {}
       }
@@ -219,6 +225,15 @@ async function scrapeAll(keywords) {
   notifier.notifyInfo(`Starting LinkedIn scrape (${keywords.searchTerms.length} search terms)...`);
   notifier.notifyInfo('Easy Apply jobs are EXCLUDED — only company portal jobs will be saved.');
 
+  // Fetch skipped companies from Google Sheets
+  const { jobIds: sheetJobIds, skippedCompanies } = await getExistingJobIds();
+  if (sheetJobIds.size > 0) {
+    notifier.notifyInfo(`${sheetJobIds.size} job(s) already in Google Sheets — will be skipped.`);
+  }
+  if (skippedCompanies.size > 0) {
+    notifier.notifyInfo(`${skippedCompanies.size} company(ies) marked as Skip — will be excluded.`);
+  }
+
   // Scraping must use local Chrome so saved profile/session/extensions are available.
   const { browser, context, isLocalChrome } = await getBrowser({
     requireLocalChrome: true,
@@ -255,7 +270,7 @@ async function scrapeAll(keywords) {
       }
 
       notifier.notifyInfo(`Searching: "${term}"...`);
-      let termNew = 0, termSkippedEasyApply = 0, termSkippedScore = 0, termSkippedFilter = 0, termDup = 0;
+      let termNew = 0, termSkippedEasyApply = 0, termSkippedScore = 0, termSkippedFilter = 0, termDup = 0, termSkippedApplied = 0, termSkippedCompany = 0;
 
       for (let pageNum = 1; pageNum <= maxPagesPerTerm; pageNum++) {
         if (totalSaved >= maxJobs) break;
@@ -283,6 +298,18 @@ async function scrapeAll(keywords) {
         for (const raw of rawJobs) {
           if (totalSaved >= maxJobs) break;
 
+          // ── Skip jobs already applied to on LinkedIn ────────────────────
+          if (raw.isApplied) {
+            termSkippedApplied++;
+            continue;
+          }
+
+          // ── Skip companies marked as Skip in Google Sheets ─────────────
+          if (skippedCompanies.has(raw.company.toLowerCase().trim())) {
+            termSkippedCompany++;
+            continue;
+          }
+
           // ── STRICT Easy Apply filter — skip at card level ───────────────
           if (raw.isEasyApply) {
             termSkippedEasyApply++;
@@ -292,7 +319,7 @@ async function scrapeAll(keywords) {
           // Dedup check using LinkedIn URL or composite key
           const jobKey = raw.linkedinUrl || `${raw.company}|${raw.title}`;
           const jobId = tracker.generateJobId(raw.company, raw.title, jobKey);
-          if (tracker.isDuplicate(jobId)) {
+          if (tracker.isDuplicate(jobId) || sheetJobIds.has(jobId)) {
             termDup++;
             continue;
           }
@@ -352,6 +379,8 @@ async function scrapeAll(keywords) {
         `     → ${chalk.green(termNew + ' new portal jobs')}` +
         ` | ${chalk.gray(termDup + ' already seen')}` +
         ` | ${chalk.yellow(termSkippedEasyApply + ' Easy Apply skipped')}` +
+        ` | ${chalk.gray(termSkippedApplied + ' already applied')}` +
+        ` | ${chalk.gray(termSkippedCompany + ' skipped companies')}` +
         ` | ${chalk.gray(termSkippedFilter + ' filtered out')}` +
         ` | ${chalk.gray(termSkippedScore + ' below score threshold')}`
       );
