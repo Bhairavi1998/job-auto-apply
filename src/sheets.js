@@ -246,14 +246,17 @@ async function updateHiringPostInSheet(postId, messageSent) {
  */
 async function getExistingJobIds() {
   const scriptUrl = process.env.GOOGLE_SCRIPT_URL;
-  if (!scriptUrl) return new Set();
+  if (!scriptUrl) return { jobIds: new Set(), skippedCompanies: new Set() };
 
   try {
     const response = await httpsRequest(scriptUrl, { method: 'GET' }, null);
     const data = JSON.parse(response);
-    return new Set(data.job_ids || []);
+    return {
+      jobIds: new Set(data.job_ids || []),
+      skippedCompanies: new Set((data.skipped_companies || []).map(c => c.toLowerCase().trim()))
+    };
   } catch {
-    return new Set(); // Non-fatal — fall back to DB-only dedup
+    return { jobIds: new Set(), skippedCompanies: new Set() };
   }
 }
 

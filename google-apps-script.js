@@ -42,21 +42,36 @@ function doGet(e) {
   try {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const ids = [];
+    const skippedCompanies = {};  // { companyName: skipCount }
 
     [SHEET_CAREER, SHEET_LINKEDIN].forEach(name => {
       const sheet = ss.getSheetByName(name);
       if (!sheet || sheet.getLastRow() < 2) return;
-      sheet.getRange(2, JOB_ID_COL, sheet.getLastRow() - 1, 1)
-        .getValues()
-        .forEach(r => { if (r[0]) ids.push(String(r[0])); });
+      const numRows = sheet.getLastRow() - 1;
+      // Get job_id (col B), company (col D), and status (col H) in one read
+      const jobIds   = sheet.getRange(2, JOB_ID_COL, numRows, 1).getValues();
+      const companies = sheet.getRange(2, 4, numRows, 1).getValues();       // Column D = Company
+      const statuses  = sheet.getRange(2, JOB_STATUS_COL, numRows, 1).getValues();
+
+      for (var i = 0; i < numRows; i++) {
+        if (jobIds[i][0]) ids.push(String(jobIds[i][0]));
+        var status = String(statuses[i][0] || '').toLowerCase().trim();
+        var company = String(companies[i][0] || '').trim();
+        if (status === 'skip' && company) {
+          skippedCompanies[company] = (skippedCompanies[company] || 0) + 1;
+        }
+      }
     });
 
     return ContentService
-      .createTextOutput(JSON.stringify({ job_ids: ids }))
+      .createTextOutput(JSON.stringify({
+        job_ids: ids,
+        skipped_companies: Object.keys(skippedCompanies)
+      }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService
-      .createTextOutput(JSON.stringify({ job_ids: [], error: err.message }))
+      .createTextOutput(JSON.stringify({ job_ids: [], skipped_companies: [], error: err.message }))
       .setMimeType(ContentService.MimeType.JSON);
   }
 }

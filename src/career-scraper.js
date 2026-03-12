@@ -524,9 +524,12 @@ async function scrapeCareerPages(keywords) {
   // Fetch job IDs already in Google Sheets so we never re-add them.
   // This is critical on GitHub Actions where the SQLite DB resets each run.
   notifier.notifyInfo('Checking Google Sheets for already-seen jobs...');
-  const sheetJobIds = await getExistingJobIds();
+  const { jobIds: sheetJobIds, skippedCompanies } = await getExistingJobIds();
   if (sheetJobIds.size > 0) {
     notifier.notifyInfo(`${sheetJobIds.size} job(s) already in Google Sheets — will be skipped automatically.`);
+  }
+  if (skippedCompanies.size > 0) {
+    notifier.notifyInfo(`${skippedCompanies.size} company(ies) marked as Skip in Google Sheets — will be excluded.`);
   }
 
   // Separate API companies from browser-only companies.
@@ -553,6 +556,11 @@ async function scrapeCareerPages(keywords) {
       const atsLabel = company.ats === 'greenhouse' ? 'Greenhouse' : company.ats === 'lever' ? 'Lever' : 'Workday';
       console.log(chalk.cyan(`\n  [${ci + 1}/${apiCompanies.length}] ${company.name}`) +
                   chalk.gray(` (${atsLabel})`));
+
+      if (skippedCompanies.has(company.name.toLowerCase().trim())) {
+        console.log(chalk.gray(`  ⊘ Skipping — marked as Skip in Google Sheets`));
+        continue;
+      }
 
       try {
         let jobs = [];
@@ -615,6 +623,11 @@ async function scrapeCareerPages(keywords) {
         const company = browserCompanies[ci];
         console.log(chalk.cyan(`\n  [${ci + 1}/${browserCompanies.length}] ${company.name}`));
         console.log(chalk.gray(`  ${company.careersUrl}`));
+
+        if (skippedCompanies.has(company.name.toLowerCase().trim())) {
+          console.log(chalk.gray(`  ⊘ Skipping — marked as Skip in Google Sheets`));
+          continue;
+        }
 
         try {
           // Navigate to career page
