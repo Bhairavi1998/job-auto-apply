@@ -13,7 +13,9 @@
   },
   {
     "name": "ServiceNow",
-    "careersUrl": "https://careers.servicenow.com/jobs/"
+    "careersUrl": "https://careers.servicenow.com/jobs/",
+    "ats": "workday",
+    "atsApiUrl": "https://servicenow.wd5.myworkdayjobs.com/wday/cxs/servicenow/External/jobs"
   },
   {
     "name": "Figma Inc",
@@ -29,7 +31,9 @@
   },
   {
     "name": "Adobe Inc",
-    "careersUrl": "https://careers.adobe.com/"
+    "careersUrl": "https://careers.adobe.com/",
+    "ats": "workday",
+    "atsApiUrl": "https://adobe.wd5.myworkdayjobs.com/wday/cxs/adobe/external/jobs"
   },
   {
     "name": "Lucid Motors",
@@ -53,7 +57,9 @@
   },
   {
     "name": "Autodesk Inc",
-    "careersUrl": "https://www.autodesk.com/careers"
+    "careersUrl": "https://www.autodesk.com/careers",
+    "ats": "workday",
+    "atsApiUrl": "https://autodesk.wd1.myworkdayjobs.com/wday/cxs/adsk/ADSK/jobs"
   },
   {
     "name": "CarGurus Inc",
@@ -63,7 +69,9 @@
   },
   {
     "name": "Cisco Systems Inc",
-    "careersUrl": "https://jobs.cisco.com/"
+    "careersUrl": "https://jobs.cisco.com/",
+    "ats": "workday",
+    "atsApiUrl": "https://cisco.wd5.myworkdayjobs.com/wday/cxs/cisco/External/jobs"
   },
   {
     "name": "ESRI",
@@ -71,7 +79,9 @@
   },
   {
     "name": "Expedia Inc",
-    "careersUrl": "https://www.expediagroup.com/careers/"
+    "careersUrl": "https://www.expediagroup.com/careers/",
+    "ats": "workday",
+    "atsApiUrl": "https://expediagroup.wd5.myworkdayjobs.com/wday/cxs/expediagroup/search/jobs"
   },
   {
     "name": "Fidelity",
@@ -109,7 +119,9 @@
   },
   {
     "name": "Mastercard",
-    "careersUrl": "https://careers.mastercard.com/"
+    "careersUrl": "https://careers.mastercard.com/",
+    "ats": "workday",
+    "atsApiUrl": "https://mastercard.wd1.myworkdayjobs.com/wday/cxs/mastercard/CorporateCareers/jobs"
   },
   {
     "name": "Medidata Solutions",
@@ -129,7 +141,9 @@
   },
   {
     "name": "Motorola Solutions",
-    "careersUrl": "https://www.motorolasolutions.com/en_us/about/careers.html"
+    "careersUrl": "https://www.motorolasolutions.com/en_us/about/careers.html",
+    "ats": "workday",
+    "atsApiUrl": "https://motorolasolutions.wd5.myworkdayjobs.com/wday/cxs/motorolasolutions/External/jobs"
   },
   {
     "name": "Planview Inc",
@@ -137,7 +151,9 @@
   },
   {
     "name": "Thomson Reuters",
-    "careersUrl": "https://www.thomsonreuters.com/en/careers.html"
+    "careersUrl": "https://www.thomsonreuters.com/en/careers.html",
+    "ats": "workday",
+    "atsApiUrl": "https://thomsonreuters.wd5.myworkdayjobs.com/wday/cxs/thomsonreuters/External_Career_Site/jobs"
   },
   {
     "name": "Sprinklr Inc",
@@ -183,7 +199,9 @@
   },
   {
     "name": "NVIDIA",
-    "careersUrl": "https://www.nvidia.com/en-us/about-nvidia/careers/"
+    "careersUrl": "https://www.nvidia.com/en-us/about-nvidia/careers/",
+    "ats": "workday",
+    "atsApiUrl": "https://nvidia.wd5.myworkdayjobs.com/wday/cxs/nvidia/nvidiaexternalcareersite/jobs"
   },
   {
     "name": "Philips",
@@ -257,7 +275,9 @@
   },
   {
     "name": "Salesforce Inc",
-    "careersUrl": "https://careers.salesforce.com/"
+    "careersUrl": "https://careers.salesforce.com/",
+    "ats": "workday",
+    "atsApiUrl": "https://salesforce.wd12.myworkdayjobs.com/wday/cxs/Salesforce/External_Career_Site/jobs"
   },
   {
     "name": "SAP America Inc",
@@ -339,7 +359,9 @@
   },
   {
     "name": "Uber Technologies Inc",
-    "careersUrl": "https://www.uber.com/us/en/careers"
+    "careersUrl": "https://www.uber.com/us/en/careers",
+    "ats": "greenhouse",
+    "atsSlug": "uber"
   },
   {
     "name": "Lyft Inc",
@@ -489,7 +511,9 @@
   },
   {
     "name": "Intuit Inc",
-    "careersUrl": "https://jobs.intuit.com"
+    "careersUrl": "https://jobs.intuit.com",
+    "ats": "workday",
+    "atsApiUrl": "https://intuit.wd1.myworkdayjobs.com/wday/cxs/Intuit/carrers_intuit/jobs"
   },
   {
     "name": "Pinterest Inc",
@@ -541,11 +565,15 @@
   },
   {
     "name": "Qualcomm",
-    "careersUrl": "https://www.qualcomm.com/company/careers"
+    "careersUrl": "https://www.qualcomm.com/company/careers",
+    "ats": "workday",
+    "atsApiUrl": "https://qualcomm.wd5.myworkdayjobs.com/wday/cxs/qualcomm/External/jobs"
   },
   {
     "name": "General Motors",
-    "careersUrl": "https://search-careers.gm.com/"
+    "careersUrl": "https://search-careers.gm.com/",
+    "ats": "workday",
+    "atsApiUrl": "https://generalmotors.wd5.myworkdayjobs.com/wday/cxs/GM_Careers/Global/jobs"
   },
   {
     "name": "Airbnb",
@@ -573,15 +601,21 @@
   },
   {
     "name": "PayPal",
-    "careersUrl": "https://careers.pypl.com/"
+    "careersUrl": "https://careers.pypl.com/",
+    "ats": "workday",
+    "atsApiUrl": "https://paypal.wd1.myworkdayjobs.com/wday/cxs/jobs/jobs"
   },
   {
     "name": "Intel Corporation",
-    "careersUrl": "https://jobs.intel.com/"
+    "careersUrl": "https://jobs.intel.com/",
+    "ats": "workday",
+    "atsApiUrl": "https://intel.wd1.myworkdayjobs.com/wday/cxs/intel/External/jobs"
   },
   {
     "name": "Dell Technologies",
-    "careersUrl": "https://jobs.dell.com/"
+    "careersUrl": "https://jobs.dell.com/",
+    "ats": "workday",
+    "atsApiUrl": "https://dell.wd1.myworkdayjobs.com/wday/cxs/ExternalNonPublic/jobs"
   },
   {
     "name": "Palo Alto Networks",
@@ -615,7 +649,9 @@
   },
   {
     "name": "Capital One",
-    "careersUrl": "https://www.capitalonecareers.com/"
+    "careersUrl": "https://www.capitalonecareers.com/",
+    "ats": "workday",
+    "atsApiUrl": "https://capitalone.wd1.myworkdayjobs.com/wday/cxs/Capital_One/US_Jobs/jobs"
   },
   {
     "name": "Walmart Global Tech",
@@ -715,7 +751,9 @@
   },
   {
     "name": "The Walt Disney Company",
-    "careersUrl": "https://jobs.disneycareers.com/"
+    "careersUrl": "https://jobs.disneycareers.com/",
+    "ats": "workday",
+    "atsApiUrl": "https://disney.wd5.myworkdayjobs.com/wday/cxs/disney/disneycareersite/jobs"
   },
   {
     "name": "Electronic Arts",

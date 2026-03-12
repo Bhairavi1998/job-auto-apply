@@ -62,108 +62,172 @@ function httpsGet(url) {
   });
 }
 
+// ── Simple HTTPS POST → JSON ─────────────────────────────────────────────────
+
+function httpsPost(url, body) {
+  return new Promise((resolve, reject) => {
+    const parsed = new URL(url);
+    const bodyStr = JSON.stringify(body);
+    const req = https.request({
+      hostname: parsed.hostname,
+      path: parsed.pathname + parsed.search,
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(bodyStr),
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        'Accept': 'application/json'
+      },
+      timeout: 15000
+    }, (res) => {
+      if (res.statusCode !== 200) {
+        res.resume();
+        return reject(new Error(`HTTP ${res.statusCode}`));
+      }
+      let responseBody = '';
+      res.setEncoding('utf8');
+      res.on('data', chunk => { responseBody += chunk; });
+      res.on('end', () => {
+        try { resolve(JSON.parse(responseBody)); }
+        catch (e) { reject(new Error('Invalid JSON: ' + e.message)); }
+      });
+    });
+    req.on('error', reject);
+    req.on('timeout', () => { req.destroy(); reject(new Error('Request timed out')); });
+    req.write(bodyStr);
+    req.end();
+  });
+}
+
+// ── US location check (shared by all ATS fetchers) ───────────────────────────
+
+function isUSLocation(location) {
+  if (!location) return true; // unknown location → don't filter out
+  const loc = location.toLowerCase();
+  if (loc.includes('remote') || loc.includes('united states') || loc.includes('anywhere')) return true;
+  // "City, ST" or "City, CA" patterns common in ATS
+  if (/,\s*[a-z]{2}$/i.test(loc)) return true;
+  return false;
+}
+
+// ── Shared scorer/filter for ATS results ─────────────────────────────────────
+
+function scoreAndFilterATSJob({ title, description, location, jobUrl, datePosted }, keywords) {
+  const minScore = keywords.minimumScore || 20;
+  if (!isUSLocation(location)) return null;
+
+  const { score, matchedKeywords, rejectedReason } = scoreJob({
+    title, description, location, date_posted: datePosted
+  }, keywords);
+
+  if (rejectedReason || score < minScore) return null;
+
+  // date_posted: null → skip datePostedWithin filter (career pages stay open for months)
+  if (!passesFilters({ easy_apply: 0, date_posted: null, location, source: 'career_page' }, keywords)) return null;
+
+  return { title, location, url: jobUrl, score, matchedKeywords, datePosted };
+}
+
 // ── Greenhouse public API ─────────────────────────────────────────────────────
 // GET https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true
-// Returns { jobs: [{ id, title, location: { name }, absolute_url, updated_at, content }] }
 
 async function fetchGreenhouseJobs(company, keywords) {
   const slug = company.atsSlug;
-  const url = `https://boards-api.greenhouse.io/v1/boards/${slug}/jobs?content=true`;
-
   let data;
   try {
-    data = await httpsGet(url);
+    data = await httpsGet(`https://boards-api.greenhouse.io/v1/boards/${slug}/jobs?content=true`);
   } catch (err) {
     throw new Error(`Greenhouse API error (${slug}): ${err.message}`);
   }
 
-  const jobs = Array.isArray(data.jobs) ? data.jobs : [];
   const results = [];
-
-  for (const j of jobs) {
-    const title = (j.title || '').trim();
-    const location = (j.location && j.location.name) ? j.location.name : '';
-    const jobUrl = j.absolute_url || '';
-    const description = j.content || '';
-    const datePosted = j.updated_at || null;
-
-    // Use location filter: only US or remote
-    const locLower = location.toLowerCase();
-    const isUS = locLower.includes('united states') || locLower.includes(', us') ||
-                 locLower.includes('remote') || locLower === '' || locLower === 'anywhere';
-
-    if (!isUS) continue;
-
-    const { score, matchedKeywords, rejectedReason } = scoreJob({
-      title, description, location, date_posted: datePosted
+  for (const j of (Array.isArray(data.jobs) ? data.jobs : [])) {
+    const job = scoreAndFilterATSJob({
+      title:       (j.title || '').trim(),
+      description: j.content || '',
+      location:    (j.location && j.location.name) ? j.location.name : '',
+      jobUrl:      j.absolute_url || '',
+      datePosted:  j.updated_at || null
     }, keywords);
-
-    if (rejectedReason || score < (keywords.minimumScore || 20)) continue;
-
-    // Pass date_posted: null to passesFilters so the datePostedWithin filter
-    // (designed for LinkedIn freshness) doesn't hard-reject career page jobs.
-    // Career page listings stay open for weeks/months — recency is irrelevant.
-    if (!passesFilters({
-      easy_apply: 0,
-      date_posted: null,
-      location,
-      source: 'career_page'
-    }, keywords)) continue;
-
-    results.push({ title, location, url: jobUrl, score, matchedKeywords, datePosted });
+    if (job) results.push(job);
   }
-
   return results;
 }
 
 // ── Lever public API ──────────────────────────────────────────────────────────
 // GET https://api.lever.co/v0/postings/{slug}?mode=json&state=published
-// Returns [{ id, text, categories: { location }, hostedUrl, createdAt, descriptionPlain }]
 
 async function fetchLeverJobs(company, keywords) {
   const slug = company.atsSlug;
-  const url = `https://api.lever.co/v0/postings/${slug}?mode=json&state=published`;
-
   let data;
   try {
-    data = await httpsGet(url);
+    data = await httpsGet(`https://api.lever.co/v0/postings/${slug}?mode=json&state=published`);
   } catch (err) {
     throw new Error(`Lever API error (${slug}): ${err.message}`);
   }
 
-  const postings = Array.isArray(data) ? data : [];
+  const results = [];
+  for (const j of (Array.isArray(data) ? data : [])) {
+    const job = scoreAndFilterATSJob({
+      title:       (j.text || '').trim(),
+      description: j.descriptionPlain || '',
+      location:    (j.categories && j.categories.location) ? j.categories.location : '',
+      jobUrl:      j.hostedUrl || '',
+      datePosted:  j.createdAt ? new Date(j.createdAt).toISOString() : null
+    }, keywords);
+    if (job) results.push(job);
+  }
+  return results;
+}
+
+// ── Workday public API ────────────────────────────────────────────────────────
+// POST {atsApiUrl} with { appliedFacets:{}, limit:20, offset:0, searchText }
+// Each company stores its full API URL in companies.json as "atsApiUrl".
+// Job URL: replace /wday/cxs/{tenant}/{site}/jobs with /en-US/{site}{externalPath}
+
+const WORKDAY_SEARCH_TERMS = [
+  'UX Designer', 'Product Designer', 'UI Designer', 'UX Researcher', 'Interaction Designer'
+];
+
+async function fetchWorkdayJobs(company, keywords) {
+  const apiUrl = company.atsApiUrl;
+
+  // Derive site base for job link construction
+  // API: https://adobe.wd5.myworkdayjobs.com/wday/cxs/adobe/external/jobs
+  // Job: https://adobe.wd5.myworkdayjobs.com/en-US/external{externalPath}
+  let siteBase = '';
+  try {
+    const u = new URL(apiUrl);
+    const parts = u.pathname.split('/').filter(Boolean); // ['wday','cxs','tenant','site','jobs']
+    siteBase = `${u.origin}/en-US/${parts[3] || ''}`;
+  } catch {}
+
+  // Search each term and deduplicate by externalPath
+  const seen = new Set();
   const results = [];
 
-  for (const j of postings) {
-    const title = (j.text || '').trim();
-    const location = (j.categories && j.categories.location) ? j.categories.location : '';
-    const jobUrl = j.hostedUrl || '';
-    const description = j.descriptionPlain || '';
-    const datePosted = j.createdAt ? new Date(j.createdAt).toISOString() : null;
+  for (const searchText of WORKDAY_SEARCH_TERMS) {
+    let data;
+    try {
+      data = await httpsPost(apiUrl, { appliedFacets: {}, limit: 20, offset: 0, searchText });
+    } catch {
+      continue; // one search term failing is fine, try the rest
+    }
 
-    // Use location filter: only US or remote
-    const locLower = location.toLowerCase();
-    const isUS = locLower.includes('united states') || locLower.includes(', us') ||
-                 locLower.includes('remote') || locLower === '' || locLower === 'anywhere';
+    for (const j of (data.jobPostings || [])) {
+      const extPath = j.externalPath || '';
+      if (!extPath || seen.has(extPath)) continue;
+      seen.add(extPath);
 
-    if (!isUS) continue;
-
-    const { score, matchedKeywords, rejectedReason } = scoreJob({
-      title, description, location, date_posted: datePosted
-    }, keywords);
-
-    if (rejectedReason || score < (keywords.minimumScore || 20)) continue;
-
-    // Pass date_posted: null to passesFilters so the datePostedWithin filter
-    // (designed for LinkedIn freshness) doesn't hard-reject career page jobs.
-    if (!passesFilters({
-      easy_apply: 0,
-      date_posted: null,
-      location,
-      source: 'career_page'
-    }, keywords)) continue;
-
-    results.push({ title, location, url: jobUrl, score, matchedKeywords, datePosted });
+      const job = scoreAndFilterATSJob({
+        title:       (j.title || '').trim(),
+        description: '',
+        location:    j.locationsText || '',
+        jobUrl:      siteBase + extPath,
+        datePosted:  null
+      }, keywords);
+      if (job) results.push(job);
+    }
   }
 
   return results;
@@ -183,7 +247,7 @@ function loadCompanies() {
       notifier.notifyWarning('companies.json should be a JSON array. Found: ' + typeof data);
       return [];
     }
-    return data.filter(c => c && c.name && (c.careersUrl || (c.ats && c.atsSlug)));
+    return data.filter(c => c && c.name && (c.careersUrl || (c.ats && (c.atsSlug || c.atsApiUrl))));
   } catch (err) {
     notifier.notifyWarning('Could not parse companies.json: ' + err.message);
     return [];
@@ -421,10 +485,10 @@ async function scrapeCareerPages(keywords) {
   // Separate API companies from browser-only companies.
   // On CI (GitHub Actions), skip browser scraping entirely — JS-heavy pages
   // always timeout on AWS IPs and return 0 results, wasting 40+ minutes.
-  const apiCompanies = companies.filter(c => c.ats && c.atsSlug);
+  const apiCompanies = companies.filter(c => c.ats && (c.atsSlug || c.atsApiUrl));
   const browserCompanies = process.env.CI
     ? []
-    : companies.filter(c => !(c.ats && c.atsSlug) && c.careersUrl);
+    : companies.filter(c => !(c.ats && (c.atsSlug || c.atsApiUrl)) && c.careersUrl);
 
   if (process.env.CI && apiCompanies.length < companies.length) {
     const skipped = companies.length - apiCompanies.length;
@@ -439,7 +503,7 @@ async function scrapeCareerPages(keywords) {
 
     for (let ci = 0; ci < apiCompanies.length; ci++) {
       const company = apiCompanies[ci];
-      const atsLabel = company.ats === 'greenhouse' ? 'Greenhouse' : 'Lever';
+      const atsLabel = company.ats === 'greenhouse' ? 'Greenhouse' : company.ats === 'lever' ? 'Lever' : 'Workday';
       console.log(chalk.cyan(`\n  [${ci + 1}/${apiCompanies.length}] ${company.name}`) +
                   chalk.gray(` (${atsLabel})`));
 
@@ -449,6 +513,8 @@ async function scrapeCareerPages(keywords) {
           jobs = await fetchGreenhouseJobs(company, keywords);
         } else if (company.ats === 'lever') {
           jobs = await fetchLeverJobs(company, keywords);
+        } else if (company.ats === 'workday') {
+          jobs = await fetchWorkdayJobs(company, keywords);
         }
 
         console.log(chalk.gray(`  ${jobs.length} matching job(s) found`));
