@@ -7,10 +7,15 @@
  * extracts job listings using multi-layer heuristics, scores them
  * against the user's keywords, and inserts matches into the DB.
  *
+ * For companies with a known ATS (Greenhouse / Lever), we call the
+ * public JSON API directly — much faster and more reliable than
+ * browser-based scraping of JS-heavy pages.
+ *
  * Jobs found here flow into the same --mode=apply pipeline.
  */
 
 const fs = require('fs');
+const https = require('https');
 const path = require('path');
 const chalk = require('chalk');
 const tracker = require('./tracker');
@@ -23,6 +28,140 @@ const { getBrowser, applyStealthPatch, closeBrowser } = require('./browser');
 
 function randomDelay(min = 800, max = 3000) {
   return new Promise(r => setTimeout(r, Math.floor(Math.random() * (max - min) + min)));
+}
+
+// ── Simple HTTPS GET → JSON ──────────────────────────────────────────────────
+
+function httpsGet(url) {
+  return new Promise((resolve, reject) => {
+    const req = https.get(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (compatible; JobBot/1.0)',
+        'Accept': 'application/json'
+      },
+      timeout: 15000
+    }, (res) => {
+      if (res.statusCode === 301 || res.statusCode === 302) {
+        // Follow single redirect
+        return httpsGet(res.headers.location).then(resolve).catch(reject);
+      }
+      if (res.statusCode !== 200) {
+        res.resume();
+        return reject(new Error(`HTTP ${res.statusCode}`));
+      }
+      let body = '';
+      res.setEncoding('utf8');
+      res.on('data', chunk => { body += chunk; });
+      res.on('end', () => {
+        try { resolve(JSON.parse(body)); }
+        catch (e) { reject(new Error('Invalid JSON: ' + e.message)); }
+      });
+    });
+    req.on('error', reject);
+    req.on('timeout', () => { req.destroy(); reject(new Error('Request timed out')); });
+  });
+}
+
+// ── Greenhouse public API ─────────────────────────────────────────────────────
+// GET https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true
+// Returns { jobs: [{ id, title, location: { name }, absolute_url, updated_at, content }] }
+
+async function fetchGreenhouseJobs(company, keywords) {
+  const slug = company.atsSlug;
+  const url = `https://boards-api.greenhouse.io/v1/boards/${slug}/jobs?content=true`;
+
+  let data;
+  try {
+    data = await httpsGet(url);
+  } catch (err) {
+    throw new Error(`Greenhouse API error (${slug}): ${err.message}`);
+  }
+
+  const jobs = Array.isArray(data.jobs) ? data.jobs : [];
+  const results = [];
+
+  for (const j of jobs) {
+    const title = (j.title || '').trim();
+    const location = (j.location && j.location.name) ? j.location.name : '';
+    const jobUrl = j.absolute_url || '';
+    const description = j.content || '';
+    const datePosted = j.updated_at || null;
+
+    // Use location filter: only US or remote
+    const locLower = location.toLowerCase();
+    const isUS = locLower.includes('united states') || locLower.includes(', us') ||
+                 locLower.includes('remote') || locLower === '' || locLower === 'anywhere';
+
+    if (!isUS) continue;
+
+    const { score, matchedKeywords, rejectedReason } = scoreJob({
+      title, description, location, date_posted: datePosted
+    }, keywords);
+
+    if (rejectedReason || score < (keywords.minimumScore || 20)) continue;
+
+    if (!passesFilters({
+      easy_apply: 0,
+      date_posted: datePosted,
+      location,
+      source: 'career_page'
+    }, keywords)) continue;
+
+    results.push({ title, location, url: jobUrl, score, matchedKeywords, datePosted });
+  }
+
+  return results;
+}
+
+// ── Lever public API ──────────────────────────────────────────────────────────
+// GET https://api.lever.co/v0/postings/{slug}?mode=json&state=published
+// Returns [{ id, text, categories: { location }, hostedUrl, createdAt, descriptionPlain }]
+
+async function fetchLeverJobs(company, keywords) {
+  const slug = company.atsSlug;
+  const url = `https://api.lever.co/v0/postings/${slug}?mode=json&state=published`;
+
+  let data;
+  try {
+    data = await httpsGet(url);
+  } catch (err) {
+    throw new Error(`Lever API error (${slug}): ${err.message}`);
+  }
+
+  const postings = Array.isArray(data) ? data : [];
+  const results = [];
+
+  for (const j of postings) {
+    const title = (j.text || '').trim();
+    const location = (j.categories && j.categories.location) ? j.categories.location : '';
+    const jobUrl = j.hostedUrl || '';
+    const description = j.descriptionPlain || '';
+    const datePosted = j.createdAt ? new Date(j.createdAt).toISOString() : null;
+
+    // Use location filter: only US or remote
+    const locLower = location.toLowerCase();
+    const isUS = locLower.includes('united states') || locLower.includes(', us') ||
+                 locLower.includes('remote') || locLower === '' || locLower === 'anywhere';
+
+    if (!isUS) continue;
+
+    const { score, matchedKeywords, rejectedReason } = scoreJob({
+      title, description, location, date_posted: datePosted
+    }, keywords);
+
+    if (rejectedReason || score < (keywords.minimumScore || 20)) continue;
+
+    if (!passesFilters({
+      easy_apply: 0,
+      date_posted: datePosted,
+      location,
+      source: 'career_page'
+    }, keywords)) continue;
+
+    results.push({ title, location, url: jobUrl, score, matchedKeywords, datePosted });
+  }
+
+  return results;
 }
 
 // ── Load companies.json ──────────────────────────────────────────────────────
@@ -39,7 +178,7 @@ function loadCompanies() {
       notifier.notifyWarning('companies.json should be a JSON array. Found: ' + typeof data);
       return [];
     }
-    return data.filter(c => c && c.name && c.careersUrl);
+    return data.filter(c => c && c.name && (c.careersUrl || (c.ats && c.atsSlug)));
   } catch (err) {
     notifier.notifyWarning('Could not parse companies.json: ' + err.message);
     return [];
@@ -209,6 +348,46 @@ function scoreAndFilter(rawJobs, keywords) {
   return scored;
 }
 
+// ── Save a list of jobs to DB (shared by API and browser paths) ───────────────
+
+function saveJobs(jobs, companyName, sheetJobIds) {
+  let newCount = 0, dupCount = 0;
+
+  for (const job of jobs) {
+    const jobId = tracker.generateJobId(companyName, job.title, job.url);
+
+    if (sheetJobIds.has(jobId) || tracker.isDuplicate(jobId)) {
+      dupCount++;
+      continue;
+    }
+
+    const jobData = {
+      job_id:           jobId,
+      title:            job.title,
+      company:          companyName,
+      location:         job.location || '',
+      job_url:          job.url,
+      linkedin_url:     null,
+      date_posted:      job.datePosted || null,
+      score:            job.score,
+      matched_keywords: job.matchedKeywords,
+      easy_apply:       0
+    };
+
+    if (tracker.insertJob(jobData)) {
+      newCount++;
+      console.log(
+        chalk.green(`  + ${job.title}`) +
+        chalk.gray(` [${job.score}/100]`) +
+        (job.location ? chalk.gray(` • ${job.location}`) : '') +
+        chalk.cyan(' [Career Page]')
+      );
+    }
+  }
+
+  return { newCount, dupCount };
+}
+
 // ── Main entry: scrape all career pages ──────────────────────────────────────
 
 async function scrapeCareerPages(keywords) {
@@ -234,104 +413,164 @@ async function scrapeCareerPages(keywords) {
     notifier.notifyInfo(`${sheetJobIds.size} job(s) already in Google Sheets — will be skipped automatically.`);
   }
 
-  const { browser, context, isLocalChrome } = await getBrowser({
-    requireLocalChrome: !process.env.CI,
-    purpose: 'Career page scraping'
-  });
-
-  const page = await context.newPage();
-  await applyStealthPatch(page);
+  // Separate API companies from browser-only companies
+  const apiCompanies = companies.filter(c => c.ats && c.atsSlug);
+  const browserCompanies = companies.filter(c => !(c.ats && c.atsSlug) && c.careersUrl);
 
   const allNewJobs = [];
 
-  try {
-    for (let ci = 0; ci < companies.length; ci++) {
-      const company = companies[ci];
-      console.log(chalk.cyan(`\n  [${ci + 1}/${companies.length}] ${company.name}`));
-      console.log(chalk.gray(`  ${company.careersUrl}`));
+  // ── Phase 1: ATS API companies (no browser needed) ──────────────────────────
+  if (apiCompanies.length > 0) {
+    console.log(chalk.bold.white(`\n━━ Phase 1: ATS API (${apiCompanies.length} companies) ━━`));
+
+    for (let ci = 0; ci < apiCompanies.length; ci++) {
+      const company = apiCompanies[ci];
+      const atsLabel = company.ats === 'greenhouse' ? 'Greenhouse' : 'Lever';
+      console.log(chalk.cyan(`\n  [${ci + 1}/${apiCompanies.length}] ${company.name}`) +
+                  chalk.gray(` (${atsLabel})`));
 
       try {
-        // Navigate to career page
-        await page.goto(company.careersUrl, {
-          waitUntil: 'domcontentloaded',
-          timeout: 30000
-        });
-        await randomDelay(2000, 4000);
-
-        // Try to use search box with user's search terms
-        const searched = await trySearchOnPage(page, keywords.searchTerms);
-        if (searched) {
-          console.log(chalk.gray(`  Searched for: "${keywords.searchTerms[0]}"`));
+        let jobs = [];
+        if (company.ats === 'greenhouse') {
+          jobs = await fetchGreenhouseJobs(company, keywords);
+        } else if (company.ats === 'lever') {
+          jobs = await fetchLeverJobs(company, keywords);
         }
 
-        // Extract job links
-        const rawJobs = await extractJobLinks(page, company.name);
-        console.log(chalk.gray(`  Found ${rawJobs.length} job link(s) on page`));
+        console.log(chalk.gray(`  ${jobs.length} matching job(s) found`));
 
-        if (rawJobs.length === 0) {
-          console.log(chalk.gray('  No job links detected — try checking the URL or page structure'));
-          continue;
-        }
+        const { newCount, dupCount } = saveJobs(jobs, company.name, sheetJobIds);
+        console.log(
+          `  -> ${chalk.green(newCount + ' new')} | ${chalk.gray(dupCount + ' already seen')}`
+        );
 
-        // Score and filter using job title only
-        const scoredJobs = scoreAndFilter(rawJobs, keywords);
-        console.log(chalk.gray(`  ${scoredJobs.length} match(es) after scoring (min score: ${keywords.minimumScore || 20})`));
-
-        let companyNew = 0, companyDup = 0;
-
-        for (const job of scoredJobs) {
+        for (const job of jobs) {
           const jobId = tracker.generateJobId(company.name, job.title, job.url);
+          if (!sheetJobIds.has(jobId)) {
+            allNewJobs.push({
+              job_id:           jobId,
+              title:            job.title,
+              company:          company.name,
+              location:         job.location || '',
+              job_url:          job.url,
+              linkedin_url:     null,
+              date_posted:      job.datePosted || null,
+              score:            job.score,
+              matched_keywords: job.matchedKeywords,
+              easy_apply:       0
+            });
+          }
+        }
 
-          // Skip if already in Google Sheets (survives DB resets on GitHub Actions)
-          // or already in the local SQLite DB
-          if (sheetJobIds.has(jobId) || tracker.isDuplicate(jobId)) {
-            companyDup++;
+      } catch (err) {
+        notifier.notifyWarning(`Failed to fetch ${company.name} via API: ${err.message}`);
+      }
+
+      // Polite delay between API calls
+      if (ci < apiCompanies.length - 1) await randomDelay(400, 800);
+    }
+  }
+
+  // ── Phase 2: Browser-based scraping for non-ATS companies ───────────────────
+  if (browserCompanies.length > 0) {
+    console.log(chalk.bold.white(`\n━━ Phase 2: Browser scraping (${browserCompanies.length} companies) ━━`));
+
+    const { browser, context, isLocalChrome } = await getBrowser({
+      requireLocalChrome: !process.env.CI,
+      purpose: 'Career page scraping'
+    });
+
+    const page = await context.newPage();
+    await applyStealthPatch(page);
+
+    try {
+      for (let ci = 0; ci < browserCompanies.length; ci++) {
+        const company = browserCompanies[ci];
+        console.log(chalk.cyan(`\n  [${ci + 1}/${browserCompanies.length}] ${company.name}`));
+        console.log(chalk.gray(`  ${company.careersUrl}`));
+
+        try {
+          // Navigate to career page
+          await page.goto(company.careersUrl, {
+            waitUntil: 'domcontentloaded',
+            timeout: 30000
+          });
+          await randomDelay(2000, 4000);
+
+          // Try to use search box with user's search terms
+          const searched = await trySearchOnPage(page, keywords.searchTerms);
+          if (searched) {
+            console.log(chalk.gray(`  Searched for: "${keywords.searchTerms[0]}"`));
+          }
+
+          // Extract job links
+          const rawJobs = await extractJobLinks(page, company.name);
+          console.log(chalk.gray(`  Found ${rawJobs.length} job link(s) on page`));
+
+          if (rawJobs.length === 0) {
+            console.log(chalk.gray('  No job links detected — try checking the URL or page structure'));
             continue;
           }
 
-          const jobData = {
-            job_id: jobId,
-            title: job.title,
-            company: company.name,
-            location: '',
-            job_url: job.url,
-            linkedin_url: null,
-            date_posted: null,
-            score: job.score,
-            matched_keywords: job.matchedKeywords,
-            easy_apply: 0
-          };
+          // Score and filter using job title only
+          const scoredJobs = scoreAndFilter(rawJobs, keywords);
+          console.log(chalk.gray(`  ${scoredJobs.length} match(es) after scoring (min score: ${keywords.minimumScore || 20})`));
 
-          const inserted = tracker.insertJob(jobData);
-          if (inserted) {
-            companyNew++;
-            allNewJobs.push(jobData);
-            console.log(
-              chalk.green(`  + ${job.title}`) +
-              chalk.gray(` [${job.score}/100]`) +
-              chalk.cyan(' [Career Page]')
-            );
+          let companyNew = 0, companyDup = 0;
+
+          for (const job of scoredJobs) {
+            const jobId = tracker.generateJobId(company.name, job.title, job.url);
+
+            // Skip if already in Google Sheets or local DB
+            if (sheetJobIds.has(jobId) || tracker.isDuplicate(jobId)) {
+              companyDup++;
+              continue;
+            }
+
+            const jobData = {
+              job_id:           jobId,
+              title:            job.title,
+              company:          company.name,
+              location:         '',
+              job_url:          job.url,
+              linkedin_url:     null,
+              date_posted:      null,
+              score:            job.score,
+              matched_keywords: job.matchedKeywords,
+              easy_apply:       0
+            };
+
+            const inserted = tracker.insertJob(jobData);
+            if (inserted) {
+              companyNew++;
+              allNewJobs.push(jobData);
+              console.log(
+                chalk.green(`  + ${job.title}`) +
+                chalk.gray(` [${job.score}/100]`) +
+                chalk.cyan(' [Career Page]')
+              );
+            }
           }
+
+          console.log(
+            `  -> ${chalk.green(companyNew + ' new')}` +
+            ` | ${chalk.gray(companyDup + ' already seen')}` +
+            ` | ${chalk.gray((rawJobs.length - scoredJobs.length) + ' below threshold')}`
+          );
+
+        } catch (err) {
+          notifier.notifyWarning(`Failed to scrape ${company.name}: ${err.message}`);
         }
 
-        console.log(
-          `  -> ${chalk.green(companyNew + ' new')}` +
-          ` | ${chalk.gray(companyDup + ' already seen')}` +
-          ` | ${chalk.gray((rawJobs.length - scoredJobs.length) + ' below threshold')}`
-        );
-
-      } catch (err) {
-        notifier.notifyWarning(`Failed to scrape ${company.name}: ${err.message}`);
+        // Polite delay between companies
+        if (ci < browserCompanies.length - 1) await randomDelay(3000, 5000);
       }
-
-      // Polite delay between companies
-      if (ci < companies.length - 1) await randomDelay(3000, 5000);
+    } catch (err) {
+      notifier.notifyError('Career scraper error', err);
+    } finally {
+      await page.close().catch(() => {});
+      await closeBrowser(browser, isLocalChrome);
     }
-  } catch (err) {
-    notifier.notifyError('Career scraper error', err);
-  } finally {
-    await page.close().catch(() => {});
-    await closeBrowser(browser, isLocalChrome);
   }
 
   return allNewJobs;

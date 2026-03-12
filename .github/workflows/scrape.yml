@@ -39,7 +39,16 @@ jobs:
       - name: Initialize database
         run: node index.js --mode=setup
 
-      - name: Run LinkedIn scraper (companies from companies.json) → syncs to Google Sheets
+      - name: Run career page scraper (ATS API + browser) → syncs to Google Sheets
+        env:
+          GOOGLE_SCRIPT_URL: ${{ secrets.GOOGLE_SCRIPT_URL }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+          CI: true
+        run: node index.js --mode=scrape --source=career
+
+      - name: Run LinkedIn scraper → syncs to Google Sheets
         env:
           GOOGLE_SCRIPT_URL: ${{ secrets.GOOGLE_SCRIPT_URL }}
           SMTP_USER: ${{ secrets.SMTP_USER }}

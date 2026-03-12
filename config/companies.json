@@ -17,11 +17,15 @@
   },
   {
     "name": "Figma Inc",
-    "careersUrl": "https://www.figma.com/careers/#job-openings"
+    "careersUrl": "https://www.figma.com/careers/#job-openings",
+    "ats": "greenhouse",
+    "atsSlug": "figma"
   },
   {
     "name": "Notion Labs Inc",
-    "careersUrl": "https://www.notion.com/careers"
+    "careersUrl": "https://www.notion.com/careers",
+    "ats": "greenhouse",
+    "atsSlug": "notionlabs"
   },
   {
     "name": "Adobe Inc",
@@ -29,7 +33,9 @@
   },
   {
     "name": "Lucid Motors",
-    "careersUrl": "https://lucidmotors.com/careers"
+    "careersUrl": "https://lucidmotors.com/careers",
+    "ats": "greenhouse",
+    "atsSlug": "lucidmotors"
   },
   {
     "name": "Tesla",
@@ -41,7 +47,9 @@
   },
   {
     "name": "Rivian",
-    "careersUrl": "https://careers.rivian.com/careers-home/jobs"
+    "careersUrl": "https://careers.rivian.com/careers-home/jobs",
+    "ats": "greenhouse",
+    "atsSlug": "rivian"
   },
   {
     "name": "Autodesk Inc",
@@ -49,7 +57,9 @@
   },
   {
     "name": "CarGurus Inc",
-    "careersUrl": "https://careers.cargurus.com/"
+    "careersUrl": "https://careers.cargurus.com/",
+    "ats": "greenhouse",
+    "atsSlug": "cargurus"
   },
   {
     "name": "Cisco Systems Inc",
@@ -73,7 +83,9 @@
   },
   {
     "name": "Instacart",
-    "careersUrl": "https://instacart.careers/"
+    "careersUrl": "https://instacart.careers/",
+    "ats": "greenhouse",
+    "atsSlug": "instacart"
   },
   {
     "name": "Home Depot",
@@ -129,7 +141,9 @@
   },
   {
     "name": "Sprinklr Inc",
-    "careersUrl": "https://careers.sprinklr.com/"
+    "careersUrl": "https://careers.sprinklr.com/",
+    "ats": "lever",
+    "atsSlug": "sprinklr"
   },
   {
     "name": "The MathWorks Inc",
@@ -157,11 +171,15 @@
   },
   {
     "name": "Mapbox Inc",
-    "careersUrl": "https://www.mapbox.com/careers"
+    "careersUrl": "https://www.mapbox.com/careers",
+    "ats": "greenhouse",
+    "atsSlug": "mapbox"
   },
   {
     "name": "Match Group",
-    "careersUrl": "https://mtch.com/careers/"
+    "careersUrl": "https://mtch.com/careers/",
+    "ats": "greenhouse",
+    "atsSlug": "mtch"
   },
   {
     "name": "NVIDIA",
@@ -177,7 +195,9 @@
   },
   {
     "name": "ServiceTitan Inc",
-    "careersUrl": "https://www.servicetitan.com/careers"
+    "careersUrl": "https://www.servicetitan.com/careers",
+    "ats": "greenhouse",
+    "atsSlug": "servicetitan"
   },
   {
     "name": "Truist Bank",
@@ -185,7 +205,9 @@
   },
   {
     "name": "Verily Life Sciences",
-    "careersUrl": "https://verily.com/careers/"
+    "careersUrl": "https://verily.com/careers/",
+    "ats": "lever",
+    "atsSlug": "verily"
   },
   {
     "name": "ByteDance Inc",
@@ -197,11 +219,15 @@
   },
   {
     "name": "Epic Games Inc",
-    "careersUrl": "https://www.epicgames.com/site/en-US/careers"
+    "careersUrl": "https://www.epicgames.com/site/en-US/careers",
+    "ats": "greenhouse",
+    "atsSlug": "epicgames"
   },
   {
     "name": "Care.com Inc",
-    "careersUrl": "https://www.care.com/careers"
+    "careersUrl": "https://www.care.com/careers",
+    "ats": "greenhouse",
+    "atsSlug": "carecom"
   },
   {
     "name": "Activision Publishing",
@@ -213,15 +239,21 @@
   },
   {
     "name": "Snowflake Inc",
-    "careersUrl": "https://careers.snowflake.com/"
+    "careersUrl": "https://careers.snowflake.com/",
+    "ats": "greenhouse",
+    "atsSlug": "snowflake"
   },
   {
     "name": "Upwork Inc",
-    "careersUrl": "https://www.upwork.com/careers"
+    "careersUrl": "https://www.upwork.com/careers",
+    "ats": "greenhouse",
+    "atsSlug": "upwork"
   },
   {
     "name": "Flexport Inc",
-    "careersUrl": "https://www.flexport.com/careers"
+    "careersUrl": "https://www.flexport.com/careers",
+    "ats": "greenhouse",
+    "atsSlug": "flexport"
   },
   {
     "name": "Salesforce Inc",
@@ -233,11 +265,15 @@
   },
   {
     "name": "Outreach Corporation",
-    "careersUrl": "https://careers.outreach.io/"
+    "careersUrl": "https://careers.outreach.io/",
+    "ats": "lever",
+    "atsSlug": "outreach"
   },
   {
     "name": "Grammarly Inc",
-    "careersUrl": "https://www.grammarly.com/jobs"
+    "careersUrl": "https://www.grammarly.com/jobs",
+    "ats": "greenhouse",
+    "atsSlug": "grammarly"
   },
   {
     "name": "Siemens Healthineers",
@@ -269,7 +305,9 @@
   },
   {
     "name": "Dolby Laboratories Inc",
-    "careersUrl": "https://jobs.dolby.com/"
+    "careersUrl": "https://jobs.dolby.com/",
+    "ats": "greenhouse",
+    "atsSlug": "dolby"
   },
   {
     "name": "GoDaddy",
@@ -277,19 +315,27 @@
   },
   {
     "name": "Nutanix Inc",
-    "careersUrl": "https://www.nutanix.com/company/careers"
+    "careersUrl": "https://www.nutanix.com/company/careers",
+    "ats": "greenhouse",
+    "atsSlug": "nutanix"
   },
   {
     "name": "New Relic Inc",
-    "careersUrl": "https://newrelic.com/careers"
+    "careersUrl": "https://newrelic.com/careers",
+    "ats": "greenhouse",
+    "atsSlug": "newrelic"
   },
   {
     "name": "Stripe Inc",
-    "careersUrl": "https://stripe.com/jobs"
+    "careersUrl": "https://stripe.com/jobs",
+    "ats": "greenhouse",
+    "atsSlug": "stripe"
   },
   {
     "name": "HubSpot Inc",
-    "careersUrl": "https://www.hubspot.com/careers"
+    "careersUrl": "https://www.hubspot.com/careers",
+    "ats": "greenhouse",
+    "atsSlug": "hubspot"
   },
   {
     "name": "Uber Technologies Inc",
@@ -297,39 +343,57 @@
   },
   {
     "name": "Lyft Inc",
-    "careersUrl": "https://www.lyft.com/careers"
+    "careersUrl": "https://www.lyft.com/careers",
+    "ats": "greenhouse",
+    "atsSlug": "lyft"
   },
   {
     "name": "Zillow Inc",
-    "careersUrl": "https://www.zillowgroup.com/careers"
+    "careersUrl": "https://www.zillowgroup.com/careers",
+    "ats": "greenhouse",
+    "atsSlug": "zillow"
   },
   {
     "name": "Waymo LLC",
-    "careersUrl": "https://waymo.com/careers"
+    "careersUrl": "https://waymo.com/careers",
+    "ats": "greenhouse",
+    "atsSlug": "waymo"
   },
   {
     "name": "MongoDB Inc",
-    "careersUrl": "https://www.mongodb.com/careers"
+    "careersUrl": "https://www.mongodb.com/careers",
+    "ats": "greenhouse",
+    "atsSlug": "mongodb"
   },
   {
     "name": "Okta Inc",
-    "careersUrl": "https://www.okta.com/company/careers"
+    "careersUrl": "https://www.okta.com/company/careers",
+    "ats": "greenhouse",
+    "atsSlug": "okta"
   },
   {
     "name": "Dynatrace LLC",
-    "careersUrl": "https://careers.dynatrace.com"
+    "careersUrl": "https://careers.dynatrace.com",
+    "ats": "greenhouse",
+    "atsSlug": "dynatrace"
   },
   {
     "name": "Workato Inc",
-    "careersUrl": "https://www.workato.com/company/careers"
+    "careersUrl": "https://www.workato.com/company/careers",
+    "ats": "greenhouse",
+    "atsSlug": "workato"
   },
   {
     "name": "Zoox Inc",
-    "careersUrl": "https://zoox.com/careers"
+    "careersUrl": "https://zoox.com/careers",
+    "ats": "greenhouse",
+    "atsSlug": "zoox"
   },
   {
     "name": "Roku Inc",
-    "careersUrl": "https://www.roku.com/jobs"
+    "careersUrl": "https://www.roku.com/jobs",
+    "ats": "greenhouse",
+    "atsSlug": "roku"
   },
   {
     "name": "Red Hat Inc",
@@ -345,11 +409,15 @@
   },
   {
     "name": "Q2 Software Inc",
-    "careersUrl": "https://www.q2.com/company/careers"
+    "careersUrl": "https://www.q2.com/company/careers",
+    "ats": "greenhouse",
+    "atsSlug": "q2ebanking"
   },
   {
     "name": "Chewy Inc",
-    "careersUrl": "https://careers.chewy.com"
+    "careersUrl": "https://careers.chewy.com",
+    "ats": "greenhouse",
+    "atsSlug": "chewy"
   },
   {
     "name": "Starbucks",
@@ -357,11 +425,15 @@
   },
   {
     "name": "SeatGeek Inc",
-    "careersUrl": "https://seatgeek.com/jobs"
+    "careersUrl": "https://seatgeek.com/jobs",
+    "ats": "greenhouse",
+    "atsSlug": "seatgeek"
   },
   {
     "name": "Zoom Video Communications",
-    "careersUrl": "https://careers.zoom.us"
+    "careersUrl": "https://careers.zoom.us",
+    "ats": "greenhouse",
+    "atsSlug": "zoom"
   },
   {
     "name": "iHeartMedia",
@@ -369,7 +441,9 @@
   },
   {
     "name": "Supernal LLC",
-    "careersUrl": "https://supernal.aero/careers"
+    "careersUrl": "https://supernal.aero/careers",
+    "ats": "greenhouse",
+    "atsSlug": "supernal"
   },
   {
     "name": "NBCUniversal Media LLC",
@@ -385,7 +459,9 @@
   },
   {
     "name": "Hugging Face Inc",
-    "careersUrl": "https://huggingface.co/careers"
+    "careersUrl": "https://huggingface.co/careers",
+    "ats": "lever",
+    "atsSlug": "huggingface"
   },
   {
     "name": "ACE American Insurance Company (Chubb)",
@@ -397,11 +473,15 @@
   },
   {
     "name": "Fortinet Inc",
-    "careersUrl": "https://www.fortinet.com/corporate/careers"
+    "careersUrl": "https://www.fortinet.com/corporate/careers",
+    "ats": "greenhouse",
+    "atsSlug": "fortinet"
   },
   {
     "name": "Magic Leap Inc",
-    "careersUrl": "https://www.magicleap.com/careers"
+    "careersUrl": "https://www.magicleap.com/careers",
+    "ats": "greenhouse",
+    "atsSlug": "magicleap"
   },
   {
     "name": "HTC America Innovation Inc",
@@ -413,11 +493,15 @@
   },
   {
     "name": "Pinterest Inc",
-    "careersUrl": "https://www.pinterestcareers.com"
+    "careersUrl": "https://www.pinterestcareers.com",
+    "ats": "greenhouse",
+    "atsSlug": "pinterest"
   },
   {
     "name": "DocuSign Inc",
-    "careersUrl": "https://careers.docusign.com"
+    "careersUrl": "https://careers.docusign.com",
+    "ats": "greenhouse",
+    "atsSlug": "docusign"
   },
   {
     "name": "Samsung Semiconductor Inc",
@@ -425,19 +509,27 @@
   },
   {
     "name": "Shopify Inc",
-    "careersUrl": "https://www.shopify.com/careers"
+    "careersUrl": "https://www.shopify.com/careers",
+    "ats": "greenhouse",
+    "atsSlug": "shopify"
   },
   {
     "name": "Wayfair LLC",
-    "careersUrl": "https://www.wayfair.com/careers"
+    "careersUrl": "https://www.wayfair.com/careers",
+    "ats": "greenhouse",
+    "atsSlug": "wayfair"
   },
   {
     "name": "Peloton Interactive Inc",
-    "careersUrl": "https://careers.onepeloton.com"
+    "careersUrl": "https://careers.onepeloton.com",
+    "ats": "greenhouse",
+    "atsSlug": "onepeloton"
   },
   {
     "name": "UiPath Inc",
-    "careersUrl": "https://www.uipath.com/careers"
+    "careersUrl": "https://www.uipath.com/careers",
+    "ats": "greenhouse",
+    "atsSlug": "uipath"
   },
   {
     "name": "Amazon",
@@ -457,7 +549,9 @@
   },
   {
     "name": "Airbnb",
-    "careersUrl": "https://careers.airbnb.com/"
+    "careersUrl": "https://careers.airbnb.com/",
+    "ats": "greenhouse",
+    "atsSlug": "airbnb"
   },
   {
     "name": "JPMorgan Chase",
@@ -473,7 +567,9 @@
   },
   {
     "name": "Atlassian",
-    "careersUrl": "https://www.atlassian.com/company/careers"
+    "careersUrl": "https://www.atlassian.com/company/careers",
+    "ats": "greenhouse",
+    "atsSlug": "atlassian"
   },
   {
     "name": "PayPal",
@@ -489,23 +585,33 @@
   },
   {
     "name": "Palo Alto Networks",
-    "careersUrl": "https://jobs.paloaltonetworks.com/"
+    "careersUrl": "https://jobs.paloaltonetworks.com/",
+    "ats": "greenhouse",
+    "atsSlug": "paloaltonetworks"
   },
   {
     "name": "Datadog",
-    "careersUrl": "https://careers.datadoghq.com/"
+    "careersUrl": "https://careers.datadoghq.com/",
+    "ats": "greenhouse",
+    "atsSlug": "datadoghq"
   },
   {
     "name": "Databricks",
-    "careersUrl": "https://www.databricks.com/company/careers"
+    "careersUrl": "https://www.databricks.com/company/careers",
+    "ats": "greenhouse",
+    "atsSlug": "databricks"
   },
   {
     "name": "CrowdStrike",
-    "careersUrl": "https://careers.crowdstrike.com/"
+    "careersUrl": "https://careers.crowdstrike.com/",
+    "ats": "greenhouse",
+    "atsSlug": "crowdstrike"
   },
   {
     "name": "Snap Inc",
-    "careersUrl": "https://careers.snap.com/"
+    "careersUrl": "https://careers.snap.com/",
+    "ats": "greenhouse",
+    "atsSlug": "snap"
   },
   {
     "name": "Capital One",
@@ -517,19 +623,27 @@
   },
   {
     "name": "Cloudflare",
-    "careersUrl": "https://www.cloudflare.com/careers/"
+    "careersUrl": "https://www.cloudflare.com/careers/",
+    "ats": "greenhouse",
+    "atsSlug": "cloudflare"
   },
   {
     "name": "Twilio",
-    "careersUrl": "https://www.twilio.com/en-us/company/jobs"
+    "careersUrl": "https://www.twilio.com/en-us/company/jobs",
+    "ats": "greenhouse",
+    "atsSlug": "twilio"
   },
   {
     "name": "Spotify",
-    "careersUrl": "https://www.lifeatspotify.com/jobs"
+    "careersUrl": "https://www.lifeatspotify.com/jobs",
+    "ats": "greenhouse",
+    "atsSlug": "spotify"
   },
   {
     "name": "DoorDash",
-    "careersUrl": "https://careers.doordash.com/"
+    "careersUrl": "https://careers.doordash.com/",
+    "ats": "greenhouse",
+    "atsSlug": "doordash"
   },
   {
     "name": "Visa Inc",
@@ -537,15 +651,21 @@
   },
   {
     "name": "Dropbox",
-    "careersUrl": "https://jobs.dropbox.com/"
+    "careersUrl": "https://jobs.dropbox.com/",
+    "ats": "greenhouse",
+    "atsSlug": "dropbox"
   },
   {
     "name": "Block Inc",
-    "careersUrl": "https://block.xyz/careers"
+    "careersUrl": "https://block.xyz/careers",
+    "ats": "greenhouse",
+    "atsSlug": "block"
   },
   {
     "name": "Coinbase",
-    "careersUrl": "https://www.coinbase.com/careers"
+    "careersUrl": "https://www.coinbase.com/careers",
+    "ats": "greenhouse",
+    "atsSlug": "coinbase"
   },
   {
     "name": "HP Inc",
@@ -553,31 +673,45 @@
   },
   {
     "name": "Zscaler",
-    "careersUrl": "https://www.zscaler.com/company/careers"
+    "careersUrl": "https://www.zscaler.com/company/careers",
+    "ats": "greenhouse",
+    "atsSlug": "zscaler"
   },
   {
     "name": "Elastic",
-    "careersUrl": "https://www.elastic.co/about/careers"
+    "careersUrl": "https://www.elastic.co/about/careers",
+    "ats": "greenhouse",
+    "atsSlug": "elastic"
   },
   {
     "name": "Lucid Software",
-    "careersUrl": "https://www.lucid.co/careers"
+    "careersUrl": "https://www.lucid.co/careers",
+    "ats": "greenhouse",
+    "atsSlug": "lucid"
   },
   {
     "name": "Netflix",
-    "careersUrl": "https://jobs.netflix.com/"
+    "careersUrl": "https://jobs.netflix.com/",
+    "ats": "greenhouse",
+    "atsSlug": "netflix"
   },
   {
     "name": "Canva",
-    "careersUrl": "https://www.canva.com/careers/"
+    "careersUrl": "https://www.canva.com/careers/",
+    "ats": "greenhouse",
+    "atsSlug": "canva"
   },
   {
     "name": "Miro",
-    "careersUrl": "https://miro.com/careers/"
+    "careersUrl": "https://miro.com/careers/",
+    "ats": "greenhouse",
+    "atsSlug": "mirohq"
   },
   {
     "name": "Duolingo",
-    "careersUrl": "https://careers.duolingo.com/"
+    "careersUrl": "https://careers.duolingo.com/",
+    "ats": "greenhouse",
+    "atsSlug": "duolingo"
   },
   {
     "name": "The Walt Disney Company",
@@ -589,27 +723,39 @@
   },
   {
     "name": "Roblox",
-    "careersUrl": "https://corp.roblox.com/careers/"
+    "careersUrl": "https://corp.roblox.com/careers/",
+    "ats": "greenhouse",
+    "atsSlug": "roblox"
   },
   {
     "name": "Unity Technologies",
-    "careersUrl": "https://careers.unity.com/"
+    "careersUrl": "https://careers.unity.com/",
+    "ats": "greenhouse",
+    "atsSlug": "unity"
   },
   {
     "name": "Airtable",
-    "careersUrl": "https://airtable.com/careers"
+    "careersUrl": "https://airtable.com/careers",
+    "ats": "greenhouse",
+    "atsSlug": "airtable"
   },
   {
     "name": "Intercom",
-    "careersUrl": "https://www.intercom.com/careers"
+    "careersUrl": "https://www.intercom.com/careers",
+    "ats": "greenhouse",
+    "atsSlug": "intercom"
   },
   {
     "name": "Zendesk",
-    "careersUrl": "https://jobs.zendesk.com/"
+    "careersUrl": "https://jobs.zendesk.com/",
+    "ats": "greenhouse",
+    "atsSlug": "zendesk"
   },
   {
     "name": "Asana",
-    "careersUrl": "https://asana.com/jobs"
+    "careersUrl": "https://asana.com/jobs",
+    "ats": "greenhouse",
+    "atsSlug": "asana"
   },
   {
     "name": "eBay",
@@ -617,26 +763,38 @@
   },
   {
     "name": "Etsy",
-    "careersUrl": "https://careers.etsy.com/"
+    "careersUrl": "https://careers.etsy.com/",
+    "ats": "greenhouse",
+    "atsSlug": "etsy"
   },
   {
     "name": "Robinhood",
-    "careersUrl": "https://careers.robinhood.com/"
+    "careersUrl": "https://careers.robinhood.com/",
+    "ats": "greenhouse",
+    "atsSlug": "robinhoodmarkets"
   },
   {
     "name": "Webflow",
-    "careersUrl": "https://webflow.com/careers"
+    "careersUrl": "https://webflow.com/careers",
+    "ats": "greenhouse",
+    "atsSlug": "webflow"
   },
   {
     "name": "Riot Games",
-    "careersUrl": "https://www.riotgames.com/en/work-with-us"
+    "careersUrl": "https://www.riotgames.com/en/work-with-us",
+    "ats": "greenhouse",
+    "atsSlug": "riotgames"
   },
   {
     "name": "OpenAI",
-    "careersUrl": "https://openai.com/careers/"
+    "careersUrl": "https://openai.com/careers/",
+    "ats": "greenhouse",
+    "atsSlug": "openai"
   },
   {
     "name": "Anthropic",
-    "careersUrl": "https://www.anthropic.com/careers"
+    "careersUrl": "https://www.anthropic.com/careers",
+    "ats": "greenhouse",
+    "atsSlug": "anthropic"
   }
 ]
