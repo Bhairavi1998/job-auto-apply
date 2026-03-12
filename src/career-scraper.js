@@ -116,6 +116,22 @@ function scoreAndFilterATSJob({ title, description, location, jobUrl, datePosted
   const minScore = keywords.minimumScore || 20;
   if (!isUSLocation(location)) return null;
 
+  // Hard require: job title must match at least one search term.
+  // Without this, jobs with many skill keywords in description (e.g. "Software Engineer"
+  // mentioning Figma) can pass the score threshold even with no relevant title.
+  const titleLower = (title || '').toLowerCase();
+  const titleTerms = [];
+  for (const term of (keywords.searchTerms || [])) {
+    if (term.includes(' OR ')) {
+      for (const part of term.split(/\s+OR\s+/i)) {
+        titleTerms.push(part.replace(/^"+|"+$/g, '').trim());
+      }
+    } else {
+      titleTerms.push(term);
+    }
+  }
+  if (!titleTerms.some(t => t && titleLower.includes(t.toLowerCase()))) return null;
+
   const { score, matchedKeywords, rejectedReason } = scoreJob({
     title, description, location, date_posted: datePosted
   }, keywords);
@@ -392,7 +408,23 @@ function scoreAndFilter(rawJobs, keywords) {
   const minScore = keywords.minimumScore || 20;
   const scored = [];
 
+  // Pre-build title terms once for the whole batch
+  const titleTerms = [];
+  for (const term of (keywords.searchTerms || [])) {
+    if (term.includes(' OR ')) {
+      for (const part of term.split(/\s+OR\s+/i)) {
+        titleTerms.push(part.replace(/^"+|"+$/g, '').trim());
+      }
+    } else {
+      titleTerms.push(term);
+    }
+  }
+
   for (const raw of rawJobs) {
+    // Hard require: title must match at least one search term
+    const titleLower = (raw.title || '').toLowerCase();
+    if (!titleTerms.some(t => t && titleLower.includes(t.toLowerCase()))) continue;
+
     // Score using title only — negativeKeyword and scoring checks run on title
     const { score, matchedKeywords } = scoreJob({
       title:       raw.title,
