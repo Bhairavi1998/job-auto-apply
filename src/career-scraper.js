@@ -110,10 +110,15 @@ const US_STATES = new Set([
 function isUSLocation(location) {
   if (!location) return true; // unknown location → don't filter out
   const loc = location.toLowerCase();
-  if (loc.includes('remote') || loc.includes('united states') || loc.includes('anywhere') || loc.includes('usa') || loc.includes('u.s.')) return true;
-  // Reject explicitly non-US countries
-  const nonUS = ['canada','uk','united kingdom','india','germany','france','australia','netherlands','singapore','ireland','brazil','mexico','spain','italy','poland','sweden','israel'];
+  // Reject non-US countries FIRST — before checking "remote" so "Canada - Remote" is rejected
+  const nonUS = ['canada','uk','united kingdom','india','germany','france','australia','netherlands',
+    'singapore','ireland','brazil','mexico','spain','italy','poland','sweden','israel',
+    'japan','china','korea','new zealand','south africa','argentina','colombia','chile',
+    'portugal','czech','romania','hungary','ukraine','turkey','pakistan','philippines'];
   if (nonUS.some(c => loc.includes(c))) return false;
+  // Accept clearly US locations
+  if (loc.includes('united states') || loc.includes('usa') || loc.includes('u.s.')) return true;
+  if (loc.includes('remote') || loc.includes('anywhere')) return true;
   // "City, ST" — only accept known US state abbreviations
   const stateMatch = loc.match(/,\s*([a-z]{2})(?:\s|$)/i);
   if (stateMatch && US_STATES.has(stateMatch[1].toLowerCase())) return true;
