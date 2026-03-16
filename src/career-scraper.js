@@ -107,21 +107,67 @@ const US_STATES = new Set([
   'oh','ok','or','pa','ri','sc','sd','tn','tx','ut','vt','va','wa','wv','wi','wy','dc'
 ]);
 
+const US_STATE_NAMES = new Set([
+  'alabama','alaska','arizona','arkansas','california','colorado','connecticut','delaware',
+  'florida','georgia','hawaii','idaho','illinois','indiana','iowa','kansas','kentucky',
+  'louisiana','maine','maryland','massachusetts','michigan','minnesota','mississippi',
+  'missouri','montana','nebraska','nevada','new hampshire','new jersey','new mexico',
+  'new york','north carolina','north dakota','ohio','oklahoma','oregon','pennsylvania',
+  'rhode island','south carolina','south dakota','tennessee','texas','utah','vermont',
+  'virginia','washington','west virginia','wisconsin','wyoming','district of columbia'
+]);
+
+const US_CITIES = new Set([
+  'new york','los angeles','chicago','houston','phoenix','philadelphia','san antonio',
+  'san diego','dallas','san jose','austin','jacksonville','san francisco','seattle',
+  'denver','boston','nashville','portland','las vegas','detroit','memphis','atlanta',
+  'raleigh','charlotte','miami','tampa','orlando','minneapolis','pittsburgh','st louis',
+  'salt lake city','mountain view','sunnyvale','santa clara','palo alto','menlo park',
+  'redwood city','cupertino','fremont','irvine','bellevue','redmond','tempe','scottsdale',
+  'casa grande','dearborn','reston','herndon','boulder','brooklyn','cambridge'
+]);
+
+/**
+ * Strict US-only location filter.
+ * Returns true ONLY for confirmed US locations. Unknown/empty locations are REJECTED.
+ */
 function isUSLocation(location) {
-  if (!location) return true; // unknown location → don't filter out
-  const loc = location.toLowerCase();
-  // Reject non-US countries FIRST — before checking "remote" so "Canada - Remote" is rejected
-  const nonUS = ['canada','uk','united kingdom','india','germany','france','australia','netherlands',
-    'singapore','ireland','brazil','mexico','spain','italy','poland','sweden','israel',
-    'japan','china','korea','new zealand','south africa','argentina','colombia','chile',
-    'portugal','czech','romania','hungary','ukraine','turkey','pakistan','philippines'];
-  if (nonUS.some(c => loc.includes(c))) return false;
-  // Accept clearly US locations
-  if (loc.includes('united states') || loc.includes('usa') || loc.includes('u.s.')) return true;
-  if (loc.includes('remote') || loc.includes('anywhere')) return true;
-  // "City, ST" — only accept known US state abbreviations
-  const stateMatch = loc.match(/,\s*([a-z]{2})(?:\s|$)/i);
+  if (!location || !location.trim()) return false; // unknown = reject
+  const loc = location.toLowerCase().trim();
+
+  // Explicit US mentions
+  if (loc.includes('united states') || loc.includes(', us') || loc.includes('usa')) return true;
+  if (loc.includes('u.s.') || loc.includes('u.s.a')) return true;
+
+  // "Remote" alone (no country qualifier) — accept as potentially US
+  // But reject "Remote - Germany", "Remote, Canada", "Remote (EMEA)", etc.
+  if (/^remote$/i.test(loc)) return true;
+  if (/remote/i.test(loc)) {
+    // Only accept if US is also mentioned or a US state/city is present
+    if (loc.includes('united states') || loc.includes('usa') || loc.includes('u.s.')) return true;
+    // Check for US state abbreviation after remote, e.g. "Remote, CA" or "Remote - NY"
+    const remoteState = loc.match(/remote[\s,\-–—|/]+([a-z]{2})(?:\s|$|,)/i);
+    if (remoteState && US_STATES.has(remoteState[1].toLowerCase())) return true;
+    // Check for US city/state name
+    for (const city of US_CITIES) { if (loc.includes(city)) return true; }
+    for (const state of US_STATE_NAMES) { if (loc.includes(state)) return true; }
+    return false; // "Remote" + non-US qualifier → reject
+  }
+
+  // "Anywhere" without country restriction → accept
+  if (loc === 'anywhere') return true;
+
+  // "City, ST" pattern — only accept known US state abbreviations
+  const stateMatch = loc.match(/,\s*([a-z]{2})(?:\s|$|,)/i);
   if (stateMatch && US_STATES.has(stateMatch[1].toLowerCase())) return true;
+
+  // Check for full US state names
+  for (const state of US_STATE_NAMES) { if (loc.includes(state)) return true; }
+
+  // Check for known US cities
+  for (const city of US_CITIES) { if (loc.includes(city)) return true; }
+
+  // Nothing matched → not a confirmed US location → reject
   return false;
 }
 
