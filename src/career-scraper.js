@@ -450,9 +450,54 @@ async function extractJobLinks(page, companyName) {
       const currentBase = window.location.origin + window.location.pathname;
       if (normalizedUrl === currentBase.toLowerCase()) continue;
 
+      // Extract location: look for text near the link that looks like a location
+      // Walk up to the job card container, then search for location-like text
+      let location = '';
+      try {
+        // Strategy 1: Find the parent job card/container
+        let container = a.parentElement;
+        for (let i = 0; i < 5 && container && container !== document.body; i++) {
+          const cls = ((container.className || '') + ' ' + (container.id || '')).toLowerCase();
+          if (/job|position|opening|career|listing|role|vacancy|result|posting|opportunity|card|item|row/.test(cls)) break;
+          container = container.parentElement;
+        }
+        if (!container || container === document.body) container = a.parentElement;
+
+        // Strategy 2: Look for elements with location-related class/attribute
+        const locSelectors = [
+          '[class*="location"]', '[class*="Location"]',
+          '[data-field="location"]', '[data-automation*="location"]',
+          '[class*="locale"]', '[class*="place"]', '[class*="city"]',
+          '[class*="loc-"]', '[class*="job-location"]',
+          '.location', '.job-location', '.posting-location'
+        ];
+        for (const sel of locSelectors) {
+          const locEl = container.querySelector(sel);
+          if (locEl) {
+            const locText = (locEl.innerText || locEl.textContent || '').replace(/\s+/g, ' ').trim();
+            if (locText && locText.length > 1 && locText.length < 150) {
+              location = locText;
+              break;
+            }
+          }
+        }
+
+        // Strategy 3: If no location element found, look for sibling/nearby text
+        // that contains common location patterns (City, ST or "Remote")
+        if (!location) {
+          const allText = (container.innerText || '').replace(/\s+/g, ' ');
+          // Match "City, XX" pattern (2-letter state/country code)
+          const cityState = allText.match(/([A-Z][a-z]+(?:\s[A-Z][a-z]+)*,\s*[A-Z]{2})/);
+          if (cityState) location = cityState[1];
+          // Or just "Remote"
+          if (!location && /\bremote\b/i.test(allText)) location = 'Remote';
+        }
+      } catch (_) {}
+
       results.push({
         title: text,
         url: href,
+        location: location,
         rawText: text
       });
     }
@@ -486,11 +531,16 @@ function scoreAndFilter(rawJobs, keywords) {
     const titleLower = (raw.title || '').toLowerCase();
     if (!titleTerms.some(t => t && titleLower.includes(t.toLowerCase()))) continue;
 
+    // Filter by US location — if location was extracted, enforce US-only
+    // If no location found on the page, still accept (can't determine)
+    const jobLocation = raw.location || '';
+    if (jobLocation && !isUSLocation(jobLocation)) continue;
+
     // Score using title only — negativeKeyword and scoring checks run on title
     const { score, matchedKeywords } = scoreJob({
       title:       raw.title,
       description: '',
-      location:    '',
+      location:    jobLocation,
       date_posted: null
     }, keywords);
 
@@ -499,7 +549,7 @@ function scoreAndFilter(rawJobs, keywords) {
     if (!passesFilters({
       easy_apply:  0,
       date_posted: null,
-      location:    '',
+      location:    jobLocation,
       source:      'career_page'
     }, keywords)) continue;
 
@@ -717,7 +767,7 @@ async function scrapeCareerPages(keywords) {
               job_id:           jobId,
               title:            job.title,
               company:          company.name,
-              location:         '',
+              location:         job.location || '',
               job_url:          job.url,
               linkedin_url:     null,
               date_posted:      null,
@@ -733,6 +783,7 @@ async function scrapeCareerPages(keywords) {
               console.log(
                 chalk.green(`  + ${job.title}`) +
                 chalk.gray(` [${job.score}/100]`) +
+                (job.location ? chalk.gray(` • ${job.location}`) : '') +
                 chalk.cyan(' [Career Page]')
               );
             }
