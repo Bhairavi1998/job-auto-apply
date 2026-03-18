@@ -136,8 +136,10 @@ function isUSLocation(location) {
   const loc = location.toLowerCase().trim();
 
   // Explicit US mentions
-  if (loc.includes('united states') || loc.includes(', us') || loc.includes('usa')) return true;
+  if (loc.includes('united states') || loc.includes('usa')) return true;
   if (loc.includes('u.s.') || loc.includes('u.s.a')) return true;
+  // Standalone "US" or "US / Canada", "UK / US", "in the US"
+  if (/\bus\b/i.test(loc)) return true;
 
   // "Remote" alone (no country qualifier) — accept as potentially US
   // But reject "Remote - Germany", "Remote, Canada", "Remote (EMEA)", etc.
