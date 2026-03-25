@@ -798,5 +798,117 @@
     "careersUrl": "https://www.anthropic.com/careers",
     "ats": "greenhouse",
     "atsSlug": "anthropic"
+  },
+  {
+    "name": "Plaid",
+    "careersUrl": "https://plaid.com/careers/",
+    "ats": "lever",
+    "atsSlug": "plaid"
+  },
+  {
+    "name": "SoFi",
+    "careersUrl": "https://www.sofi.com/careers/",
+    "ats": "greenhouse",
+    "atsSlug": "sofi"
+  },
+  {
+    "name": "Affirm",
+    "careersUrl": "https://www.affirm.com/careers",
+    "ats": "greenhouse",
+    "atsSlug": "affirm"
+  },
+  {
+    "name": "Marqeta",
+    "careersUrl": "https://www.marqeta.com/company/careers",
+    "ats": "greenhouse",
+    "atsSlug": "marqeta"
+  },
+  {
+    "name": "Chime",
+    "careersUrl": "https://www.chime.com/careers/",
+    "ats": "greenhouse",
+    "atsSlug": "chime"
+  },
+  {
+    "name": "Brex",
+    "careersUrl": "https://www.brex.com/careers",
+    "ats": "greenhouse",
+    "atsSlug": "brex"
+  },
+  {
+    "name": "Square (Block)",
+    "careersUrl": "https://block.xyz/careers",
+    "ats": "greenhouse",
+    "atsSlug": "block"
+  },
+  {
+    "name": "TCS",
+    "careersUrl": "https://www.tcs.com/careers",
+    "ats": "greenhouse",
+    "atsSlug": "tcs"
+  },
+  {
+    "name": "Apex Systems",
+    "careersUrl": "https://www.apexsystems.com/careers"
+  },
+  {
+    "name": "Cerner",
+    "careersUrl": "https://careers.cerner.com/"
+  },
+  {
+    "name": "Allscripts",
+    "careersUrl": "https://careers.veradigm.com/"
+  },
+  {
+    "name": "Medtronic",
+    "careersUrl": "https://jobs.medtronic.com/"
+  },
+  {
+    "name": "Change Healthcare",
+    "careersUrl": "https://careers.changehealthcare.com/"
+  },
+  {
+    "name": "Hims & Hers",
+    "careersUrl": "https://www.forhims.com/careers"
+  },
+  {
+    "name": "ResMed",
+    "careersUrl": "https://careers.resmed.com/"
+  },
+  {
+    "name": "Guardant Health",
+    "careersUrl": "https://guardanthealth.com/careers/"
+  },
+  {
+    "name": "Slalom",
+    "careersUrl": "https://www.slalom.com/careers"
+  },
+  {
+    "name": "EPAM Systems",
+    "careersUrl": "https://www.epam.com/careers"
+  },
+  {
+    "name": "Capgemini",
+    "careersUrl": "https://www.capgemini.com/careers/"
+  },
+  {
+    "name": "Cognizant",
+    "careersUrl": "https://careers.cognizant.com/"
+  },
+  {
+    "name": "LTIMindtree",
+    "careersUrl": "https://www.ltimindtree.com/careers/"
+  },
+  {
+    "name": "Infosys",
+    "careersUrl": "https://www.infosys.com/careers/"
+  },
+  {
+    "name": "Wipro",
+    "careersUrl": "https://careers.wipro.com/"
+  },
+  {
+    "name": "HCL Technologies",
+    "careersUrl": "https://www.hcltech.com/careers"
   }
 ]

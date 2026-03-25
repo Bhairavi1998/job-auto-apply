@@ -16,7 +16,8 @@ Starting scrape...
   ✓  Config found: config/profile.json
   ✓  Config found: config/keywords.json
   ✓  Config found: config/companies.json (160 company(ies))
-  ✓  Resume found: resume/base_resume.docx
+  ⚠  Resume not found at: resume/base_resume.docx
+  Copy your resume file to: D:\Job_Auto_Apply\resume\base_resume.docx
   ✓  Google Sheets sync configured
   ✓  Playwright is installed
   ✓  better-sqlite3 is installed
@@ -40,11 +41,12 @@ Running career scraper...
 
   Running Job Scraper
 
-  ℹ  Already tracking 1036 job(s) (970 currently in "new").
+  ℹ  Already tracking 1612 job(s) (1546 currently in "new").
     "new portal jobs" in this run means newly discovered (not already in database).
   ℹ  Career page scrape: 160 company(ies) to check.
   ℹ  Checking Google Sheets for already-seen jobs...
-  ℹ  27 job(s) already in Google Sheets — will be skipped automatically.
+  ℹ  1139 job(s) already in Google Sheets — will be skipped automatically.
+  ℹ  317 company(ies) marked as Skip in Google Sheets — will be excluded.
 
 ━━ Phase 1: ATS API (98 companies) ━━
 
@@ -53,46 +55,8 @@ Running career scraper...
   -> 0 new | 0 already seen
 
   [2/98] Figma Inc (Greenhouse)
-  44 matching job(s) found
-  + Account Executive, Enterprise [35/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Account Executive - Figma Weave (New York, United States) [40/100] • New York, NY • United States [Career Page]
-  + Account Executive, Mid-Market [35/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Account Executive, SMB [35/100] • San Francisco, CA • New York, NY [Career Page]
-  + Account Executive, Strategic [35/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + AI Applied Scientist [30/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Associate Solutions Consultant [40/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Automations & AI Specialist, Product Support [40/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Business Operations [30/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Business Recruiter, Portuguese Speaking [35/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Corporate Development & Strategy, M&A Integration [45/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Data Engineer [40/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Data Scientist [45/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Designer Advocate, Federal [30/100] • Washington, DC [Career Page]
-  + Education Program Strategist [40/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Email Marketing Operations [45/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Enterprise Support Specialist, Japanese Speaking [45/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Enterprise Support Specialist, Korean Speaking [45/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Enterprise Support Specialist, Portuguese Speaking [45/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + GTM Systems Analyst [45/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Inside Sales Representative - Early Career (2026) [35/100] • San Francisco, CA • New York, NY [Career Page]
-  + Launch Strategy, Brand & Comms [35/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Legal Counsel, Commercial [40/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Researcher, Core Product Strategy [40/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Security Engineer [30/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Software Engineer, AI Platforms [30/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Software Engineer, AI Product [30/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Software Engineer, C++ [45/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Software Engineer, Developer Experience [40/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Software Engineer, Full Stack [45/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Software Engineer, Graphics & Media [45/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Software Engineer, Growth & Monetization [45/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Software Engineer, Machine Learning [35/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Software Engineer, Production Engineering [35/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Software Engineer, Translations Platform [45/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Solutions Consultant [35/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Strategic Finance [45/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  + Web Content Strategist [40/100] • San Francisco, CA • New York, NY • United States [Career Page]
-  -> 38 new | 6 already seen
+  4 matching job(s) found
+  -> 0 new | 4 already seen
 
   [3/98] Notion Labs Inc (Greenhouse)
   ⚠  Failed to fetch Notion Labs Inc via API: Greenhouse API error (notionlabs): HTTP 404
@@ -100,176 +64,140 @@ Running career scraper...
   [4/98] Adobe Inc (Workday)
   0 matching job(s) found
   -> 0 new | 0 already seen
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
 
   [5/98] Lucid Motors (Greenhouse)
-  13 matching job(s) found
-  + ADAS Software Integration Engineer [40/100] • Newark, CA [Career Page]
-  + Admin Assistant, Engineering [30/100] • Newark, CA [Career Page]
-  + Interactive Media and Instructional Designer [40/100] • Fremont, CA [Career Page]
-  + Intern, Charging & Smart Energy - Summer 2026 [30/100] • Newark, CA [Career Page]
-  + IT Enterprise Architect, AI [40/100] • Newark, CA [Career Page]
-  + Maintenance Technician, Stamping [30/100] • Casa Grande, AZ [Career Page]
-  + Manufacturing Technician [35/100] • Casa Grande, AZ [Career Page]
-  + Perception Software Engineer – ADAS [30/100] • Southfield, MI [Career Page]
-  + Plant Floor Systems Engineer [30/100] • Casa Grande, AZ [Career Page]
-  + Sales Specialist [30/100] • Boston, MA [Career Page]
-  + Sales Specialist [35/100] • Denver, CO [Career Page]
-  + Serviceability Technician - ( Service Procedure Development Specialist) [30/100] • Fremont, CA [Career Page]
-  + Service Technician, Goose Island [30/100] • Chicago, IL [Career Page]
-  -> 13 new | 0 already seen
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+  0 matching job(s) found
+  -> 0 new | 0 already seen
 
   [6/98] Rivian (Greenhouse)
-  ⚠  Failed to fetch Rivian via API: Greenhouse API error (rivian): HTTP 404
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+  ⊘ Skipping — marked as Skip in Google Sheets
 
   [7/98] Autodesk Inc (Workday)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
   0 matching job(s) found
   -> 0 new | 0 already seen
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
 
   [8/98] CarGurus Inc (Greenhouse)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  2 matching job(s) found
-  + Associate Performance Marketing Analyst [35/100] • Boston, Massachusetts, United States [Career Page]
-  + Software Development Engineer II, Competitive Intelligence [30/100] • Boston, Massachusetts, United States [Career Page]
-  -> 2 new | 0 already seen
+  0 matching job(s) found
+  -> 0 new | 0 already seen
 
   [9/98] Cisco Systems Inc (Workday)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
   0 matching job(s) found
   -> 0 new | 0 already seen
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
 
   [10/98] Expedia Inc (Workday)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
   0 matching job(s) found
   -> 0 new | 0 already seen
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
 
   [11/98] Instacart (Greenhouse)
-  31 matching job(s) found
-  + Activation Sales Development Representative I [30/100] • United States - Remote [Career Page]
-  + Analytics Engineer, Lifecycle Efficiency [35/100] • Canada - Remote (ON, AB, BC, or NS Only) [Career Page]
-  + Analytics Engineer, Lifecycle Efficiency [35/100] • United States - Remote [Career Page]
-  + Business Systems Analyst II - Order to Cash (O2C) [45/100] • Canada - Remote (ON, AB, BC, or NS Only) [Career Page]
-  + Commercial Counsel [35/100] • United States - Remote [Career Page]
-  + Data Analyst, Legal Compliance [30/100] • United States - Remote [Career Page]
-  + Data Analyst, Legal Compliance [30/100] • Canada - Remote (ON, AB, BC, or NS Only) [Career Page]
-  + Digital Media, Ads & Marketing Counsel [35/100] • United States - Remote [Career Page]
-  + Finance Analyst (Strategic Finance - Ads) [35/100] • United States - Remote [Career Page]
-  + Financial Analyst II — Strategic Finance (Fulfillment) [40/100] • United States - Remote [Career Page]
-  + Financial Analyst II — Strategic Finance (Fulfillment) [40/100] • Canada - Remote [Career Page]
-  + HR Generalist [30/100] • United States - Remote [Career Page]
-  + HR Generalist [30/100] • Canada - Remote (ON, AB, BC, or NS Only) [Career Page]
-  + Lifecycle Marketing Coordinator [45/100] • United States - Remote [Career Page]
-  + Lifecycle Marketing Coordinator [45/100] • Canada - Remote (ON, AB, BC, or NS Only) [Career Page]
-  + Machine Learning Engineer II, Economics [40/100] • United States - Remote [Career Page]
-  + Machine Learning PhD Intern, Economics [40/100] • United States - Remote [Career Page]
-  + Off Platform Channel Sales Executive [35/100] • United States - Remote [Career Page]
-  + Order Management Specialist (Contractor) [40/100] • United States - Remote [Career Page]
-  + Order Management Specialist (Contractor) [40/100] • Canada - Remote (ON, AB, BC, or NS Only) [Career Page]
-  + Product Analytics (Strategy and Analytics) – Category Growth & Shopping Marketplace, Core Experience [45/100] • Canada - Remote (ON, AB, BC, or NS Only) [Career Page]
-  + Product Designer II - Consumer [90/100] • Canada - Remote (ON, AB, BC, or NS Only) [Career Page]
-  + Product Designer II - Consumer [90/100] • United States - Remote [Career Page]
-  + Sales Associate [30/100] • United States - Remote [Career Page]
-  + Sales Associate - New York [30/100] • United States - Remote [Career Page]
-  + Sales Associate - San Francisco/Los Angeles [30/100] • United States - Remote [Career Page]
-  + Sales Executive [35/100] • United States - Remote [Career Page]
-  + Sales Executive [30/100] • Canada - Remote (ON, AB, BC, or NS Only) [Career Page]
-  + Sales Executive II [30/100] • Canada - Remote (ON, AB, BC, or NS Only) [Career Page]
-  + Software Engineer II-  Frontend, Core Experience [50/100] • Canada - Remote (ON, AB, BC, or NS Only) [Career Page]
-  + Software Engineer II, Marketing Enablement & Technology [35/100] • United States - Remote [Career Page]
-  -> 31 new | 0 already seen
+  1 matching job(s) found
+  -> 0 new | 1 already seen
 
   [12/98] Mastercard (Workday)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+^CStarting scrape... 
+
+╔══════════════════════════════════════════════════════╗
+║        JOB AUTO-APPLY SYSTEM                         ║
+║        Bhairavi Jangale  |  MS HCI @ ASU             ║
+║        UX · Motion · XR · HCI · Product Design       ║
+╚══════════════════════════════════════════════════════╝
+
+  Running first-time setup...
+
+  ✓ Exists: D:\Job_Auto_Apply\data
+  ✓ Exists: D:\Job_Auto_Apply\output\resumes
+  ✓ Exists: D:\Job_Auto_Apply\output\screenshots
+  ✓ Exists: D:\Job_Auto_Apply\resume
+  ✓ Exists: D:\Job_Auto_Apply\config
+  ✓  Config found: config/profile.json
+  ✓  Config found: config/keywords.json
+  ✓  Config found: config/companies.json (160 company(ies))
+  ⚠  Resume not found at: resume/base_resume.docx
+  Copy your resume file to: D:\Job_Auto_Apply\resume\base_resume.docx
+  ✓  Google Sheets sync configured
+  ✓  Playwright is installed
+  ✓  better-sqlite3 is installed
+  ✓  Database initialized: data/applications.db
+
+  Setup complete!
+
+  Next steps:
+  1. Edit config/profile.json with your details
+  2. Copy your resume to resume/base_resume.docx
+  3. Run: node index.js --mode=session to log into LinkedIn
+  4. Run: node index.js --mode=scrape to find jobs
+
+Running career scraper... 
+
+╔══════════════════════════════════════════════════════╗
+║        JOB AUTO-APPLY SYSTEM                         ║
+║        Bhairavi Jangale  |  MS HCI @ ASU             ║
+║        UX · Motion · XR · HCI · Product Design       ║
+╚══════════════════════════════════════════════════════╝
+
+  Running Job Scraper
+
+  ℹ  Already tracking 1612 job(s) (1546 currently in "new").
+    "new portal jobs" in this run means newly discovered (not already in database).
+  ℹ  Career page scrape: 160 company(ies) to check.
+  ℹ  Checking Google Sheets for already-seen jobs...
+  ℹ  1139 job(s) already in Google Sheets — will be skipped automatically.
+  ℹ  317 company(ies) marked as Skip in Google Sheets — will be excluded.
+
+━━ Phase 1: ATS API (98 companies) ━━
+
+  [1/98] ServiceNow (Workday)
   0 matching job(s) found
   -> 0 new | 0 already seen
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+
+  [2/98] Figma Inc (Greenhouse)
+  4 matching job(s) found
+  -> 0 new | 4 already seen
+
+  [3/98] Notion Labs Inc (Greenhouse)
+  ⚠  Failed to fetch Notion Labs Inc via API: Greenhouse API error (notionlabs): HTTP 404
+
+  [4/98] Adobe Inc (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [5/98] Lucid Motors (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [6/98] Rivian (Greenhouse)
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [7/98] Autodesk Inc (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [8/98] CarGurus Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [9/98] Cisco Systems Inc (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [10/98] Expedia Inc (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [11/98] Instacart (Greenhouse)
+  1 matching job(s) found
+  -> 0 new | 1 already seen
+
+  [12/98] Mastercard (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
 
   [13/98] Motorola Solutions (Workday)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
   0 matching job(s) found
   -> 0 new | 0 already seen
 
   [14/98] Thomson Reuters (Workday)
-  1 matching job(s) found
-  + Product Designer Pleno [40/100] [Career Page]
-  -> 1 new | 0 already seen
+  0 matching job(s) found
+  -> 0 new | 0 already seen
 
   [15/98] Sprinklr Inc (Lever)
   ⚠  Failed to fetch Sprinklr Inc via API: Lever API error (sprinklr): HTTP 404
@@ -281,7 +209,6 @@ Running career scraper...
   ⚠  Failed to fetch Match Group via API: Greenhouse API error (mtch): HTTP 404
 
   [18/98] NVIDIA (Workday)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
   0 matching job(s) found
   -> 0 new | 0 already seen
 
@@ -292,55 +219,25 @@ Running career scraper...
   ⚠  Failed to fetch Verily Life Sciences via API: Lever API error (verily): HTTP 404
 
   [21/98] Epic Games Inc (Greenhouse)
-  2 matching job(s) found
-  + Engine Programmer - Core Tech [30/100] • Cary,North Carolina,United States [Career Page]
-  + Tech Art Intern [35/100] • Cary,North Carolina,United States [Career Page]
-  -> 2 new | 0 already seen
+  0 matching job(s) found
+  -> 0 new | 0 already seen
 
   [22/98] Care.com Inc (Greenhouse)
-  4 matching job(s) found
-  + Architect [30/100] • Salt Lake City, UT [Career Page]
-  + Architect [40/100] • Dallas, TX [Career Page]
-  + Architect [40/100] • Austin, TX [Career Page]
-  + Risk Mitigation Specialist [30/100] • Dallas, TX [Career Page]
-  -> 4 new | 0 already seen
+  0 matching job(s) found
+  -> 0 new | 0 already seen
 
   [23/98] Snowflake Inc (Greenhouse)
   ⚠  Failed to fetch Snowflake Inc via API: Greenhouse API error (snowflake): HTTP 404
 
   [24/98] Upwork Inc (Greenhouse)
-  2 matching job(s) found
-  + Marketplace Account Executive [30/100] • Austin, Texas, United States; Chicago [Career Page]
-  + VP, Payments [40/100] • Remote [Career Page]
-  -> 2 new | 0 already seen
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+  0 matching job(s) found
+  -> 0 new | 0 already seen
 
   [25/98] Flexport Inc (Greenhouse)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  7 matching job(s) found
-  + Global Operations Associate [30/100] • Los Angeles, California, United States [Career Page]
-  + Global Operations Associate [30/100] • Bellevue, Washington, United States [Career Page]
-  + Global Operations Associate [30/100] • Chicago, Illinois, United States [Career Page]
-  + Global Operations Associate [30/100] • San Francisco, California, United States [Career Page]
-  + Software Engineer I (Generalist) [30/100] • Bellevue, Washington, United States [Career Page]
-  + Software Engineer II (Commerce) [35/100] • Bellevue, Washington, United States [Career Page]
-  + Software Engineer II (Generalist) [30/100] • Bellevue, Washington, United States [Career Page]
-  -> 7 new | 0 already seen
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+  0 matching job(s) found
+  -> 0 new | 0 already seen
 
   [26/98] Salesforce Inc (Workday)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
   0 matching job(s) found
   -> 0 new | 0 already seen
 
@@ -349,13 +246,8 @@ Running career scraper...
   -> 0 new | 0 already seen
 
   [28/98] Grammarly Inc (Greenhouse)
-  5 matching job(s) found
-  + Customer Care Specialist, Grammarly [30/100] • Ukraine; Remote [Career Page]
-  + Growth Product Designer, Activation [100/100] • NA; Remote [Career Page]
-  + Software Engineer, Backend (Superhuman Mail) [40/100] • San Francisco, CA; United States; Canada; Argentina; Mexico; Brazil [Career Page]
-  + Software Engineer, Frontend [35/100] • San Francisco or Remote (US, Canada, Argentina, Brazil, Mexico) [Career Page]
-  + Software Engineer, Full-Stack [35/100] • NA; Remote [Career Page]
-  -> 5 new | 0 already seen
+  0 matching job(s) found
+  -> 0 new | 0 already seen
 
   [29/98] Dolby Laboratories Inc (Greenhouse)
   ⚠  Failed to fetch Dolby Laboratories Inc via API: Greenhouse API error (dolby): HTTP 404
@@ -364,361 +256,102 @@ Running career scraper...
   ⚠  Failed to fetch Nutanix Inc via API: Greenhouse API error (nutanix): HTTP 404
 
   [31/98] New Relic Inc (Greenhouse)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
   0 matching job(s) found
   -> 0 new | 0 already seen
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
 
   [32/98] Stripe Inc (Greenhouse)
-  35 matching job(s) found
-  + Account Executive, Product Sales (BaaS) [35/100] • SF, NYC, remote [Career Page]
-  + Account Executive, Product Sales, Optimized Checkout [35/100] • Remote [Career Page]
-  + Affiliate Services Licensing Specialist, Regulatory Affairs (NORAM) [45/100] • New York, San Francisco, US Remote [Career Page]
-  + Android Engineer, Terminal Developer Productivity [35/100] • San Francisco, Seattle, Remote in US [Career Page]
-  + Android Engineer, Terminal OS Platform [35/100] • San Francisco, Seattle, Remote in US or Canada [Career Page]
-  + Backend Engineer/API, Payments and Risk [40/100] • Toronto, Canada Remote [Career Page]
-  + Backend Engineer, Core Tech, Canada [30/100] • Toronto, CAN-Remote [Career Page]
-  + Backend Engineer, Core Technology [35/100] • Seattle, San Francisco, US-Remote, Chicago, New York  [Career Page]
-  + Commercial Counsel, Crypto [40/100] • New York City, Seattle, San Francisco, Chicago, Atlanta, US-Remote [Career Page]
-  + Company Strategy & Operations [45/100] • San Francisco, Seattle, Chicago, US-remote, New York [Career Page]
-  + Compensation Analyst [35/100] • US-Remote, Toronto [Career Page]
-  + Credit Risk Analyst, North American Underwriter [40/100] • Toronto, Remote-Canada  [Career Page]
-  + Credit Risk Strategist, Risk Foundations [40/100] • Chicago, US-Remote, Toronto  [Career Page]
-  + Deal Strategist [45/100] • Chicago, Remote [Career Page]
-  + Developer Experience Engineer, Privy [30/100] • NYC-Privy, US-Remote [Career Page]
-  + Employment Counsel [35/100] • US-Remote [Career Page]
-  + Forward Deployed Engineer, Professional Services [40/100] • United States [Career Page]
-  + Fraud Strategist [30/100] • (US-Remote, CHI, ATL, Toronto, Canada Remote) [Career Page]
-  + Full Stack Engineer, Link [30/100] • Toronto, Remote in Canada [Career Page]
-  + Machine Learning Engineer, Stripe Assistant [35/100] • Seattle; San Francisco; New York City; Remote [Career Page]
-  + People Process Optimization Specialist [35/100] • USA Remote or office based [Career Page]
-  + Product Marketing, Velocity (Mid-market & SMB) Segment [40/100] • Remote US [Career Page]
-  + Product Strategy & Operations, Link [50/100] • NYC, Seattle, San Francisco, Chicago, Atlanta, Remote [Career Page]
-  + Risk Strategist, Financial Crimes Program Integrity & Effectiveness [45/100] • US-Remote, Chicago, Toronto [Career Page]
-  + Specialist Solutions Architect, Money Management [35/100] • NY, SF, Remote [Career Page]
-  + Strategy & Business Operations, Stripe Business Performance [40/100] • San Francisco, Seattle, Chicago, US-remote, New York [Career Page]
-  + Strategy & Operations Business Partner [50/100] • New York, San Fransisco, Seattle, Chicago, Remote in the US, Canada [Career Page]
-  + Strategy & Operations, Connect [45/100] • San Francisco, NYC, Seattle, Chicago, US Remote, Toronto [Career Page]
-  + Technical Advisor [35/100] • Remote [Career Page]
-  + Technical Solutions Engineer [35/100] • Remote - California, Remote - Colorado, Remote - Oregon, Remote - Washington  [Career Page]
-  + Technical Solutions Engineer [35/100] • CA-Remote-British Columbia [Career Page]
-  + User Risk Strategist [45/100] • (US-Remote, US-Atlanta, US-Chicago, CA-Toronto, CA-Remote) [Career Page]
-  + User Risk Strategist, Deal Advisory [40/100] • Chicago, US-Remote [Career Page]
-  + Workplace Real Estate Portfolio Strategist [30/100] • San Francisco, CA [Career Page]
-  + Writer, Content Marketing [40/100] • Remote US [Career Page]
-  -> 35 new | 0 already seen
+  0 matching job(s) found
+  -> 0 new | 0 already seen
 
   [33/98] HubSpot Inc (Greenhouse)
   0 matching job(s) found
   -> 0 new | 0 already seen
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
 
   [34/98] Uber Technologies Inc (Greenhouse)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
   ⚠  Failed to fetch Uber Technologies Inc via API: Greenhouse API error (uber): HTTP 404
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
 
   [35/98] Lyft Inc (Greenhouse)
-  37 matching job(s) found
-  + Anaplan Model Builder [35/100] • Seattle, WA [Career Page]
-  + Applied Scientist- Pricing, Dynamic Pricing & Offer Selection [35/100] • San Francisco, CA [Career Page]
-  + Applied Scientist- Pricing, Dynamic Pricing & Offer Selection [35/100] • New York, NY [Career Page]
-  + Applied Scientist - Pricing, Rider Engagement [35/100] • New York, NY [Career Page]
-  + Applied Scientist - Pricing, Rider Engagement [35/100] • San Francisco, CA [Career Page]
-  + Billing Operations Specialist [40/100] • San Francisco, CA [Career Page]
-  + Data Scientist, Algorithms [30/100] • Seattle, WA [Career Page]
-  + Data Scientist, Algorithms [30/100] • San Francisco, CA [Career Page]
-  + Data Scientist, Algorithms - Lyft Ads [35/100] • San Francisco, CA [Career Page]
-  + Data Scientist, Algorithms - Lyft Ads [35/100] • New York, NY [Career Page]
-  + Data Scientist, Algorithms, ML - Fulfillment [35/100] • Seattle, WA [Career Page]
-  + Data Scientist, Algorithms, ML - Fulfillment [35/100] • New York, NY [Career Page]
-  + Data Scientist, Algorithms, Optimization - Fulfillment [35/100] • New York, NY [Career Page]
-  + Data Scientist, Algorithms, Optimization - Fulfillment [35/100] • Seattle, WA [Career Page]
-  + Data Scientist - Optimization, Pricing/Rider Engagement [35/100] • New York, NY [Career Page]
-  + Data Scientist - Optimization, Pricing/Rider Engagement [35/100] • San Francisco, CA [Career Page]
-  + Data Scientist, Supply and Operations Technology, Lyft Urban Solutions [35/100] • New York, NY [Career Page]
-  + Fleet Operations Associate (Afternoon Shift) [35/100] • Nashville, TN [Career Page]
-  + Fleet Operations Associate (Day Shift) [35/100] • Nashville, TN [Career Page]
-  + Fleet Operations Associate (Night Shift) [35/100] • Nashville, TN [Career Page]
-  + FullStack Engineer, Fleets Tooling [45/100] • San Francisco, CA [Career Page]
-  + Lyft Operations Specialist [40/100] • Nashville, TN [Career Page]
-  + Materials Coordinator [30/100] • Nashville, TN [Career Page]
-  + Materials Coordinator (Night Shift) [30/100] • Nashville, TN [Career Page]
-  + Paralegal II, Corporate [30/100] • San Francisco, CA [Career Page]
-  + Paralegal II, Corporate [30/100] • New York, NY [Career Page]
-  + Paralegal II, Corporate [30/100] • Nashville, TN [Career Page]
-  + Paralegal II, Corporate [30/100] • Seattle, WA [Career Page]
-  + Paralegal II, Corporate [30/100] • Washington, DC [Career Page]
-  + Product Designer, Core Rider [80/100] • New York, NY [Career Page]
-  + Product Designer, Core Rider [80/100] • San Francisco, CA [Career Page]
-  + Product Designer - Rider Partnerships, Loyalty & Rider Pay [95/100] • New York, NY [Career Page]
-  + Product Designer - Rider Partnerships, Loyalty & Rider Pay [95/100] • San Francisco, CA [Career Page]
-  + Service Coordinator [30/100] • Nashville, TN [Career Page]
-  + Service Coordinator (Overnight) [30/100] • Nashville, TN [Career Page]
-  + Team Coach, Rider Support [30/100] • Nashville, TN [Career Page]
-  + VP, Safety & Customer Care [30/100] • New York, NY; San Francisco, CA [Career Page]
-  -> 37 new | 0 already seen
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+  4 matching job(s) found
+  -> 0 new | 4 already seen
 
   [36/98] Zillow Inc (Greenhouse)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
   ⚠  Failed to fetch Zillow Inc via API: Greenhouse API error (zillow): HTTP 404
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
 
   [37/98] Waymo LLC (Greenhouse)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  29 matching job(s) found
-  + Machine Learning Engineer, Model Optimization [30/100] • Mountain View, California, United States; San Francisco, California, United States [Career Page]
-  + ML Accelerator Architect [30/100] • Mountain View, CA, US; New York City, NY, US [Career Page]
-  + ML Engineer, Foundation Model Evaluation [30/100] • Mountain View, CA, USA; Remote US [Career Page]
-  + ML Engineer, Foundation Model Infrastructure [35/100] • Mountain View, CA, USA; Remote US [Career Page]
-  + Product Quality Engineer [30/100] • Mountain View, CA, US [Career Page]
-  + Research Scientist / Computer Vision Researcher, Map Scalability [30/100] • Mountain View, CA, US; San Francisco, CA, US; New York, NY, US [Career Page]
-  + Research Scientist, RL for Autonomous Planning & World Modeling [35/100] • Mountain View, CA, USA; Remote US [Career Page]
-  + Safety Researcher - Severity and Safety Impact [30/100] • Remote, United States [Career Page]
-  + Signal Integrity Engineer [30/100] • Mountain View, CA [Career Page]
-  + Software Engineer, Embedded Systems / Robotics [35/100] • Mountain View, CA, US [Career Page]
-  + Software Engineer, Perception Optimization [30/100] • Mountain View, California, United States; San Francisco, California, United States [Career Page]
-  + Software Engineer, Planner [30/100] • Mountain View, CA [Career Page]
-  + Software Engineer, Simulator Evaluation [30/100] • Mountain View, California, United States; San Francisco, California, United States [Career Page]
-  + Software Engineer, Test Automation Infrastructure [35/100] • San Francisco, CA, US; Mountain View, CA, US [Career Page]
-  + Software Engineer, Trip Platform [30/100] • Mountain View, CA, US [Career Page]
-  + Software Quality Operations Specialist [30/100] • London, UK [Career Page]
-  + Software Quality Operations Specialist [35/100] • Mountain View, CA, United States [Career Page]
-  + Software Quality Operations Specialist [35/100] • Mountain View, CA, United States [Career Page]
-  + Software Quality Operations Specialist [35/100] • Mountain View, CA, United States [Career Page]
-  + Software Quality Operations Specialist [35/100] • Mountain View, CA, United States [Career Page]
-  + Software Quality Operations Specialist [35/100] • Mountain View, CA, United States [Career Page]
-  + Software Quality Operations Specialist, Domain Expansion [50/100] • Remote, US [Career Page]
-  + Software Quality Ops Scenarios Specialist [35/100] • Mountain View, CA [Career Page]
-  + Software Quality Ops Scenarios Specialist [35/100] • Mountain View, CA [Career Page]
-  + Sourcing Process Owner (Source-to-Pay) [50/100] • Remote, US [Career Page]
-  + Systems Engineer, Behavioral Requirements [35/100] • Mountain View, CA, US; San Francisco, CA,US [Career Page]
-  + Systems Engineer, Networks [40/100] • Mountain View, CA, US [Career Page]
-  + Systems Engineer, Perception [30/100] • Mountain View, CA, US; San Francisco, CA, US [Career Page]
-  + Systems Engineer, Sensing [35/100] • Mountain View, CA, US;San Francisco, CA, US [Career Page]
-  -> 29 new | 0 already seen
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+  1 matching job(s) found
+  -> 0 new | 1 already seen
 
   [38/98] MongoDB Inc (Greenhouse)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  1 matching job(s) found
-  + Inside Account Executive [30/100] • United States [Career Page]
-  -> 1 new | 0 already seen
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+  0 matching job(s) found
+  -> 0 new | 0 already seen
 
   [39/98] Okta Inc (Greenhouse)
-  10 matching job(s) found
-  + Account Executive, Strategic  Inside Sales (DC) [40/100] • Washington, DC [Career Page]
-  + AI Security and Customer Engagement Advisor [30/100] • Bellevue, Washington; Chicago, Illinois; New York, New York; San Francisco, California; Washington, DC [Career Page]
-  + Corporate Counsel, IP [40/100] • Bellevue, Washington; Chicago, Illinois; New York, New York; Washington, DC [Career Page]
-  + Enterprise Account Executive, Auth0 [30/100] • New Jersey; New York, New York; Pennsylvania; Washington, DC [Career Page]
-  + Enterprise Account Executive, Auth0 [30/100] • Washington, DC [Career Page]
-  + Sales Development Representative, East [30/100] • Washington, DC [Career Page]
-  + Sales Development Representative, Latin America [30/100] • Washington, DC [Career Page]
-  + Sales Development Representative, West [30/100] • San Francisco, CA [Career Page]
-  + Solutions Engineer, Okta [30/100] • Florida; New York, New York; Washington, DC [Career Page]
-  + Vice President of Enterprise Sales, East [35/100] • Georgia; Massachusetts; New York, New York; Washington, DC [Career Page]
-  -> 10 new | 0 already seen
+  0 matching job(s) found
+  -> 0 new | 0 already seen
 
   [40/98] Dynatrace LLC (Greenhouse)
   ⚠  Failed to fetch Dynatrace LLC via API: Greenhouse API error (dynatrace): HTTP 404
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
 
   [41/98] Workato Inc (Greenhouse)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+  1 matching job(s) found
+  -> 0 new | 1 already seen
 
   [42/98] Zoox Inc (Greenhouse)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
   ⚠  Failed to fetch Zoox Inc via API: Greenhouse API error (zoox): HTTP 404
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
 
   [43/98] Roku Inc (Greenhouse)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+  7 matching job(s) found
+  -> 0 new | 7 already seen
 
   [44/98] Q2 Software Inc (Greenhouse)
   ⚠  Failed to fetch Q2 Software Inc via API: Greenhouse API error (q2ebanking): HTTP 404
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
 
   [45/98] Chewy Inc (Greenhouse)
   ⚠  Failed to fetch Chewy Inc via API: Greenhouse API error (chewy): HTTP 404
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
 
   [46/98] SeatGeek Inc (Greenhouse)
-  7 matching job(s) found
-  + Analytics Engineer [30/100] • Remote - United States [Career Page]
-  + Business Analyst, Support Operations [40/100] • Remote - United States [Career Page]
-  + Media Planner, Programmatic [40/100] • Remote - United States [Career Page]
-  + Product Support Analyst [40/100] • Remote - United States [Career Page]
-  + Software Engineer, Developer Experience [35/100] • Remote - United States [Career Page]
-  + Software Engineer, Support Experience [50/100] • Remote - United States [Career Page]
-  + Technical SEM Analyst [30/100] • Remote - United States [Career Page]
-  -> 7 new | 0 already seen
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+  0 matching job(s) found
+  -> 0 new | 0 already seen
 
   [47/98] Zoom Video Communications (Greenhouse)
   ⚠  Failed to fetch Zoom Video Communications via API: Greenhouse API error (zoom): HTTP 404
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
 
   [48/98] Supernal LLC (Greenhouse)
   0 matching job(s) found
   -> 0 new | 0 already seen
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
 
   [49/98] Hugging Face Inc (Lever)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
   ⚠  Failed to fetch Hugging Face Inc via API: Lever API error (huggingface): HTTP 404
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
 
   [50/98] Fortinet Inc (Greenhouse)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
   ⚠  Failed to fetch Fortinet Inc via API: Greenhouse API error (fortinet): HTTP 404
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
 
   [51/98] Magic Leap Inc (Greenhouse)
-  1 matching job(s) found
-  + Equipment Engineer [45/100] • Austin, TX [Career Page]
-  -> 1 new | 0 already seen
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+  0 matching job(s) found
+  -> 0 new | 0 already seen
 
   [52/98] Intuit Inc (Workday)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
   0 matching job(s) found
   -> 0 new | 0 already seen
 
   [53/98] Pinterest Inc (Greenhouse)
-  7 matching job(s) found
-  + Administrative Business Partner I [40/100] • San Francisco, CA, US [Career Page]
-  + Data Scientist II, Growth Marketing [35/100] • San Francisco, CA, US; Remote, US [Career Page]
-  + Fullstack Engineer, Front-End [45/100] • Mexico City, MX; Remote, MX [Career Page]
-  + Machine Learning Engineer, Core Engineering [30/100] • San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US; Remote, US [Career Page]
-  + Machine Learning Engineer, tvScientific [40/100] • San Francisco, CA, US; Remote, US [Career Page]
-  + Software Engineer, Backend [35/100] • Mexico City, MX; Remote, MX [Career Page]
-  + Software Engineer II, Full Stack [40/100] • Mexico City, MX; Remote, MX [Career Page]
-  -> 7 new | 0 already seen
+  0 matching job(s) found
+  -> 0 new | 0 already seen
 
   [54/98] DocuSign Inc (Greenhouse)
   ⚠  Failed to fetch DocuSign Inc via API: Greenhouse API error (docusign): HTTP 404
 
   [55/98] Shopify Inc (Greenhouse)
   ⚠  Failed to fetch Shopify Inc via API: Greenhouse API error (shopify): HTTP 404
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
 
   [56/98] Wayfair LLC (Greenhouse)
   ⚠  Failed to fetch Wayfair LLC via API: Greenhouse API error (wayfair): HTTP 404
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
 
   [57/98] Peloton Interactive Inc (Greenhouse)
   ⚠  Failed to fetch Peloton Interactive Inc via API: Greenhouse API error (onepeloton): HTTP 404
 
   [58/98] UiPath Inc (Greenhouse)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
   ⚠  Failed to fetch UiPath Inc via API: Greenhouse API error (uipath): HTTP 404
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
 
   [59/98] Qualcomm (Workday)
   0 matching job(s) found
@@ -729,15 +362,13 @@ Running career scraper...
   -> 0 new | 0 already seen
 
   [61/98] Airbnb (Greenhouse)
-  1 matching job(s) found
-  + Product Owner, Supply (GTM) Technology [30/100] • United States  [Career Page]
-  -> 1 new | 0 already seen
+  0 matching job(s) found
+  -> 0 new | 0 already seen
 
   [62/98] Atlassian (Greenhouse)
   ⚠  Failed to fetch Atlassian via API: Greenhouse API error (atlassian): HTTP 404
 
   [63/98] PayPal (Workday)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
   0 matching job(s) found
   -> 0 new | 0 already seen
 
@@ -756,321 +387,2217 @@ Running career scraper...
   ⚠  Failed to fetch Datadog via API: Greenhouse API error (datadoghq): HTTP 404
 
   [68/98] Databricks (Greenhouse)
-  47 matching job(s) found
-  + AI Engineer - FDE (Forward Deployed Engineer) [30/100] • Remote - India [Career Page]
-  + Big Data Solutions Architect (Professional Services) [30/100] • Remote - France [Career Page]
-  + Data & AI Platform Architect (Professional Services) [30/100] • Denmark; Remote - Denmark [Career Page]
-  + Data Platform Solutions Architect (Professional Services) [30/100] • Remote - United Kingdom [Career Page]
-  + Delivery Solutions Architect [30/100] • Remote - Italy [Career Page]
-  + Delivery Solutions Architect [30/100] • Remote - Germany [Career Page]
-  + Delivery Solutions Architect - Digital Native Business [30/100] • Remote - California; Remote - Colorado; Remote - Oregon; Remote - Washington [Career Page]
-  + Delivery Solutions Architect - Financial Services (Insurance + Wealth & Asset Management) [30/100] • Remote - Illinois; Remote - New York; Remote - North Carolina; Remote - Texas [Career Page]
-  + Delivery Solutions Architect - Public Sector [30/100] • Remote - Washington D.C. [Career Page]
-  + Deployment Strategist [45/100] • Central - United States; Northeast - United States; Southeast - United States; USCA; West Coast - United States [Career Page]
-  + Enterprise Account Executive - Retail Vertical [30/100] • Remote - Illinois [Career Page]
-  + Enterprise Account Executive, State and Local [30/100] • Remote - Arizona; Utah [Career Page]
-  + Enterprise Account Executive, State and Local [30/100] • Remote - Colorado [Career Page]
-  + Enterprise Hunter Account Executive, Federal Civilian [35/100] • Remote - Washington D.C. [Career Page]
-  + Executive Assistant [35/100] • Bellevue, Washington; Mountain View, California; Remote - California; San Francisco, California; Seattle, Washington [Career Page]
-  + Geo Core Account Executive [30/100] • Remote - New York [Career Page]
-  + Named Account Executive, Denmark [30/100] • Remote - Denmark [Career Page]
-  + Named Core Account Executive - CPG Vertical [40/100] • Remote - California [Career Page]
-  + Named Core Digital Native Account Executive [30/100] • Remote - California [Career Page]
-  + Named Enterprise Account Executive - Utilities/Energy (Milan based) [30/100] • Remote - Italy [Career Page]
-  + Named Hunter Enterprise Account Executive (Nordics) [30/100] • Remote - Denmark [Career Page]
-  + Regional Vice President, Lakebase Sales Specialists [30/100] • United States [Career Page]
-  + Resident Solutions Architect - Financial Services [35/100] • Remote - Texas [Career Page]
-  + Resident Solutions Architect - Financial Services [35/100] • Remote - Illinois [Career Page]
-  + Resident Solutions Architect - Financial Services [35/100] • Remote - Massachusetts [Career Page]
-  + Resident Solutions Architect - Financial Services [30/100] • Remote - New York [Career Page]
-  + Resident Solutions Architect - Financial Services [35/100] • Remote - Georgia [Career Page]
-  + Resident Solutions Architect-Public Sector [35/100] • Remote - Massachusetts [Career Page]
-  + Resident Solutions Architect-Public Sector [35/100] • Remote - Washington D.C. [Career Page]
-  + Resident Solutions Architect-Public Sector [30/100] • Remote - Washington D.C.; USCA [Career Page]
-  + Solutions Architect [30/100] • Remote - Denmark [Career Page]
-  + Solutions Architect - Digital Native Business, Strategic [30/100] • Remote - California; Remote - Colorado; Remote - Oregon; Remote - Washington [Career Page]
-  + Specialist Solutions Architect - Data Scientist / ML Engineer (Financial Services) [35/100] • Remote - Georgia; Remote - Illinois; Remote - New York; Remote - North Carolina; Remote - Texas [Career Page]
-  + Strategic Core Account Executive [30/100] • Atlanta, Georgia; Remote - Texas [Career Page]
-  + Strategic Core Account Executive [30/100] • Remote - Oregon [Career Page]
-  + Strategic Core Account Executive [30/100] • Remote - Illinois [Career Page]
-  + Strategic Core Account Executive - Banking, m/f/d [35/100] • Remote - Germany [Career Page]
-  + Strategic Core Account Executive - CMEG - Telco [40/100] • Remote - Texas [Career Page]
-  + Strategic Core Account Executive, Federal System Integrators [30/100] • Remote - Washington D.C. [Career Page]
-  + Strategic Core Account Executive - Travel [30/100] • Remote - Missouri [Career Page]
-  + Strategic Enterprise Account Executive, Financial Services [30/100] • Boston, Massachusetts; Remote - New York [Career Page]
-  + Strategic Enterprise Account Executive, Healthcare [30/100] • Chicago, Illinois; Remote - Illinois [Career Page]
-  + Strategic Enterprise Account Executive, Healthcare [30/100] • Remote - Michigan [Career Page]
-  + Strategic Enterprise Account Executive - High Tech [30/100] • Remote - California; Remote - Washington [Career Page]
-  + Strategic Enterprise Account Executive - Life Sciences [30/100] • Remote - California; Remote - Washington [Career Page]
-  + Strategic Enterprise Hunter Account Executive, Financial Services [30/100] • Boston, Massachusetts; New Jersey; New York City, New York; Remote - Texas [Career Page]
-  + Strategic Enterprise Hunter Account Executive, Manufacturing [30/100] • Remote - Texas [Career Page]
-  -> 47 new | 0 already seen
+  ⊘ Skipping — marked as Skip in Google Sheets
 
   [69/98] CrowdStrike (Greenhouse)
-  ⚠  Failed to fetch CrowdStrike via API: Greenhouse API error (crowdstrike): HTTP 404
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+  ⊘ Skipping — marked as Skip in Google Sheets
 
   [70/98] Snap Inc (Greenhouse)
   ⚠  Failed to fetch Snap Inc via API: Greenhouse API error (snap): HTTP 404
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
 
   [71/98] Capital One (Workday)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+  ⊘ Skipping — marked as Skip in Google Sheets
 
   [72/98] Cloudflare (Greenhouse)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+  ⊘ Skipping — marked as Skip in Google Sheets
 
   [73/98] Twilio (Greenhouse)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  54 matching job(s) found
-  + Account Executive 3 [30/100] • Remote - US [Career Page]
-  + Account Executive 4 [35/100] • Remote - US [Career Page]
-  + Account Executive 4 [60/100] • Remote - Brazil [Career Page]
-  + Android Engineer - P3 - Security + Identity [40/100] • Remote - US [Career Page]
-  + Applications Engineer 2 [50/100] • Remote - India [Career Page]
-  + Assistant Counsel, Government, Policy and Regulatory Affairs [45/100] • Remote - Australia [Career Page]
-  + Business Intelligence Analyst 3 [40/100] • Remote - Colombia [Career Page]
-  + Business Systems Analyst 2 [30/100] • Remote - India [Career Page]
-  + Cloud Software Engineer [45/100] • Remote - Ireland [Career Page]
-  + Conversion Rate Optimization Specialist [50/100] • Remote - US [Career Page]
-  + Conversion Rate Optimization Specialist [50/100] • Remote - Canada [Career Page]
-  + Corporate Travel and Event Security Coordinator [40/100] • Remote - Ireland [Career Page]
-  + Counsel, Commercial [40/100] • Remote - Canada [Career Page]
-  + Deal Desk Analyst 2 [35/100] • Remote - Singapore [Career Page]
-  + Deal Desk Finance Analyst [35/100] • Remote - US [Career Page]
-  + Developer Evangelist [35/100] • Remote - US [Career Page]
-  + Digital Sales Representative [40/100] • Remote - Ireland [Career Page]
-  + Digital Sales Representative - Expansion [35/100] • Remote - US [Career Page]
-  + Fast Track Operations Specialist 2 [35/100] • Remote - Colombia [Career Page]
-  + Marketing Campaigns Intern (June start, Remote-UK) [30/100] • Remote - United Kingdom [Career Page]
-  + MDM Data Specialist [40/100] • Remote - Colombia [Career Page]
-  + New Business Account Executive [30/100] • Remote - Singapore [Career Page]
-  + New Business Account Executive [45/100] • Remote - Japan [Career Page]
-  + New Business Account Executive - Public Sector [30/100] • Remote - US [Career Page]
-  + Personalized Support Engineer 2 [35/100] • Bengaluru, India; Remote - India [Career Page]
-  + Personalized Support Expert 3 [40/100] • Remote - Colombia [Career Page]
-  + Presales Architect [45/100] • Remote - US [Career Page]
-  + Presales Architect, Product Specialist 5 (CDP, MarTech) [50/100] • Remote - Singapore [Career Page]
-  + Presales Engineer (French Speaker) [50/100] • Remote - United Kingdom [Career Page]
-  + Presales Engineer (Hebrew Speaker) [55/100] • Remote - United Kingdom [Career Page]
-  + Regional Health and Safety Coordinator, EMEA [30/100] • Remote - Ireland [Career Page]
-  + Sales Development Representative [35/100] • Remote - Ireland [Career Page]
-  + Sales Development Representative (German speaker) [35/100] • Remote - Ireland; Remote - United Kingdom [Career Page]
-  + Sales Support Specialist [45/100] • Remote - Canada [Career Page]
-  + Sales Support Specialist, Japan [50/100] • Remote - Japan [Career Page]
-  + Security Compliance & Regulatory Affairs Analyst [50/100] • Remote - Alberta, Canada (DNU); Remote - British Columbia, Canada (DNU); Remote - Ontario, Canada (DNU) [Career Page]
-  + Social Media Specialist [45/100] • Remote - US [Career Page]
-  + Software Architect, Reliability Engineering [40/100] • Remote - US [Career Page]
-  + Software Engineer [40/100] • Remote - Ireland [Career Page]
-  + Software Engineer Intern (June start, Remote-Ireland) [30/100] • Remote - Ireland [Career Page]
-  + Software Engineer (L3) [45/100] • Remote - India [Career Page]
-  + Software Engineer (L3) [30/100] • Remote - US [Career Page]
-  + Solution Acceleration Architect [55/100] • Remote - US [Career Page]
-  + Solution Architect - Zuora [60/100] • Remote - US [Career Page]
-  + Strategic Account Executive [45/100] • Remote - Australia [Career Page]
-  + Strategic Account Executive [30/100] • Remote - Spain [Career Page]
-  + Strategic Account Executive 4 [40/100] • Remote - US [Career Page]
-  + Technical Support Engineer [30/100] • Remote - Ireland [Career Page]
-  + Technical Support Engineer 2 [30/100] • Remote - India [Career Page]
-  + Technical Support Expert 2 [35/100] • Remote - Colombia [Career Page]
-  + Technical Video Content Creator [35/100] • Remote - US [Career Page]
-  + Telecom Sales Specialist, Voice [40/100] • Remote - United Kingdom [Career Page]
-  + Trust, Identity & Compliance Presales Architect [45/100] • Remote - US [Career Page]
-  + Video Editor [55/100] • Remote - Colombia [Career Page]
-  -> 54 new | 0 already seen
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+  0 matching job(s) found
+  -> 0 new | 0 already seen
 
   [74/98] Spotify (Greenhouse)
   ⚠  Failed to fetch Spotify via API: Greenhouse API error (spotify): HTTP 404
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
 
   [75/98] DoorDash (Greenhouse)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ⚠  Failed to fetch DoorDash via API: Greenhouse API error (doordash): HTTP 404
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+  ⊘ Skipping — marked as Skip in Google Sheets
 
   [76/98] Dropbox (Greenhouse)
-  34 matching job(s) found
-  + Account Executive Nordics [50/100] • Remote - Ireland; Remote - United Kingdom [Career Page]
-  + Atlassian Cloud Platform Engineer [45/100] • Remote - Mexico [Career Page]
-  + Atlassian Cloud Platform Engineer [45/100] • Remote - Poland [Career Page]
-  + Content Design Intern (Summer 2026) [30/100] • Remote - Canada: Select locations [Career Page]
-  + Content Design Intern (Summer 2026) [30/100] • Remote - US: All locations [Career Page]
-  + CX Technical Content Design Intern (Summer 2026) [35/100] • Remote - Canada: Select locations [Career Page]
-  + CX Technical Content Design Intern (Summer 2026) [35/100] • Remote - US: All locations [Career Page]
-  + CX Video Content Design Intern (Summer 2026) [35/100] • Remote - Canada: Select locations [Career Page]
-  + CX Video Content Design Intern (Summer 2026) [35/100] • Remote - US: All locations [Career Page]
-  + Fullstack Product Software Engineer [45/100] • Remote - US: Select locations [Career Page]
-  + Fullstack Product Software Engineer [45/100] • Remote - Canada: Select locations [Career Page]
-  + Full Stack Product Software Engineer [45/100] • Remote - Mexico [Career Page]
-  + Full Stack Product Software Engineer [50/100] • Remote - Poland [Career Page]
-  + Fullstack Product Software Engineer, DocSend [40/100] • Remote - US: Select locations [Career Page]
-  + Fullstack Product Software Engineer, DocSend [40/100] • Remote - Canada: Select locations [Career Page]
-  + Full-Stack Product Software Engineer, Search Platform [30/100] • Remote - US: Select locations [Career Page]
-  + Full-Stack Product Software Engineer, Search Platform [30/100] • Remote - Canada: Select locations [Career Page]
-  + Infrastructure Software Engineer, Data Observability [30/100] • Remote - Poland [Career Page]
-  + iOS Software Engineer, Mobile Infrastructure [30/100] • Remote - US: All locations [Career Page]
-  + iOS Software Engineer, Mobile Infrastructure [30/100] • Remote - Canada: Select locations [Career Page]
-  + iOS Software Engineer, Mobile Infrastructure [30/100] • Remote - Mexico [Career Page]
-  + Machine Learning Engineer, Dash [30/100] • Remote - Germany [Career Page]
-  + Network Engineer [30/100] • Remote - Poland [Career Page]
-  + PhD Machine Learning Intern (Summer 2026) [45/100] • Remote - US: All locations [Career Page]
-  + Poland Software Engineering Intern (Summer 2026) [45/100] • Remote - Poland [Career Page]
-  + Product and Platform Partnerships, Business Development [40/100] • Remote - US: Select locations [Career Page]
-  + Product and Platform Partnerships, Business Development [40/100] • Remote - Canada: Select locations [Career Page]
-  + Product Designer [90/100] • Remote - Poland [Career Page]
-  + Research and Insights Intern (Summer 2026) [35/100] • Remote - Canada: Select locations [Career Page]
-  + Research and Insights Intern (Summer 2026) [35/100] • Remote - US: All locations [Career Page]
-  + Site Reliability Engineer [30/100] • Remote - Mexico [Career Page]
-  + Support Enablement Engineer Intern  (Summer 2026) [30/100] • Remote - Canada: Select locations [Career Page]
-  + Support Enablement Engineer Intern  (Summer 2026) [30/100] • Remote - US: All locations [Career Page]
-  + Tax & Treasury Intern (Summer 2026) [30/100] • Remote - US: All locations [Career Page]
-  -> 34 new | 0 already seen
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-
-  [77/98] Block Inc (Greenhouse)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
   0 matching job(s) found
   -> 0 new | 0 already seen
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+
+  [77/98] Block Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
 
   [78/98] Coinbase (Greenhouse)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  34 matching job(s) found
-  + Accountant [35/100] • Remote - Cyprus [Career Page]
-  + Accountant, Prime Financing [35/100] • Remote - USA [Career Page]
-  + Analytics Engineer [50/100] • Remote - UK [Career Page]
-  + Associate General Counsel, Corporate [30/100] • Remote - Netherlands [Career Page]
-  + Blockchain Security Engineer [40/100] • Remote - USA [Career Page]
-  + Business Controller Intern [30/100] • Hybrid - New York, NY [Career Page]
-  + CCO & MLRO, Bermuda [30/100] • Remote - USA [Career Page]
-  + Communications Generalist, Base [45/100] • Remote - USA [Career Page]
-  + Compliance QA Analyst II [40/100] • Remote - India [Career Page]
-  + Counsel, Commercial (Institutional Legal) [40/100] • Remote - UK [Career Page]
-  + Counsel, Commercial (Institutional Legal) [35/100] • Remote - USA [Career Page]
-  + Counsel, Strategic Response Legal [45/100] • Remote - USA [Career Page]
-  + Data Scientist II - Platform [30/100] • Remote - USA [Career Page]
-  + Data Scientist II - Product Analytics [30/100] • Remote - UK [Career Page]
-  + Executive Assistant [30/100] • Remote - USA [Career Page]
-  + Finance Reconciliation Operations & Strategy Associate [35/100] • Remote - Singapore [Career Page]
-  + Financial Analyst, Corporate FP&A [40/100] • Remote - USA [Career Page]
-  + Fund Operations Associate (Echo) [35/100] • Remote - UK [Career Page]
-  + Internal Audit Analyst [45/100] • Remote - USA [Career Page]
-  + International Communications Associate [55/100] • Remote - Australia [Career Page]
-  + Product Counsel, Consumer [35/100] • Remote - USA [Career Page]
-  + Product Design Intern [80/100] • Hybrid - San Francisco, CA [Career Page]
-  + Reconciliation Operations & Strategy Associate [35/100] • Remote - USA [Career Page]
-  + Software Engineer - Customer Agent Interactions System [35/100] • Remote - Brazil [Career Page]
-  + Software Engineer, Developer (Wallets and Onchain Tools) [35/100] • Remote - Canada [Career Page]
-  + Software Engineer, EAA Integrations [50/100] • Remote - India [Career Page]
-  + Software Engineer, Full Stack (EAA) [35/100] • Remote - Brazil [Career Page]
-  + Software Engineer - Full Stack (EAA - Compliance) [35/100] • Remote - USA [Career Page]
-  + Software Engineer Intern [30/100] • Hybrid - San Francisco, CA [Career Page]
-  + Software Engineer - Salesforce Platform (EAA) [45/100] • Remote - USA [Career Page]
-  + Sourcing Analyst [35/100] • Remote - USA [Career Page]
-  + Special Investigations Associate [35/100] • Remote - Brazil [Career Page]
-  + Supervisor, Customer Success Team (Onsite - Relocation Assistance Available) [35/100] • Charlotte, NC [Career Page]
-  + User Researcher Intern [40/100] • Hybrid - San Francisco, CA [Career Page]
-  -> 34 new | 0 already seen
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+  1 matching job(s) found
+  -> 0 new | 1 already seen
 
   [79/98] Zscaler (Greenhouse)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  9 matching job(s) found
-  + Account Executive - Enterprise [30/100] • Remote - Philippines [Career Page]
-  + Account Executive, Enterprise - Carolinas [35/100] • Remote - North Carolina, USA [Career Page]
-  + CTO Healthcare [30/100] • Remote - New York, USA [Career Page]
-  + Federal Security Operations - SkillBridge Intern [30/100] • Remote - USA [Career Page]
-  + Sales Development Specialist [30/100] • Remote - Saudi Arabia [Career Page]
-  + Sales Engineer [35/100] • Remote - Netherlands [Career Page]
-  + Specialist Solutions Architect, Zero Trust Branch - Central and East [30/100] • Remote - D.C., USA; Remote - Florida, USA; Remote - Georgia; Remote - Illinois, USA; Remote - Massachusetts, USA; Remote - Minnesota, USA; Remote - Missouri, USA; Remote - Ohio, USA [Career Page]
-  + Technical Writer [40/100] • Remote - USA [Career Page]
-  + Transformation Architect - Northern Europe [35/100] • Remote - Netherlands [Career Page]
-  -> 9 new | 0 already seen
+  ⊘ Skipping — marked as Skip in Google Sheets
 
   [80/98] Elastic (Greenhouse)
-  6 matching job(s) found
-  + Business Intelligence & Insights Analyst (Marketing Analytics) [40/100] • United States [Career Page]
-  + Consulting Architect - Observability and Security [30/100] • United States [Career Page]
-  + Enterprise Account Executive - Bay Area [40/100] • San Francisco, CA [Career Page]
-  + NYC SLED Account Executive [35/100] • New York City, NY [Career Page]
-  + Sales Development Representative Emerging Talent - Austin, TX On-Site [30/100] • Austin, TX [Career Page]
-  + Security Sales Executive [30/100] • United States [Career Page]
-  -> 6 new | 0 already seen
+  0 matching job(s) found
+  -> 0 new | 0 already seen
 
   [81/98] Lucid Software (Greenhouse)
   ⚠  Failed to fetch Lucid Software via API: Greenhouse API error (lucid): HTTP 404
+
+  [82/98] Netflix (Greenhouse)
+  ⚠  Failed to fetch Netflix via API: Greenhouse API error (netflix): HTTP 404
+
+  [83/98] Canva (Greenhouse)
+  ⚠  Failed to fetch Canva via API: Greenhouse API error (canva): HTTP 404
+
+  [84/98] Miro (Greenhouse)
+  ⚠  Failed to fetch Miro via API: Greenhouse API error (mirohq): HTTP 404
+
+  [85/98] Duolingo (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [86/98] The Walt Disney Company (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [87/98] Roblox (Greenhouse)
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [88/98] Unity Technologies (Greenhouse)
+  ⚠  Failed to fetch Unity Technologies via API: Greenhouse API error (unity): HTTP 404
+
+  [89/98] Airtable (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [90/98] Intercom (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [91/98] Zendesk (Greenhouse)
+  ⚠  Failed to fetch Zendesk via API: Greenhouse API error (zendesk): HTTP 404
+
+  [92/98] Asana (Greenhouse)
+  2 matching job(s) found
+  -> 0 new | 2 already seen
+
+  [93/98] Etsy (Greenhouse)
+  ⚠  Failed to fetch Etsy via API: Greenhouse API error (etsy): HTTP 404
+
+  [94/98] Robinhood (Greenhouse)
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [95/98] Webflow (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [96/98] Riot Games (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [97/98] OpenAI (Greenhouse)
+  ⚠  Failed to fetch OpenAI via API: Greenhouse API error (openai): HTTP 404
+
+  [98/98] Anthropic (Greenhouse)
+  1 matching job(s) found
+  -> 0 new | 1 already seen
+
+━━ Phase 2: Browser scraping (62 companies) ━━
+  ⚠ Local Chrome debug port not detected. Trying to start it automatically...
+    (This uses launch-chrome.js and keeps your normal profile/extensions)
+
+
+  ============================================================
+   Launching YOUR Chrome with Automation Mode
+  ============================================================
+
+  Closing Chrome (your tabs will be restored)...
+  Starting Chrome with debug port 9222...
+  Waiting for Chrome to start.
+
+  ============================================================
+   SUCCESS! Chrome is ready for automation.
+
+   Your LinkedIn session, saved passwords and extensions
+   are all available.
+
+   Now run in VS Code terminal:
+     node index.js --mode=scrape
+     node index.js --mode=apply
+
+   You can close this window now.
+  ============================================================
+
+  ✓ Connected to your local Chrome browser after auto-start
+
+
+  [1/62] Meta Platforms Inc
+  https://www.metacareers.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 3 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 3 below threshold
+
+  [2/62] Microsoft Corporation
+  https://careers.microsoft.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 34 job link(s) on page
+  6 match(es) after scoring (min score: 30)
+  + Product Designer II India, Uttar Pradesh, Noida Posted 15 days ago [40/100] [Career Page]
+  -> 1 new | 5 already seen | 28 below threshold
+
+  [3/62] Google LLC
+  https://careers.google.com/
   ✓ Synced 1 job(s) to Google Sheets → Company Portal
-^C
+  Found 9 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 9 below threshold
+
+  [4/62] Tesla
+  https://www.tesla.com/careers/search/?site=US
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 4 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 4 below threshold
+
+  [5/62] Apple
+  https://jobs.apple.com/en-us/search?location=united-states-USA
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 9 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 9 below threshold
+
+  [6/62] ESRI
+  https://www.esri.com/en-us/about/careers
+  Found 10 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 10 below threshold
+
+  [7/62] Fidelity
+  https://jobs.fidelity.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 27 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 27 below threshold
+
+  [8/62] Ford Motor Company
+  https://corporate.ford.com/careers.html
+  Found 0 job link(s) on page
+  No job links detected — try checking the URL or page structure
+
+  [9/62] Home Depot
+  https://careers.homedepot.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 24 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 24 below threshold
+
+  [10/62] Informatica LLC
+  https://careers.informatica.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 60 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 60 below threshold
+
+  [11/62] IBM
+  https://www.ibm.com/careers
+  Found 19 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 19 below threshold
+
+  [12/62] LinkedIn Corporation
+  https://careers.linkedin.com/
+  Found 32 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 32 below threshold
+
+  [13/62] Logitech Inc
+  https://www.logitech.com/careers
+  Found 1 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 1 below threshold
+
+  [14/62] Medidata Solutions
+  https://www.medidata.com/en/careers/
+  Found 31 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 31 below threshold
+
+  [15/62] MicroStrategy Inc
+  https://careers.microstrategy.com/
+  ⚠  Failed to scrape MicroStrategy Inc: page.goto: net::ERR_NAME_NOT_RESOLVED at https://careers.microstrategy.com/
+Call log:
+[2m  - navigating to "https://careers.microstrategy.com/", waiting until "domcontentloaded"[22m
+
+
+  [16/62] Ivanti
+  https://www.ivanti.com/company/careers
+  Found 9 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 9 below threshold
+
+  [17/62] Moody's Analytics
+  https://careers.moodys.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 23 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 23 below threshold
+
+  [18/62] Planview Inc
+  https://careers.planview.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 11 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 11 below threshold
+
+  [19/62] The MathWorks Inc
+  https://www.mathworks.com/company/jobs.html
+  Found 18 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 18 below threshold
+
+  [20/62] Nielsen
+  https://jobs.nielsen.com/
+  ⚠  Failed to scrape Nielsen: page.goto: net::ERR_CERT_DATE_INVALID at https://jobs.nielsen.com/
+Call log:
+[2m  - navigating to "https://jobs.nielsen.com/", waiting until "domcontentloaded"[22m
+
+
+  [21/62] Prudential
+  https://jobs.prudential.com/
+  Found 0 job link(s) on page
+  No job links detected — try checking the URL or page structure
+
+  [22/62] ThoughtWorks Inc
+  https://www.thoughtworks.com/careers
+  Found 36 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 36 below threshold
+
+  [23/62] Akamai Technologies Inc
+  https://www.akamai.com/careers
+  Found 11 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 11 below threshold
+
+  [24/62] Lenovo
+  https://jobs.lenovo.com/
+  Found 19 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 19 below threshold
+
+  [25/62] Philips
+  https://www.careers.philips.com/
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [26/62] PTC Inc
+  https://www.ptc.com/en/careers
+  Found 7 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 7 below threshold
+
+  [27/62] Truist Bank
+  https://careers.truist.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 0 job link(s) on page
+  No job links detected — try checking the URL or page structure
+
+  [28/62] ByteDance Inc
+  https://jobs.bytedance.com/en
+  Found 3 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 3 below threshold
+
+  [29/62] Blizzard Entertainment
+  https://careers.blizzard.com/
+  Found 31 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 31 below threshold
+
+  [30/62] Activision Publishing
+  https://careers.activision.com/
+  Found 13 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 13 below threshold
+
+  [31/62] Splunk Inc
+  https://www.splunk.com/en_us/careers.html
+  Found 19 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 19 below threshold
+
+  [32/62] SAP America Inc
+  https://www.sap.com/about/careers.html
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 25 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 25 below threshold
+
+  [33/62] Siemens Healthineers
+  https://jobs.siemens-healthineers.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 15 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 15 below threshold
+
+  [34/62] Siemens Corporation
+  https://jobs.siemens.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 18 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 18 below threshold
+
+  [35/62] Dun & Bradstreet Inc
+  https://careers.dnb.com/
+  ⚠  Failed to scrape Dun & Bradstreet Inc: page.goto: net::ERR_NAME_NOT_RESOLVED at https://careers.dnb.com/
+Call log:
+[2m  - navigating to "https://careers.dnb.com/", waiting until "domcontentloaded"[22m
+
+
+  [36/62] Bose Corporation
+  https://www.bose.com/en_us/careers.html
+  Found 4 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 4 below threshold
+
+  [37/62] DISH Network
+  https://careers.dish.com/
+  Found 15 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 15 below threshold
+
+  [38/62] Yahoo
+  https://www.yahooinc.com/careers/
+  Found 2 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 2 below threshold
+
+  [39/62] Indeed Inc
+  https://careers.indeed.com/
+  Found 12 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 12 below threshold
+
+  [40/62] GoDaddy
+  https://careers.godaddy.com/
+  Found 13 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 13 below threshold
+
+  [41/62] Red Hat Inc
+  https://www.redhat.com/en/jobs
+  Found 9 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 9 below threshold
+
+  [42/62] Workday Inc
+  https://www.workday.com/en-us/company/careers.html
+  Found 18 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 18 below threshold
+
+  [43/62] CDK Global LLC
+  https://careers.cdkglobal.com
+  Found 17 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 17 below threshold
+
+  [44/62] Starbucks
+  https://www.starbucks.com/careers
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 24 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 24 below threshold
+
+  [45/62] iHeartMedia
+  https://www.iheartmedia.com/careers
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [46/62] NBCUniversal Media LLC
+  https://www.nbcunicareers.com
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 28 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 28 below threshold
+
+  [47/62] Citizens Financial Group Inc
+  https://jobs.citizensbank.com
+  Found 31 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 31 below threshold
+
+  [48/62] Sony Electronics Inc
+  https://www.sonyjobs.com
+  Found 4 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 4 below threshold
+
+  [49/62] ACE American Insurance Company (Chubb)
+  https://careers.chubb.com
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 1 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 1 below threshold
+
+  [50/62] CBS Interactive (Paramount)
+  https://www.paramount.com/careers
+  Found 9 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 9 below threshold
+
+  [51/62] HTC America Innovation Inc
+  https://careers.htc.com
+  Found 2 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 2 below threshold
+
+  [52/62] Samsung Semiconductor Inc
+  https://semiconductor.samsung.com/us/careers
+  Found 5 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 5 below threshold
+
+  [53/62] Amazon
+  https://www.amazon.jobs/
+  Found 14 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 14 below threshold
+
+  [54/62] Oracle
+  https://www.oracle.com/corporate/careers/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 1 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 1 below threshold
+
+  [55/62] JPMorgan Chase
+  https://careers.jpmorgan.com/
+  Found 11 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 11 below threshold
+
+  [56/62] Deloitte
+  https://jobs.deloitte.com/
+  Found 8 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 8 below threshold
+
+  [57/62] Accenture
+  https://www.accenture.com/us-en/careers
+  Found 78 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 78 below threshold
+
+  [58/62] Walmart Global Tech
+  https://careers.walmart.com/
+  Found 14 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 14 below threshold
+
+  [59/62] Visa Inc
+  https://careers.visa.com/
+  ⚠  Failed to scrape Visa Inc: page.goto: net::ERR_NAME_NOT_RESOLVED at https://careers.visa.com/
+Call log:
+[2m  - navigating to "https://careers.visa.com/", waiting until "domcontentloaded"[22m
+
+
+  [60/62] HP Inc
+  https://careers.hp.com/
+  ⚠  Failed to scrape HP Inc: page.goto: net::ERR_NAME_NOT_RESOLVED at https://careers.hp.com/
+Call log:
+[2m  - navigating to "https://careers.hp.com/", waiting until "domcontentloaded"[22m
+
+
+  [61/62] Electronic Arts
+  https://careers.ea.com/
+  Found 5 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 5 below threshold
+
+  [62/62] eBay
+  https://careers.ebayinc.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 0 job link(s) on page
+  No job links detected — try checking the URL or page structure
+
+  Syncing 474 job(s) missing from Google Sheets...
+  ✓ Synced 49 job(s) to Google Sheets → Company Portal (1 duplicates skipped)
+  ✓ Synced 50 job(s) to Google Sheets → Company Portal
+  ✓ Synced 50 job(s) to Google Sheets → Company Portal
+  ✓ Synced 50 job(s) to Google Sheets → Company Portal
+  ✓ Synced 50 job(s) to Google Sheets → Company Portal
+  ✓ Synced 50 job(s) to Google Sheets → Company Portal
+  ✓ Synced 50 job(s) to Google Sheets → Company Portal
+  ✓ Synced 50 job(s) to Google Sheets → Company Portal
+  ✓ Synced 50 job(s) to Google Sheets → Company Portal
+  ✓ Synced 24 job(s) to Google Sheets → Company Portal
+
+  6 new job(s) found!
+
+  1. Product Designer II - Consumer @ Instacart [90/100] · Product Designer, Figma, user research
+     United States - Remote
+  2. Product Designer, Core Rider @ Lyft Inc [80/100] · Product Designer, Figma, user research
+     New York, NY
+  3. Product Designer, Core Rider @ Lyft Inc [80/100] · Product Designer, Figma, user research
+     San Francisco, CA
+  4. Product Designer - Rider Partnerships, Loyalty & Rider Pay @ Lyft Inc [85/100] · Product Designer, Figma, Framer
+     New York, NY
+  5. Product Designer - Rider Partnerships, Loyalty & Rider Pay @ Lyft Inc [85/100] · Product Designer, Figma, Framer
+     San Francisco, CA
+  6. Product Designer II India, Uttar Pradesh, Noida Posted 15 days ago @ Microsoft Corporation [40/100] · Product Designer
+
+
+  1547 job(s) are waiting for your review.
+  Run: node index.js --mode=apply
+
+
+  Run: node index.js --mode=apply to review and apply
+
+^CStarting scrape... 
+
+╔══════════════════════════════════════════════════════╗
+║        JOB AUTO-APPLY SYSTEM                         ║
+║        Bhairavi Jangale  |  MS HCI @ ASU             ║
+║        UX · Motion · XR · HCI · Product Design       ║
+╚══════════════════════════════════════════════════════╝
+
+  Running first-time setup...
+
+  ✓ Exists: D:\Job_Auto_Apply\data
+  ✓ Exists: D:\Job_Auto_Apply\output\resumes
+  ✓ Exists: D:\Job_Auto_Apply\output\screenshots
+  ✓ Exists: D:\Job_Auto_Apply\resume
+  ✓ Exists: D:\Job_Auto_Apply\config
+  ✓  Config found: config/profile.json
+  ✓  Config found: config/keywords.json
+  ✓  Config found: config/companies.json (160 company(ies))
+  ⚠  Resume not found at: resume/base_resume.docx
+  Copy your resume file to: D:\Job_Auto_Apply\resume\base_resume.docx
+  ✓  Google Sheets sync configured
+  ✓  Playwright is installed
+  ✓  better-sqlite3 is installed
+  ✓  Database initialized: data/applications.db
+
+  Setup complete!
+
+  Next steps:
+  1. Edit config/profile.json with your details
+  2. Copy your resume to resume/base_resume.docx
+  3. Run: node index.js --mode=session to log into LinkedIn
+  4. Run: node index.js --mode=scrape to find jobs
+
+Running career scraper... 
+
+╔══════════════════════════════════════════════════════╗
+║        JOB AUTO-APPLY SYSTEM                         ║
+║        Bhairavi Jangale  |  MS HCI @ ASU             ║
+║        UX · Motion · XR · HCI · Product Design       ║
+╚══════════════════════════════════════════════════════╝
+
+  Running Job Scraper
+
+  ℹ  Already tracking 1637 job(s) (1571 currently in "new").
+    "new portal jobs" in this run means newly discovered (not already in database).
+  ℹ  Career page scrape: 160 company(ies) to check.
+  ℹ  Checking Google Sheets for already-seen jobs...
+  ℹ  1163 job(s) already in Google Sheets — will be skipped automatically.
+  ℹ  325 company(ies) marked as Skip in Google Sheets — will be excluded.
+
+━━ Phase 1: ATS API (98 companies) ━━
+
+  [1/98] ServiceNow (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [2/98] Figma Inc (Greenhouse)
+  4 matching job(s) found
+  -> 0 new | 4 already seen
+
+  [3/98] Notion Labs Inc (Greenhouse)
+  ⚠  Failed to fetch Notion Labs Inc via API: Greenhouse API error (notionlabs): HTTP 404
+
+  [4/98] Adobe Inc (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [5/98] Lucid Motors (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [6/98] Rivian (Greenhouse)
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [7/98] Autodesk Inc (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [8/98] CarGurus Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [9/98] Cisco Systems Inc (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [10/98] Expedia Inc (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [11/98] Instacart (Greenhouse)
+  1 matching job(s) found
+  -> 0 new | 1 already seen
+
+  [12/98] Mastercard (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [13/98] Motorola Solutions (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [14/98] Thomson Reuters (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [15/98] Sprinklr Inc (Lever)
+  ⚠  Failed to fetch Sprinklr Inc via API: Lever API error (sprinklr): HTTP 404
+
+  [16/98] Mapbox Inc (Greenhouse)
+  ⚠  Failed to fetch Mapbox Inc via API: Greenhouse API error (mapbox): HTTP 404
+
+  [17/98] Match Group (Greenhouse)
+  ⚠  Failed to fetch Match Group via API: Greenhouse API error (mtch): HTTP 404
+
+  [18/98] NVIDIA (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [19/98] ServiceTitan Inc (Greenhouse)
+  ⚠  Failed to fetch ServiceTitan Inc via API: Greenhouse API error (servicetitan): HTTP 404
+
+  [20/98] Verily Life Sciences (Lever)
+  ⚠  Failed to fetch Verily Life Sciences via API: Lever API error (verily): HTTP 404
+
+  [21/98] Epic Games Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [22/98] Care.com Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [23/98] Snowflake Inc (Greenhouse)
+  ⚠  Failed to fetch Snowflake Inc via API: Greenhouse API error (snowflake): HTTP 404
+
+  [24/98] Upwork Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [25/98] Flexport Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [26/98] Salesforce Inc (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [27/98] Outreach Corporation (Lever)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [28/98] Grammarly Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [29/98] Dolby Laboratories Inc (Greenhouse)
+  ⚠  Failed to fetch Dolby Laboratories Inc via API: Greenhouse API error (dolby): HTTP 404
+
+  [30/98] Nutanix Inc (Greenhouse)
+  ⚠  Failed to fetch Nutanix Inc via API: Greenhouse API error (nutanix): HTTP 404
+
+  [31/98] New Relic Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [32/98] Stripe Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [33/98] HubSpot Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [34/98] Uber Technologies Inc (Greenhouse)
+  ⚠  Failed to fetch Uber Technologies Inc via API: Greenhouse API error (uber): HTTP 404
+
+  [35/98] Lyft Inc (Greenhouse)
+  4 matching job(s) found
+  -> 0 new | 4 already seen
+
+  [36/98] Zillow Inc (Greenhouse)
+  ⚠  Failed to fetch Zillow Inc via API: Greenhouse API error (zillow): HTTP 404
+
+  [37/98] Waymo LLC (Greenhouse)
+  1 matching job(s) found
+  -> 0 new | 1 already seen
+
+  [38/98] MongoDB Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [39/98] Okta Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [40/98] Dynatrace LLC (Greenhouse)
+  ⚠  Failed to fetch Dynatrace LLC via API: Greenhouse API error (dynatrace): HTTP 404
+
+  [41/98] Workato Inc (Greenhouse)
+  1 matching job(s) found
+  -> 0 new | 1 already seen
+
+  [42/98] Zoox Inc (Greenhouse)
+  ⚠  Failed to fetch Zoox Inc via API: Greenhouse API error (zoox): HTTP 404
+
+  [43/98] Roku Inc (Greenhouse)
+  12 matching job(s) found
+  + UX Researcher, Quantitative Analysis [75/100] • Stamford, Connecticut [Career Page]
+  + UX Researcher, Quantitative Analysis [85/100] • San Jose, California [Career Page]
+  + UX Researcher, Quantitative Analysis [85/100] • Boston, Massachusetts [Career Page]
+  + UX Researcher, Quantitative Analysis [75/100] • Austin, Texas [Career Page]
+  + UX Researcher, Quantitative Analysis [75/100] • Santa Monica, California [Career Page]
+  -> 5 new | 7 already seen
+
+  [44/98] Q2 Software Inc (Greenhouse)
+  ⚠  Failed to fetch Q2 Software Inc via API: Greenhouse API error (q2ebanking): HTTP 404
+
+  [45/98] Chewy Inc (Greenhouse)
+  ⚠  Failed to fetch Chewy Inc via API: Greenhouse API error (chewy): HTTP 404
+  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+
+  [46/98] SeatGeek Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+
+  [47/98] Zoom Video Communications (Greenhouse)
+  ⚠  Failed to fetch Zoom Video Communications via API: Greenhouse API error (zoom): HTTP 404
+  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+
+  [48/98] Supernal LLC (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [49/98] Hugging Face Inc (Lever)
+  ⚠  Failed to fetch Hugging Face Inc via API: Lever API error (huggingface): HTTP 404
+
+  [50/98] Fortinet Inc (Greenhouse)
+  ⚠  Failed to fetch Fortinet Inc via API: Greenhouse API error (fortinet): HTTP 404
+
+  [51/98] Magic Leap Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [52/98] Intuit Inc (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [53/98] Pinterest Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [54/98] DocuSign Inc (Greenhouse)
+  ⚠  Failed to fetch DocuSign Inc via API: Greenhouse API error (docusign): HTTP 404
+
+  [55/98] Shopify Inc (Greenhouse)
+  ⚠  Failed to fetch Shopify Inc via API: Greenhouse API error (shopify): HTTP 404
+
+  [56/98] Wayfair LLC (Greenhouse)
+  ⚠  Failed to fetch Wayfair LLC via API: Greenhouse API error (wayfair): HTTP 404
+
+  [57/98] Peloton Interactive Inc (Greenhouse)
+  ⚠  Failed to fetch Peloton Interactive Inc via API: Greenhouse API error (onepeloton): HTTP 404
+
+  [58/98] UiPath Inc (Greenhouse)
+  ⚠  Failed to fetch UiPath Inc via API: Greenhouse API error (uipath): HTTP 404
+
+  [59/98] Qualcomm (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [60/98] General Motors (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [61/98] Airbnb (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [62/98] Atlassian (Greenhouse)
+  ⚠  Failed to fetch Atlassian via API: Greenhouse API error (atlassian): HTTP 404
+
+  [63/98] PayPal (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [64/98] Intel Corporation (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [65/98] Dell Technologies (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [66/98] Palo Alto Networks (Greenhouse)
+  ⚠  Failed to fetch Palo Alto Networks via API: Greenhouse API error (paloaltonetworks): HTTP 404
+
+  [67/98] Datadog (Greenhouse)
+  ⚠  Failed to fetch Datadog via API: Greenhouse API error (datadoghq): HTTP 404
+
+  [68/98] Databricks (Greenhouse)
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [69/98] CrowdStrike (Greenhouse)
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [70/98] Snap Inc (Greenhouse)
+  ⚠  Failed to fetch Snap Inc via API: Greenhouse API error (snap): HTTP 404
+
+  [71/98] Capital One (Workday)
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [72/98] Cloudflare (Greenhouse)
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [73/98] Twilio (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [74/98] Spotify (Greenhouse)
+  ⚠  Failed to fetch Spotify via API: Greenhouse API error (spotify): HTTP 404
+
+  [75/98] DoorDash (Greenhouse)
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [76/98] Dropbox (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [77/98] Block Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [78/98] Coinbase (Greenhouse)
+  1 matching job(s) found
+  -> 0 new | 1 already seen
+
+  [79/98] Zscaler (Greenhouse)
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [80/98] Elastic (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [81/98] Lucid Software (Greenhouse)
+  ⚠  Failed to fetch Lucid Software via API: Greenhouse API error (lucid): HTTP 404
+
+  [82/98] Netflix (Greenhouse)
+  ⚠  Failed to fetch Netflix via API: Greenhouse API error (netflix): HTTP 404
+
+  [83/98] Canva (Greenhouse)
+  ⚠  Failed to fetch Canva via API: Greenhouse API error (canva): HTTP 404
+
+  [84/98] Miro (Greenhouse)
+  ⚠  Failed to fetch Miro via API: Greenhouse API error (mirohq): HTTP 404
+
+  [85/98] Duolingo (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [86/98] The Walt Disney Company (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [87/98] Roblox (Greenhouse)
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [88/98] Unity Technologies (Greenhouse)
+  ⚠  Failed to fetch Unity Technologies via API: Greenhouse API error (unity): HTTP 404
+
+  [89/98] Airtable (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [90/98] Intercom (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [91/98] Zendesk (Greenhouse)
+  ⚠  Failed to fetch Zendesk via API: Greenhouse API error (zendesk): HTTP 404
+
+  [92/98] Asana (Greenhouse)
+  2 matching job(s) found
+  -> 0 new | 2 already seen
+
+  [93/98] Etsy (Greenhouse)
+  ⚠  Failed to fetch Etsy via API: Greenhouse API error (etsy): HTTP 404
+
+  [94/98] Robinhood (Greenhouse)
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [95/98] Webflow (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [96/98] Riot Games (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [97/98] OpenAI (Greenhouse)
+  ⚠  Failed to fetch OpenAI via API: Greenhouse API error (openai): HTTP 404
+
+  [98/98] Anthropic (Greenhouse)
+  1 matching job(s) found
+  -> 0 new | 1 already seen
+
+━━ Phase 2: Browser scraping (62 companies) ━━
+  ✓ Connected to your local Chrome browser
+    (Using your existing LinkedIn session, extensions and saved passwords)
+
+
+  [1/62] Meta Platforms Inc
+  https://www.metacareers.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 3 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 3 below threshold
+
+  [2/62] Microsoft Corporation
+  https://careers.microsoft.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 25 job link(s) on page
+  4 match(es) after scoring (min score: 30)
+  + Product Designer II Canada, British Columbia, Vancouver Posted 16 days ago [40/100] [Career Page]
+  + Product Designer II India, Uttar Pradesh, Noida Posted 8 days ago [40/100] [Career Page]
+  + Product Designer II India, Karnataka, Bangalore Posted 2 days ago [40/100] [Career Page]
+  -> 3 new | 1 already seen | 21 below threshold
+  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+
+  [3/62] Google LLC
+  https://careers.google.com/
+  Found 9 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 9 below threshold
+
+  [4/62] Tesla
+  https://www.tesla.com/careers/search/?site=US
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 1 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 1 below threshold
+
+  [5/62] Apple
+  https://jobs.apple.com/en-us/search?location=united-states-USA
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 30 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 30 below threshold
+
+  [6/62] ESRI
+  https://www.esri.com/en-us/about/careers
+  Found 10 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 10 below threshold
+
+  [7/62] Fidelity
+  https://jobs.fidelity.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 27 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 27 below threshold
+
+  [8/62] Ford Motor Company
+  https://corporate.ford.com/careers.html
+  Found 0 job link(s) on page
+  No job links detected — try checking the URL or page structure
+
+  [9/62] Home Depot
+  https://careers.homedepot.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 24 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 24 below threshold
+
+  [10/62] Informatica LLC
+  https://careers.informatica.com/
+  Found 60 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 60 below threshold
+
+  [11/62] IBM
+  https://www.ibm.com/careers
+  Found 19 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 19 below threshold
+
+  [12/62] LinkedIn Corporation
+  https://careers.linkedin.com/
+  Found 32 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 32 below threshold
+
+  [13/62] Logitech Inc
+  https://www.logitech.com/careers
+  Found 1 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 1 below threshold
+
+  [14/62] Medidata Solutions
+  https://www.medidata.com/en/careers/
+  Found 31 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 31 below threshold
+
+  [15/62] MicroStrategy Inc
+  https://careers.microstrategy.com/
+  ⚠  Failed to scrape MicroStrategy Inc: page.goto: net::ERR_NAME_NOT_RESOLVED at https://careers.microstrategy.com/
+Call log:
+[2m  - navigating to "https://careers.microstrategy.com/", waiting until "domcontentloaded"[22m
+
+
+  [16/62] Ivanti
+  https://www.ivanti.com/company/careers
+  Found 9 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 9 below threshold
+
+  [17/62] Moody's Analytics
+  https://careers.moodys.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 23 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 23 below threshold
+
+  [18/62] Planview Inc
+  https://careers.planview.com/
+  Found 10 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 10 below threshold
+
+  [19/62] The MathWorks Inc
+  https://www.mathworks.com/company/jobs.html
+  Found 18 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 18 below threshold
+
+  [20/62] Nielsen
+  https://jobs.nielsen.com/
+  ⚠  Failed to scrape Nielsen: page.goto: net::ERR_CERT_DATE_INVALID at https://jobs.nielsen.com/
+Call log:
+[2m  - navigating to "https://jobs.nielsen.com/", waiting until "domcontentloaded"[22m
+
+
+  [21/62] Prudential
+  https://jobs.prudential.com/
+  Found 0 job link(s) on page
+  No job links detected — try checking the URL or page structure
+
+  [22/62] ThoughtWorks Inc
+  https://www.thoughtworks.com/careers
+  Found 36 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 36 below threshold
+
+  [23/62] Akamai Technologies Inc
+  https://www.akamai.com/careers
+  Found 11 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 11 below threshold
+
+  [24/62] Lenovo
+  https://jobs.lenovo.com/
+  Found 19 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 19 below threshold
+
+  [25/62] Philips
+  https://www.careers.philips.com/
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [26/62] PTC Inc
+  https://www.ptc.com/en/careers
+  Found 7 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 7 below threshold
+
+  [27/62] Truist Bank
+  https://careers.truist.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 0 job link(s) on page
+  No job links detected — try checking the URL or page structure
+
+  [28/62] ByteDance Inc
+  https://jobs.bytedance.com/en
+  Found 3 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 3 below threshold
+
+  [29/62] Blizzard Entertainment
+  https://careers.blizzard.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 0 job link(s) on page
+  No job links detected — try checking the URL or page structure
+
+  [30/62] Activision Publishing
+  https://careers.activision.com/
+  Found 12 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 12 below threshold
+
+  [31/62] Splunk Inc
+  https://www.splunk.com/en_us/careers.html
+  Found 19 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 19 below threshold
+
+  [32/62] SAP America Inc
+  https://www.sap.com/about/careers.html
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 25 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 25 below threshold
+
+  [33/62] Siemens Healthineers
+  https://jobs.siemens-healthineers.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 15 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 15 below threshold
+
+  [34/62] Siemens Corporation
+  https://jobs.siemens.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 18 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 18 below threshold
+
+  [35/62] Dun & Bradstreet Inc
+  https://careers.dnb.com/
+  ⚠  Failed to scrape Dun & Bradstreet Inc: page.goto: net::ERR_NAME_NOT_RESOLVED at https://careers.dnb.com/
+Call log:
+[2m  - navigating to "https://careers.dnb.com/", waiting until "domcontentloaded"[22m
+
+
+  [36/62] Bose Corporation
+  https://www.bose.com/en_us/careers.html
+  Found 4 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 4 below threshold
+
+  [37/62] DISH Network
+  https://careers.dish.com/
+  Found 15 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 15 below threshold
+
+  [38/62] Yahoo
+  https://www.yahooinc.com/careers/
+  Found 2 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 2 below threshold
+
+  [39/62] Indeed Inc
+  https://careers.indeed.com/
+  Found 2 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 2 below threshold
+
+  [40/62] GoDaddy
+  https://careers.godaddy.com/
+  Found 13 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 13 below threshold
+
+  [41/62] Red Hat Inc
+  https://www.redhat.com/en/jobs
+  Found 9 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 9 below threshold
+
+  [42/62] Workday Inc
+  https://www.workday.com/en-us/company/careers.html
+  Found 18 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 18 below threshold
+
+  [43/62] CDK Global LLC
+  https://careers.cdkglobal.com
+  Found 17 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 17 below threshold
+
+  [44/62] Starbucks
+  https://www.starbucks.com/careers
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 24 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 24 below threshold
+
+  [45/62] iHeartMedia
+  https://www.iheartmedia.com/careers
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [46/62] NBCUniversal Media LLC
+  https://www.nbcunicareers.com
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 0 job link(s) on page
+  No job links detected — try checking the URL or page structure
+
+  [47/62] Citizens Financial Group Inc
+  https://jobs.citizensbank.com
+  Found 31 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 31 below threshold
+
+  [48/62] Sony Electronics Inc
+  https://www.sonyjobs.com
+  Found 4 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 4 below threshold
+
+  [49/62] ACE American Insurance Company (Chubb)
+  https://careers.chubb.com
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 1 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 1 below threshold
+
+  [50/62] CBS Interactive (Paramount)
+  https://www.paramount.com/careers
+  Found 9 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 9 below threshold
+
+  [51/62] HTC America Innovation Inc
+  https://careers.htc.com
+  Found 2 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 2 below threshold
+
+  [52/62] Samsung Semiconductor Inc
+  https://semiconductor.samsung.com/us/careers
+  Found 5 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 5 below threshold
+
+  [53/62] Amazon
+  https://www.amazon.jobs/
+  Found 14 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 14 below threshold
+
+  [54/62] Oracle
+  https://www.oracle.com/corporate/careers/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 1 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 1 below threshold
+
+  [55/62] JPMorgan Chase
+  https://careers.jpmorgan.com/
+  Found 11 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 11 below threshold
+
+  [56/62] Deloitte
+  https://jobs.deloitte.com/
+  Found 8 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 8 below threshold
+
+  [57/62] Accenture
+  https://www.accenture.com/us-en/careers
+  Found 78 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 78 below threshold
+
+  [58/62] Walmart Global Tech
+  https://careers.walmart.com/
+  Found 14 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 14 below threshold
+
+  [59/62] Visa Inc
+  https://careers.visa.com/
+  ⚠  Failed to scrape Visa Inc: page.goto: net::ERR_NAME_NOT_RESOLVED at https://careers.visa.com/
+Call log:
+[2m  - navigating to "https://careers.visa.com/", waiting until "domcontentloaded"[22m
+
+
+  [60/62] HP Inc
+  https://careers.hp.com/
+  ⚠  Failed to scrape HP Inc: page.goto: net::ERR_NAME_NOT_RESOLVED at https://careers.hp.com/
+Call log:
+[2m  - navigating to "https://careers.hp.com/", waiting until "domcontentloaded"[22m
+
+
+  [61/62] Electronic Arts
+  https://careers.ea.com/
+  Found 5 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 5 below threshold
+
+  [62/62] eBay
+  https://careers.ebayinc.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 0 job link(s) on page
+  No job links detected — try checking the URL or page structure
+
+  Syncing 482 job(s) missing from Google Sheets...
+  ✓ Synced 43 job(s) to Google Sheets → Company Portal (7 duplicates skipped)
+  ✓ Synced 50 job(s) to Google Sheets → Company Portal
+  ✓ Synced 50 job(s) to Google Sheets → Company Portal
+  ✓ Synced 50 job(s) to Google Sheets → Company Portal
+  ✓ Synced 50 job(s) to Google Sheets → Company Portal
+  ✓ Synced 50 job(s) to Google Sheets → Company Portal
+  ✓ Synced 50 job(s) to Google Sheets → Company Portal
+  ✓ Synced 50 job(s) to Google Sheets → Company Portal
+  ✓ Synced 50 job(s) to Google Sheets → Company Portal
+  ✓ Synced 31 job(s) to Google Sheets → Company Portal
+  ✓ Synced 1 job(s) to Google Sheets → LinkedIn Jobs
+
+  13 new job(s) found!
+
+  1. Product Designer II - Consumer @ Instacart [90/100] · Product Designer, Figma, user research
+     United States - Remote
+  2. Product Designer, Core Rider @ Lyft Inc [80/100] · Product Designer, Figma, user research
+     San Francisco, CA
+  3. Product Designer, Core Rider @ Lyft Inc [80/100] · Product Designer, Figma, user research
+     New York, NY
+  4. Product Designer - Rider Partnerships, Loyalty & Rider Pay @ Lyft Inc [85/100] · Product Designer, Figma, Framer
+     San Francisco, CA
+  5. Product Designer - Rider Partnerships, Loyalty & Rider Pay @ Lyft Inc [85/100] · Product Designer, Figma, Framer
+     New York, NY
+  6. UX Researcher, Quantitative Analysis @ Roku Inc [75/100] · UX Researcher, user research, cross-functional
+     Stamford, Connecticut
+  7. UX Researcher, Quantitative Analysis @ Roku Inc [85/100] · UX Researcher, user research, cross-functional
+     San Jose, California
+  8. UX Researcher, Quantitative Analysis @ Roku Inc [85/100] · UX Researcher, user research, cross-functional
+     Boston, Massachusetts
+  9. UX Researcher, Quantitative Analysis @ Roku Inc [75/100] · UX Researcher, user research, cross-functional
+     Austin, Texas
+  10. UX Researcher, Quantitative Analysis @ Roku Inc [75/100] · UX Researcher, user research, cross-functional
+     Santa Monica, California
+  11. Product Designer II Canada, British Columbia, Vancouver Posted 16 days ago @ Microsoft Corporation [40/100] · Product Designer
+  12. Product Designer II India, Uttar Pradesh, Noida Posted 8 days ago @ Microsoft Corporation [40/100] · Product Designer
+  13. Product Designer II India, Karnataka, Bangalore Posted 2 days ago @ Microsoft Corporation [40/100] · Product Designer
+
+
+  1579 job(s) are waiting for your review.
+  Run: node index.js --mode=apply
+
+
+  Run: node index.js --mode=apply to review and apply
+
+Running LinkedIn scraper... 
+
+╔══════════════════════════════════════════════════════╗
+║        JOB AUTO-APPLY SYSTEM                         ║
+║        Bhairavi Jangale  |  MS HCI @ ASU             ║
+║        UX · Motion · XR · HCI · Product Design       ║
+╚══════════════════════════════════════════════════════╝
+
+  Running Job Scraper
+
+  ℹ  Already tracking 1645 job(s) (1579 currently in "new").
+    "new portal jobs" in this run means newly discovered (not already in database).
+  ℹ  Starting LinkedIn scrape (3 search terms)...
+  ℹ  Easy Apply jobs are EXCLUDED — only company portal jobs will be saved.
+  ℹ  1645 job(s) already in Google Sheets — will be skipped.
+  ℹ  326 company(ies) marked as Skip — will be excluded.
+  ✓ Connected to your local Chrome browser
+    (Using your existing LinkedIn session, extensions and saved passwords)
+
+
+  ERROR: Scraper error
+  page.goto: net::ERR_ABORTED; maybe frame was detached?
+Call log:
+[2m  - navigating to "https://www.linkedin.com/feed/", waiting until "domcontentloaded"[22m
+
+
+  No new matching jobs found this run.
+
+  1579 job(s) are waiting for your review.
+  Run: node index.js --mode=apply
+
+  ℹ  No newly discovered jobs this run. You still have 1579 job(s) ready to apply.
+
+  Run: node index.js --mode=apply to review and apply
+
+^CStarting scrape... 
+
+╔══════════════════════════════════════════════════════╗
+║        JOB AUTO-APPLY SYSTEM                         ║
+║        Bhairavi Jangale  |  MS HCI @ ASU             ║
+║        UX · Motion · XR · HCI · Product Design       ║
+╚══════════════════════════════════════════════════════╝
+
+  Running first-time setup...
+
+  ✓ Exists: D:\Job_Auto_Apply\data
+  ✓ Exists: D:\Job_Auto_Apply\output\resumes
+  ✓ Exists: D:\Job_Auto_Apply\output\screenshots
+  ✓ Exists: D:\Job_Auto_Apply\resume
+  ✓ Exists: D:\Job_Auto_Apply\config
+  ✓  Config found: config/profile.json
+  ✓  Config found: config/keywords.json
+  ✓  Config found: config/companies.json (158 company(ies))
+  ⚠  Resume not found at: resume/base_resume.docx
+  Copy your resume file to: D:\Job_Auto_Apply\resume\base_resume.docx
+  ✓  Google Sheets sync configured
+  ✓  Playwright is installed
+  ✓  better-sqlite3 is installed
+  ✓  Database initialized: data/applications.db
+
+  Setup complete!
+
+  Next steps:
+  1. Edit config/profile.json with your details
+  2. Copy your resume to resume/base_resume.docx
+  3. Run: node index.js --mode=session to log into LinkedIn
+  4. Run: node index.js --mode=scrape to find jobs
+
+Running career scraper... 
+
+╔══════════════════════════════════════════════════════╗
+║        JOB AUTO-APPLY SYSTEM                         ║
+║        Bhairavi Jangale  |  MS HCI @ ASU             ║
+║        UX · Motion · XR · HCI · Product Design       ║
+╚══════════════════════════════════════════════════════╝
+
+  Running Job Scraper
+
+  ℹ  Already tracking 1645 job(s) (1579 currently in "new").
+    "new portal jobs" in this run means newly discovered (not already in database).
+  ℹ  Career page scrape: 158 company(ies) to check.
+  ℹ  Checking Google Sheets for already-seen jobs...
+  ℹ  1645 job(s) already in Google Sheets — will be skipped automatically.
+  ℹ  327 company(ies) marked as Skip in Google Sheets — will be excluded.
+
+━━ Phase 1: ATS API (84 companies) ━━
+
+  [1/84] Figma Inc (Greenhouse)
+  4 matching job(s) found
+  -> 0 new | 4 already seen
+
+  [2/84] Notion Labs Inc (Greenhouse)
+  ⚠  Failed to fetch Notion Labs Inc via API: Greenhouse API error (notionlabs): HTTP 404
+
+  [3/84] Lucid Motors (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [4/84] Rivian (Greenhouse)
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [5/84] CarGurus Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [6/84] Instacart (Greenhouse)
+  1 matching job(s) found
+  -> 0 new | 1 already seen
+
+  [7/84] Mastercard (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [8/84] Thomson Reuters (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [9/84] Sprinklr Inc (Lever)
+  ⚠  Failed to fetch Sprinklr Inc via API: Lever API error (sprinklr): HTTP 404
+
+  [10/84] Mapbox Inc (Greenhouse)
+  ⚠  Failed to fetch Mapbox Inc via API: Greenhouse API error (mapbox): HTTP 404
+
+  [11/84] Match Group (Greenhouse)
+  ⚠  Failed to fetch Match Group via API: Greenhouse API error (mtch): HTTP 404
+
+  [12/84] NVIDIA (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [13/84] ServiceTitan Inc (Greenhouse)
+  ⚠  Failed to fetch ServiceTitan Inc via API: Greenhouse API error (servicetitan): HTTP 404
+
+  [14/84] Verily Life Sciences (Lever)
+  ⚠  Failed to fetch Verily Life Sciences via API: Lever API error (verily): HTTP 404
+
+  [15/84] Epic Games Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [16/84] Care.com Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [17/84] Snowflake Inc (Greenhouse)
+  ⚠  Failed to fetch Snowflake Inc via API: Greenhouse API error (snowflake): HTTP 404
+
+  [18/84] Upwork Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [19/84] Flexport Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [20/84] Outreach Corporation (Lever)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [21/84] Grammarly Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [22/84] Dolby Laboratories Inc (Greenhouse)
+  ⚠  Failed to fetch Dolby Laboratories Inc via API: Greenhouse API error (dolby): HTTP 404
+
+  [23/84] Nutanix Inc (Greenhouse)
+  ⚠  Failed to fetch Nutanix Inc via API: Greenhouse API error (nutanix): HTTP 404
+
+  [24/84] New Relic Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [25/84] Stripe Inc (Greenhouse)
+  3 matching job(s) found
+  + Product Designer [75/100] • US / Canada [Career Page]
+  + Product Designer, Growth Pricing [85/100] • UK / US [Career Page]
+  + UX Researcher, Support [85/100] • US, Canada [Career Page]
+  -> 3 new | 0 already seen
+
+  [26/84] HubSpot Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [27/84] Uber Technologies Inc (Greenhouse)
+  ⚠  Failed to fetch Uber Technologies Inc via API: Greenhouse API error (uber): HTTP 404
+
+  [28/84] Lyft Inc (Greenhouse)
+  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+  4 matching job(s) found
+  -> 0 new | 4 already seen
+  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+
+  [29/84] Zillow Inc (Greenhouse)
+  ⚠  Failed to fetch Zillow Inc via API: Greenhouse API error (zillow): HTTP 404
+  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+
+  [30/84] Waymo LLC (Greenhouse)
+  1 matching job(s) found
+  -> 0 new | 1 already seen
+
+  [31/84] MongoDB Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [32/84] Okta Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [33/84] Dynatrace LLC (Greenhouse)
+  ⚠  Failed to fetch Dynatrace LLC via API: Greenhouse API error (dynatrace): HTTP 404
+
+  [34/84] Workato Inc (Greenhouse)
+  1 matching job(s) found
+  -> 0 new | 1 already seen
+
+  [35/84] Zoox Inc (Greenhouse)
+  ⚠  Failed to fetch Zoox Inc via API: Greenhouse API error (zoox): HTTP 404
+
+  [36/84] Roku Inc (Greenhouse)
+  12 matching job(s) found
+  -> 0 new | 12 already seen
+
+  [37/84] Q2 Software Inc (Greenhouse)
+  ⚠  Failed to fetch Q2 Software Inc via API: Greenhouse API error (q2ebanking): HTTP 404
+
+  [38/84] Chewy Inc (Greenhouse)
+  ⚠  Failed to fetch Chewy Inc via API: Greenhouse API error (chewy): HTTP 404
+
+  [39/84] SeatGeek Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [40/84] Zoom Video Communications (Greenhouse)
+  ⚠  Failed to fetch Zoom Video Communications via API: Greenhouse API error (zoom): HTTP 404
+
+  [41/84] Supernal LLC (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [42/84] Hugging Face Inc (Lever)
+  ⚠  Failed to fetch Hugging Face Inc via API: Lever API error (huggingface): HTTP 404
+
+  [43/84] Fortinet Inc (Greenhouse)
+  ⚠  Failed to fetch Fortinet Inc via API: Greenhouse API error (fortinet): HTTP 404
+
+  [44/84] Magic Leap Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [45/84] Pinterest Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [46/84] DocuSign Inc (Greenhouse)
+  ⚠  Failed to fetch DocuSign Inc via API: Greenhouse API error (docusign): HTTP 404
+
+  [47/84] Shopify Inc (Greenhouse)
+  ⚠  Failed to fetch Shopify Inc via API: Greenhouse API error (shopify): HTTP 404
+
+  [48/84] Wayfair LLC (Greenhouse)
+  ⚠  Failed to fetch Wayfair LLC via API: Greenhouse API error (wayfair): HTTP 404
+
+  [49/84] Peloton Interactive Inc (Greenhouse)
+  ⚠  Failed to fetch Peloton Interactive Inc via API: Greenhouse API error (onepeloton): HTTP 404
+
+  [50/84] UiPath Inc (Greenhouse)
+  ⚠  Failed to fetch UiPath Inc via API: Greenhouse API error (uipath): HTTP 404
+
+  [51/84] Airbnb (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [52/84] Atlassian (Greenhouse)
+  ⚠  Failed to fetch Atlassian via API: Greenhouse API error (atlassian): HTTP 404
+
+  [53/84] Intel Corporation (Workday)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [54/84] Palo Alto Networks (Greenhouse)
+  ⚠  Failed to fetch Palo Alto Networks via API: Greenhouse API error (paloaltonetworks): HTTP 404
+
+  [55/84] Datadog (Greenhouse)
+  ⚠  Failed to fetch Datadog via API: Greenhouse API error (datadoghq): HTTP 404
+
+  [56/84] Databricks (Greenhouse)
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [57/84] CrowdStrike (Greenhouse)
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [58/84] Snap Inc (Greenhouse)
+  ⚠  Failed to fetch Snap Inc via API: Greenhouse API error (snap): HTTP 404
+
+  [59/84] Cloudflare (Greenhouse)
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [60/84] Twilio (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [61/84] Spotify (Greenhouse)
+  ⚠  Failed to fetch Spotify via API: Greenhouse API error (spotify): HTTP 404
+
+  [62/84] DoorDash (Greenhouse)
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [63/84] Dropbox (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [64/84] Block Inc (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [65/84] Coinbase (Greenhouse)
+  1 matching job(s) found
+  -> 0 new | 1 already seen
+
+  [66/84] Zscaler (Greenhouse)
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [67/84] Elastic (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [68/84] Lucid Software (Greenhouse)
+  ⚠  Failed to fetch Lucid Software via API: Greenhouse API error (lucid): HTTP 404
+
+  [69/84] Netflix (Greenhouse)
+  ⚠  Failed to fetch Netflix via API: Greenhouse API error (netflix): HTTP 404
+
+  [70/84] Canva (Greenhouse)
+  ⚠  Failed to fetch Canva via API: Greenhouse API error (canva): HTTP 404
+
+  [71/84] Miro (Greenhouse)
+  ⚠  Failed to fetch Miro via API: Greenhouse API error (mirohq): HTTP 404
+
+  [72/84] Duolingo (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [73/84] Roblox (Greenhouse)
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [74/84] Unity Technologies (Greenhouse)
+  ⚠  Failed to fetch Unity Technologies via API: Greenhouse API error (unity): HTTP 404
+
+  [75/84] Airtable (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [76/84] Intercom (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [77/84] Zendesk (Greenhouse)
+  ⚠  Failed to fetch Zendesk via API: Greenhouse API error (zendesk): HTTP 404
+
+  [78/84] Asana (Greenhouse)
+  2 matching job(s) found
+  -> 0 new | 2 already seen
+
+  [79/84] Etsy (Greenhouse)
+  ⚠  Failed to fetch Etsy via API: Greenhouse API error (etsy): HTTP 404
+
+  [80/84] Robinhood (Greenhouse)
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [81/84] Webflow (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [82/84] Riot Games (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [83/84] OpenAI (Greenhouse)
+  ⚠  Failed to fetch OpenAI via API: Greenhouse API error (openai): HTTP 404
+
+  [84/84] Anthropic (Greenhouse)
+  1 matching job(s) found
+  -> 0 new | 1 already seen
+
+━━ Phase 2: Browser scraping (74 companies) ━━
+  ✓ Connected to your local Chrome browser
+    (Using your existing LinkedIn session, extensions and saved passwords)
+
+
+  [1/74] Meta Platforms Inc
+  https://www.metacareers.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 3 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 3 below threshold
+
+  [2/74] Microsoft Corporation
+  https://careers.microsoft.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 34 job link(s) on page
+  5 match(es) after scoring (min score: 30)
+  + Product Designer II India, Uttar Pradesh, Noida Posted 16 days ago [40/100] [Career Page]
+  -> 1 new | 4 already seen | 29 below threshold
+  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+
+  [3/74] Google LLC
+  https://careers.google.com/
+  Found 9 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 9 below threshold
+
+  [4/74] ServiceNow
+  https://careers.servicenow.com/jobs/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 39 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 39 below threshold
+
+  [5/74] Adobe Inc
+  https://careers.adobe.com/
+  Found 29 job link(s) on page
+  2 match(es) after scoring (min score: 30)
+  + Product Designer, Content Authenticity [40/100] • Location: New York, New York, United States of America [Career Page]
+  -> 1 new | 1 already seen | 27 below threshold
+  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+
+  [6/74] Tesla
+  https://www.tesla.com/careers/search/?site=US
+  Found 0 job link(s) on page
+  No job links detected — try checking the URL or page structure
+
+  [7/74] Apple
+  https://jobs.apple.com/en-us/search?location=united-states-USA
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 14 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 14 below threshold
+
+  [8/74] Autodesk Inc
+  https://www.autodesk.com/careers
+  Found 7 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 7 below threshold
+
+  [9/74] Cisco Systems Inc
+  https://jobs.cisco.com/
+  Found 24 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 24 below threshold
+
+  [10/74] ESRI
+  https://www.esri.com/en-us/about/careers
+  Found 10 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 10 below threshold
+
+  [11/74] Expedia Inc
+  https://www.expediagroup.com/careers/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 26 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 26 below threshold
+
+  [12/74] Fidelity
+  https://jobs.fidelity.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 27 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 27 below threshold
+
+  [13/74] Ford Motor Company
+  https://corporate.ford.com/careers.html
+  Found 0 job link(s) on page
+  No job links detected — try checking the URL or page structure
+
+  [14/74] Home Depot
+  https://careers.homedepot.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 24 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 24 below threshold
+
+  [15/74] Informatica LLC
+  https://careers.informatica.com/
+  Found 45 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 45 below threshold
+
+  [16/74] IBM
+  https://www.ibm.com/careers
+  Found 19 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 19 below threshold
+
+  [17/74] LinkedIn Corporation
+  https://careers.linkedin.com/
+  Found 32 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 32 below threshold
+
+  [18/74] Logitech Inc
+  https://www.logitech.com/careers
+  Found 1 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 1 below threshold
+
+  [19/74] Medidata Solutions
+  https://www.medidata.com/en/careers/
+  Found 31 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 31 below threshold
+
+  [20/74] MicroStrategy Inc
+  https://www.microstrategy.com/en/company/careers
+  Found 1 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 1 below threshold
+
+  [21/74] Ivanti
+  https://www.ivanti.com/company/careers
+  Found 9 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 9 below threshold
+
+  [22/74] Moody's Analytics
+  https://careers.moodys.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 23 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 23 below threshold
+
+  [23/74] Motorola Solutions
+  https://www.motorolasolutions.com/en_us/about/careers.html
+  Found 3 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 3 below threshold
+
+  [24/74] Planview Inc
+  https://careers.planview.com/
+  Found 10 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 10 below threshold
+
+  [25/74] The MathWorks Inc
+  https://www.mathworks.com/company/jobs.html
+  Found 18 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 18 below threshold
+
+  [26/74] Prudential
+  https://jobs.prudential.com/
+  Found 0 job link(s) on page
+  No job links detected — try checking the URL or page structure
+
+  [27/74] ThoughtWorks Inc
+  https://www.thoughtworks.com/careers
+  Found 37 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 37 below threshold
+
+  [28/74] Akamai Technologies Inc
+  https://www.akamai.com/careers
+  Found 11 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 11 below threshold
+
+  [29/74] Lenovo
+  https://jobs.lenovo.com/
+  ⚠  Failed to scrape Lenovo: page.evaluate: Target page, context or browser has been closed
+
+  [30/74] Philips
+  https://www.careers.philips.com/
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [31/74] PTC Inc
+  https://www.ptc.com/en/careers
+  ⚠  Failed to scrape PTC Inc: page.goto: Target page, context or browser has been closed
+
+  [32/74] Truist Bank
+  https://careers.truist.com/
+  ⚠  Failed to scrape Truist Bank: page.goto: Target page, context or browser has been closed
+
+  [33/74] ByteDance Inc
+  https://jobs.bytedance.com/en
+  ⚠  Failed to scrape ByteDance Inc: page.goto: Target page, context or browser has been closed
+
+  [34/74] Blizzard Entertainment
+  https://careers.blizzard.com/
+  ⚠  Failed to scrape Blizzard Entertainment: page.goto: Target page, context or browser has been closed
+
+  [35/74] Activision Publishing
+  https://careers.activision.com/
+  ⚠  Failed to scrape Activision Publishing: page.goto: Target page, context or browser has been closed
+
+  [36/74] Splunk Inc
+  https://www.splunk.com/en_us/careers.html
+  ⚠  Failed to scrape Splunk Inc: page.goto: Target page, context or browser has been closed
+
+  [37/74] Salesforce Inc
+  https://careers.salesforce.com/
+  ⚠  Failed to scrape Salesforce Inc: page.goto: Target page, context or browser has been closed
+
+  [38/74] SAP America Inc
+  https://www.sap.com/about/careers.html
+  ⚠  Failed to scrape SAP America Inc: page.goto: Target page, context or browser has been closed
+
+  [39/74] Siemens Healthineers
+  https://jobs.siemens-healthineers.com/
+  ⚠  Failed to scrape Siemens Healthineers: page.goto: Target page, context or browser has been closed
+
+  [40/74] Siemens Corporation
+  https://jobs.siemens.com/
+  ⚠  Failed to scrape Siemens Corporation: page.goto: Target page, context or browser has been closed
+
+  [41/74] Bose Corporation
+  https://www.bose.com/en_us/careers.html
+  ⚠  Failed to scrape Bose Corporation: page.goto: Target page, context or browser has been closed
+
+  [42/74] DISH Network
+  https://careers.dish.com/
+  ⚠  Failed to scrape DISH Network: page.goto: Target page, context or browser has been closed
+
+  [43/74] Yahoo
+  https://www.yahooinc.com/careers/
+  ⚠  Failed to scrape Yahoo: page.goto: Target page, context or browser has been closed
+
+  [44/74] Indeed Inc
+  https://careers.indeed.com/
+  ⚠  Failed to scrape Indeed Inc: page.goto: Target page, context or browser has been closed
+
+  [45/74] GoDaddy
+  https://careers.godaddy.com/
+  ⚠  Failed to scrape GoDaddy: page.goto: Target page, context or browser has been closed
+
+  [46/74] Red Hat Inc
+  https://www.redhat.com/en/jobs
+  ⚠  Failed to scrape Red Hat Inc: page.goto: Target page, context or browser has been closed
+
+  [47/74] Workday Inc
+  https://www.workday.com/en-us/company/careers.html
+  ⚠  Failed to scrape Workday Inc: page.goto: Target page, context or browser has been closed
+
+  [48/74] CDK Global LLC
+  https://careers.cdkglobal.com
+  ⚠  Failed to scrape CDK Global LLC: page.goto: Target page, context or browser has been closed
+
+  [49/74] Starbucks
+  https://www.starbucks.com/careers
+  ⚠  Failed to scrape Starbucks: page.goto: Target page, context or browser has been closed
+
+  [50/74] iHeartMedia
+  https://www.iheartmedia.com/careers
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [51/74] NBCUniversal Media LLC
+  https://www.nbcunicareers.com
+  ⚠  Failed to scrape NBCUniversal Media LLC: page.goto: Target page, context or browser has been closed
+
+  [52/74] Citizens Financial Group Inc
+  https://jobs.citizensbank.com
+  ⚠  Failed to scrape Citizens Financial Group Inc: page.goto: Target page, context or browser has been closed
+
+  [53/74] Sony Electronics Inc
+  https://www.sonyjobs.com
+  ⚠  Failed to scrape Sony Electronics Inc: page.goto: Target page, context or browser has been closed
+
+  [54/74] ACE American Insurance Company (Chubb)
+  https://careers.chubb.com
+  ⚠  Failed to scrape ACE American Insurance Company (Chubb): page.goto: Target page, context or browser has been closed
+
+  [55/74] CBS Interactive (Paramount)
+  https://www.paramount.com/careers
+  ⚠  Failed to scrape CBS Interactive (Paramount): page.goto: Target page, context or browser has been closed
+
+  [56/74] HTC America Innovation Inc
+  https://careers.htc.com
+  ⚠  Failed to scrape HTC America Innovation Inc: page.goto: Target page, context or browser has been closed
+
+  [57/74] Intuit Inc
+  https://jobs.intuit.com
+  ⚠  Failed to scrape Intuit Inc: page.goto: Target page, context or browser has been closed
+
+  [58/74] Samsung Semiconductor Inc
+  https://semiconductor.samsung.com/us/careers
+  ⚠  Failed to scrape Samsung Semiconductor Inc: page.goto: Target page, context or browser has been closed
+
+  [59/74] Amazon
+  https://www.amazon.jobs/
+  ⚠  Failed to scrape Amazon: page.goto: Target page, context or browser has been closed
+
+  [60/74] Oracle
+  https://www.oracle.com/corporate/careers/
+  ⚠  Failed to scrape Oracle: page.goto: Target page, context or browser has been closed
+
+  [61/74] Qualcomm
+  https://www.qualcomm.com/company/careers
+  ⚠  Failed to scrape Qualcomm: page.goto: Target page, context or browser has been closed
+
+  [62/74] General Motors
+  https://search-careers.gm.com/
+  ⚠  Failed to scrape General Motors: page.goto: Target page, context or browser has been closed
+
+  [63/74] JPMorgan Chase
+  https://careers.jpmorgan.com/
+  ⚠  Failed to scrape JPMorgan Chase: page.goto: Target page, context or browser has been closed
+
+  [64/74] Deloitte
+  https://jobs.deloitte.com/
+  ⚠  Failed to scrape Deloitte: page.goto: Target page, context or browser has been closed
+
+  [65/74] Accenture
+  https://www.accenture.com/us-en/careers
+  ⚠  Failed to scrape Accenture: page.goto: Target page, context or browser has been closed
+
+  [66/74] PayPal
+  https://careers.pypl.com/
+  ⚠  Failed to scrape PayPal: page.goto: Target page, context or browser has been closed
+
+  [67/74] Dell Technologies
+  https://jobs.dell.com/
+  ⚠  Failed to scrape Dell Technologies: page.goto: Target page, context or browser has been closed
+
+  [68/74] Capital One
+  https://www.capitalonecareers.com/
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [69/74] Walmart Global Tech
+  https://careers.walmart.com/
+  ⚠  Failed to scrape Walmart Global Tech: page.goto: Target page, context or browser has been closed
+
+  [70/74] Visa Inc
+  https://careers.visa.com/
+  ⚠  Failed to scrape Visa Inc: page.goto: Target page, context or browser has been closed
+
+  [71/74] HP Inc
+  https://careers.hp.com/
+  ⚠  Failed to scrape HP Inc: page.goto: Target page, context or browser has been closed
+
+  [72/74] The Walt Disney Company
+  https://jobs.disneycareers.com/
+  ⚠  Failed to scrape The Walt Disney Company: page.goto: Target page, context or browser has been closed
+
+  [73/74] Electronic Arts
+  https://careers.ea.com/
+  ⚠  Failed to scrape Electronic Arts: page.goto: Target page, context or browser has been closed
+
+  [74/74] eBay
+  https://careers.ebayinc.com/
+  ⚠  Failed to scrape eBay: page.goto: Target page, context or browser has been closed
+
+  Syncing 5 job(s) missing from Google Sheets...
+  ✓ Synced 5 job(s) to Google Sheets → Company Portal (5 duplicates skipped)
+
+  5 new job(s) found!
+
+  1. Product Designer @ Stripe Inc [75/100] · Product Designer, user-centered design, cross-functional
+     US / Canada
+  2. Product Designer, Growth Pricing @ Stripe Inc [85/100] · Product Designer, Principle, user research
+     UK / US
+  3. UX Researcher, Support @ Stripe Inc [85/100] · UX Researcher, user research, service design
+     US, Canada
+  4. Product Designer II India, Uttar Pradesh, Noida Posted 16 days ago @ Microsoft Corporation [40/100] · Product Designer
+  5. Product Designer, Content Authenticity @ Adobe Inc [40/100] · Product Designer
+     Location: New York, New York, United States of America
+
+
+  1584 job(s) are waiting for your review.
+  Run: node index.js --mode=apply
+
+
+  Run: node index.js --mode=apply to review and apply
+
+Running LinkedIn scraper... 
+
+╔══════════════════════════════════════════════════════╗
+║        JOB AUTO-APPLY SYSTEM                         ║
+║        Bhairavi Jangale  |  MS HCI @ ASU             ║
+║        UX · Motion · XR · HCI · Product Design       ║
+╚══════════════════════════════════════════════════════╝
+
+  Running Job Scraper
+
+  ℹ  Already tracking 1650 job(s) (1584 currently in "new").
+    "new portal jobs" in this run means newly discovered (not already in database).
+  ℹ  Starting LinkedIn scrape (3 search terms)...
+  ℹ  Easy Apply jobs are EXCLUDED — only company portal jobs will be saved.
+  ℹ  1650 job(s) already in Google Sheets — will be skipped.
+  ℹ  328 company(ies) marked as Skip — will be excluded.
+  ⚠ Local Chrome debug port not detected. Trying to start it automatically...
+    (This uses launch-chrome.js and keeps your normal profile/extensions)
+
+
+  ============================================================
+   Launching YOUR Chrome with Automation Mode
+  ============================================================
+
+  Chrome is already in debug mode. You are ready!
+
+  Run in VS Code terminal:
+    node index.js --mode=scrape
+    node index.js --mode=apply
+
+  ✗  Local Chrome is required but not available on port 9222. Run launch-chrome.bat (or node launch-chrome.js) first, then re-run this command. Reason: LinkedIn scraping must use your real Chrome profile (passwords/extensions/autofill).
+
+
+  Fatal error: Local Chrome is required but not available on port 9222. Run launch-chrome.bat (or node launch-chrome.js) first, then re-run this command. Reason: LinkedIn scraping must use your real Chrome profile (passwords/extensions/autofill).
+All scraping complete. 
