@@ -533,10 +533,29 @@ function scoreAndFilter(rawJobs, keywords) {
     const titleLower = (raw.title || '').toLowerCase();
     if (!titleTerms.some(t => t && titleLower.includes(t.toLowerCase()))) continue;
 
-    // Filter by US location — if location was extracted, enforce US-only
-    // If no location found on the page, still accept (can't determine)
-    const jobLocation = raw.location || '';
-    if (jobLocation && !isUSLocation(jobLocation)) continue;
+    // Filter by US location — enforce US-only for all jobs.
+    // If no location extracted, also check the title/rawText for location clues.
+    let jobLocation = raw.location || '';
+    if (!jobLocation) {
+      // Try to extract location from title text (e.g. "Product Designer II India, Uttar Pradesh, Noida")
+      const rawText = (raw.rawText || raw.title || '').toLowerCase();
+      const nonUSIndicators = [
+        'india', 'canada', 'uk', 'united kingdom', 'germany', 'france', 'netherlands',
+        'australia', 'singapore', 'japan', 'china', 'brazil', 'ireland', 'israel',
+        'mexico', 'spain', 'italy', 'sweden', 'switzerland', 'poland', 'romania',
+        'czech', 'hungary', 'argentina', 'colombia', 'chile', 'philippines',
+        'malaysia', 'indonesia', 'thailand', 'vietnam', 'korea', 'taiwan',
+        'hong kong', 'dubai', 'uae', 'saudi', 'qatar', 'belgium', 'denmark',
+        'norway', 'finland', 'austria', 'portugal', 'new zealand', 'south africa',
+        'noida', 'bangalore', 'bengaluru', 'hyderabad', 'mumbai', 'pune', 'chennai',
+        'gurgaon', 'gurugram', 'kolkata', 'delhi', 'ahmedabad',
+        'toronto', 'vancouver', 'montreal', 'ottawa', 'calgary',
+        'london', 'manchester', 'edinburgh', 'dublin', 'berlin', 'munich',
+        'amsterdam', 'paris', 'tokyo', 'sydney', 'melbourne', 'auckland'
+      ];
+      if (nonUSIndicators.some(loc => rawText.includes(loc))) continue;
+    }
+    if (!isUSLocation(jobLocation)) continue;
 
     // Score using title only — negativeKeyword and scoring checks run on title
     const { score, matchedKeywords } = scoreJob({
