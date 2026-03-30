@@ -910,5 +910,11 @@
   {
     "name": "HCL Technologies",
     "careersUrl": "https://www.hcltech.com/careers"
+  },
+  {
+    "name": "Samsung Research America",
+    "careersUrl": "https://www.samsung.com/us/careers/",
+    "ats": "greenhouse",
+    "atsSlug": "samsungresearchamerica"
   }
 ]
