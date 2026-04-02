@@ -146,7 +146,7 @@ async function createTailoredDocx(originalText, tailoredText, outputPath) {
   const origParas = extractParagraphTexts(xml);
 
   // Apply replacements — work backwards to preserve indices
-  // SKIP paragraphs with mixed formatting (company+date, skills labels, education, etc.)
+  // SKIP paragraphs with mixed formatting, hyperlinks, or contact info
   let applied = 0, skippedMixed = 0;
   for (const para of [...origParas].reverse()) {
     const cleanText = para.text.replace(/\s+/g, ' ').trim();
@@ -155,6 +155,12 @@ async function createTailoredDocx(originalText, tailoredText, outputPath) {
       const cleanOrig = origLine.replace(/\s+/g, ' ').trim();
 
       if (cleanText === cleanOrig || cleanText.includes(cleanOrig) || cleanOrig.includes(cleanText)) {
+        // SKIP paragraphs with hyperlinks (contact info, project links)
+        if (para.xml.includes('<w:hyperlink')) {
+          skippedMixed++;
+          replacementMap.delete(origLine);
+          break;
+        }
         // Check if this paragraph has mixed formatting — if so, SKIP to preserve template
         if (hasMixedFormatting(para.xml)) {
           skippedMixed++;
@@ -178,6 +184,11 @@ async function createTailoredDocx(originalText, tailoredText, outputPath) {
       for (const [origLine, newLine] of replacementMap) {
         const cleanOrig = origLine.replace(/\s+/g, ' ').trim().toLowerCase();
         if (cleanText.substring(0, 30) === cleanOrig.substring(0, 30)) {
+          if (para.xml.includes('<w:hyperlink')) {
+            skippedMixed++;
+            replacementMap.delete(origLine);
+            break;
+          }
           if (hasMixedFormatting(para.xml)) {
             skippedMixed++;
             replacementMap.delete(origLine);
