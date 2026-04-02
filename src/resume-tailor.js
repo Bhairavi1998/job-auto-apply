@@ -236,6 +236,10 @@ async function tailorResume(jobDescription, companyName, jobTitle) {
   const resumeLower = resumeText.toLowerCase();
   const missingKeywords = jdKeywords.filter(k => !resumeLower.includes(k));
 
+  // Build per-line character counts for the prompt
+  const resumeLines = resumeText.split('\n').filter(l => l.trim().length > 0);
+  const lineLengths = resumeLines.map((l, i) => `Line ${i + 1} (${l.trim().length} chars): ${l.trim().substring(0, 60)}...`);
+
   console.log(chalk.cyan('  JD has ' + jdKeywords.length + ' key terms, ' + missingKeywords.length + ' missing from resume'));
   console.log(chalk.cyan('  Generating tailored resume with Gemini 2.5 Flash...'));
 
@@ -246,19 +250,28 @@ TASK: Rewrite this resume to match the job description. Output the FULL resume t
 MISSING KEYWORDS THAT MUST ALL APPEAR IN OUTPUT:
 ${missingKeywords.map(k => '- ' + k).join('\n')}
 
-RULES:
+CRITICAL PAGE LAYOUT RULES:
+- The original resume is EXACTLY 2 pages: Page 1 = Highlights + Work Experience + Skills + Education. Page 2 = Projects.
+- You MUST keep the total text length the SAME or SHORTER than the original.
+- Original resume total: ${resumeText.length} characters. Your output MUST NOT exceed this.
+- Each bullet point must be the SAME LENGTH or SHORTER than the original bullet.
+- If you add keywords, remove other words to compensate. Be concise.
+- DO NOT make bullets longer. Trim filler words to stay within character limits.
+
+CONTENT RULES:
 1. Output the COMPLETE resume - every section, every bullet
 2. Keep EXACT same structure: Name, Contact, HIGHLIGHTS, WORK EXPERIENCE, SKILLS, EDUCATION, PROJECTS
-3. Keep all dates, company names, job titles exactly the same
-4. REWRITE every bullet point to pack in JD keywords (2-3 per bullet minimum)
-5. COMPLETELY REWRITE highlights to mirror the JD top requirements
-6. In SKILLS Core Competencies - add ALL remaining missing keywords
+3. Keep all dates, company names, job titles EXACTLY the same (do NOT rewrite these lines)
+4. REWRITE bullet points to include JD keywords - but keep them the SAME LENGTH
+5. REWRITE highlights to mirror the JD - but keep them the SAME LENGTH
+6. In SKILLS Core Competencies - add missing keywords (this line can be slightly longer)
 7. DO NOT fabricate experience - REPHRASE using JD exact terminology
 8. Every keyword from the MISSING list MUST appear at least once
 9. Use the JD EXACT phrases, not synonyms
-10. Output ONLY the resume text. No markdown, no headers like ## , no explanations.
+10. Output ONLY the resume text. No markdown, no ## headers, no explanations.
 11. Keep the EXACT same number of lines/bullets as the original resume.
 12. Each line must match 1:1 with the original - same order, same structure.
+13. DO NOT change: Name, contact info, company names, dates, job titles, education entries, project titles.
 
 CURRENT RESUME:
 ---
@@ -270,7 +283,7 @@ JOB DESCRIPTION:
 ${jobDescription}
 ---
 
-Output the FULL tailored resume now. Plain text only. Same line count and order as original.`;
+Output the FULL tailored resume now. Plain text only. Same line count and order as original. SAME LENGTH OR SHORTER.`;
 
   const tailored = await callLLM(prompt);
   if (!tailored) { console.log(chalk.red('  Failed to generate')); return null; }
