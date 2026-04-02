@@ -18,7 +18,7 @@ const OUTPUT_DIR = path.join(__dirname, '..', 'output', 'resumes');
 function callLLM(prompt) {
   return new Promise((resolve, reject) => {
     if (!GEMINI_API_KEY) return reject(new Error('GEMINI_API_KEY not set in .env'));
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`;
     const parsed = new URL(url);
     const body = JSON.stringify({
       contents: [{ parts: [{ text: prompt }] }],
@@ -254,7 +254,7 @@ async function convertDocxToPdf(docxPath, pdfPath) {
 // ── Main ────────────────────────────────────────────────────────────────────
 
 async function tailorResume(jobDescription, companyName, jobTitle) {
-  if (!GROQ_API_KEY) { console.log(chalk.red('  GROQ_API_KEY not set in .env')); return null; }
+  if (!GEMINI_API_KEY) { console.log(chalk.red('  GEMINI_API_KEY not set in .env')); return null; }
 
   console.log(chalk.cyan('\n  Reading your resume...'));
   const resumeText = await getResumeText();
