@@ -212,34 +212,63 @@ async function tailorResume(jobDescription, companyName, jobTitle) {
   console.log(chalk.cyan('\n  Reading your resume...'));
   const resumeText = await getResumeText();
 
-  const resumeLines = resumeText.split('\n').filter(l => l.trim().length > 0);
+  const jdLower = jobDescription.toLowerCase();
+  const masterKeywords = [
+    'end-to-end design','end-to-end','product designer','product design','customer experiences',
+    'consumer products','visual design','interaction design','interaction quality',
+    'figma','design systems','component-based','interactive prototypes','high-fidelity',
+    'production-ready specs','design documentation','cross-functional','cross-functional collaboration',
+    'experimentation','a/b testing','data-driven','data-driven decision-making','data-driven insights',
+    'user-centered','user-centered design','usability','usability testing',
+    'e-commerce','marketplace','multi-stakeholder','motion design','motion graphics','animation',
+    'wireframes','wireframing','prototyping','rapid prototyping',
+    'user research','qualitative','quantitative','insights','storytelling',
+    'agile','iterative','iterative design','accessibility','wcag','responsive design',
+    'problem solving','craft','design quality','design craft',
+    'collaboration','collaborative','communication skills','portfolio',
+    'enterprise','partner','stakeholder','checkout','browse','search','cart','discovery',
+    'user flows','task flows','journey mapping','design thinking','information architecture',
+    'personas','heuristic evaluation','competitive audit','scope','trade-offs',
+    'technical feasibility','business objectives','fast-paced','ship','launch',
+    'define problems','explore solutions','design critique','presentations','present'
+  ];
+  const jdKeywords = masterKeywords.filter(k => jdLower.includes(k));
   const resumeLower = resumeText.toLowerCase();
+  const missingKeywords = jdKeywords.filter(k => !resumeLower.includes(k));
 
-  // Single powerful API call — extract keywords + tailor in one shot
-  console.log(chalk.cyan('  Tailoring resume with Gemini 2.5 Flash...'));
+  // Build per-line character counts for the prompt
+  const resumeLines = resumeText.split('\n').filter(l => l.trim().length > 0);
+  const lineLengths = resumeLines.map((l, i) => `Line ${i + 1} (${l.trim().length} chars): ${l.trim().substring(0, 60)}...`);
 
-  const prompt = `You are a world-class resume writer AND ATS optimization expert. You must do TWO things in this response:
+  console.log(chalk.cyan('  JD has ' + jdKeywords.length + ' key terms, ' + missingKeywords.length + ' missing from resume'));
+  console.log(chalk.cyan('  Generating tailored resume with Gemini 2.5 Flash...'));
 
-PART 1: First, analyze the job description and identify:
-- The exact job title
-- All hard skills, soft skills, tools, methodologies, and industry terms
-- The top 15 must-have keywords that ATS will scan for
+  const prompt = `You are an ELITE ATS resume optimizer. TARGET: 90-95% keyword match.
 
-PART 2: Then, rewrite the resume so it scores 85%+ on Jobscan against this JD.
+TASK: Rewrite this resume to match the job description. Output the FULL resume text.
 
-REWRITING RULES — YOU MUST REWRITE EVERY SINGLE BULLET POINT:
-1. EVERY bullet point must be rewritten — not just 8, ALL of them (there are ~30 bullets)
-2. HIGHLIGHTS: Completely rewrite to include the exact job title, years of experience, and top skills from the JD
-3. Each bullet must start with a STRONG ACTION VERB from the JD (Design, Collaborate, Translate, Leverage, Own, Manage, Present, Contribute, Identify)
-4. Each bullet must contain 2-3 keywords from the JD — swap out generic words for JD-specific terms
-5. KEYWORD FREQUENCY: Important keywords (the job title, Figma, design systems, user flows, wireframes, prototyping, usability testing, A/B testing, cross-functional, eCommerce, etc.) must appear 2-3 times across the resume
-6. QUANTIFY everything — keep existing metrics AND add more where possible
-7. SKILLS Core Competencies: Add ALL JD keywords not covered in bullets here
-8. Keep dates, company names, job titles, education, project titles EXACTLY the same
-9. Each line must be approximately the same length as the original (within 15 characters)
-10. DO NOT fabricate experience — REPHRASE using the JD's EXACT terminology
-11. Output ONLY the resume text — no JSON, no markdown, no explanation, no "PART 1" header
-12. Same number of lines, same order, same structure
+MISSING KEYWORDS THAT MUST ALL APPEAR IN OUTPUT:
+${missingKeywords.map(k => '- ' + k).join('\n')}
+
+CRITICAL PAGE LAYOUT RULE:
+- The original resume is EXACTLY 2 pages. You MUST maintain this by keeping each bullet the same length.
+- SWAP words for JD keywords — do not shorten sentences. Keep the same amount of detail.
+- If original bullet is 170 chars, write exactly ~170 chars. Fill with relevant JD details if needed.
+
+CONTENT RULES:
+1. Output the COMPLETE resume - every section, every bullet
+2. Keep EXACT same structure: Name, Contact, HIGHLIGHTS, WORK EXPERIENCE, SKILLS, EDUCATION, PROJECTS
+3. Keep all dates, company names, job titles EXACTLY the same (do NOT rewrite these lines)
+4. REWRITE bullet points to include JD keywords - but keep them the SAME LENGTH
+5. REWRITE highlights to mirror the JD - but keep them the SAME LENGTH
+6. In SKILLS Core Competencies - add missing keywords (this line can be slightly longer)
+7. DO NOT fabricate experience - REPHRASE using JD exact terminology
+8. Every keyword from the MISSING list MUST appear at least once
+9. Use the JD EXACT phrases, not synonyms
+10. Output ONLY the resume text. No markdown, no ## headers, no explanations.
+11. Keep the EXACT same number of lines/bullets as the original resume.
+12. Each line must match 1:1 with the original - same order, same structure.
+13. DO NOT change: Name, contact info, company names, dates, job titles, education entries, project titles.
 
 CURRENT RESUME (number in brackets = target character count for that line):
 ---
@@ -251,74 +280,19 @@ JOB DESCRIPTION:
 ${jobDescription}
 ---
 
-Output the FULL tailored resume now. Rewrite EVERY bullet. Plain text only.`;
+Output the FULL tailored resume now. Plain text only. Same line count and order as original. SAME LENGTH OR SHORTER.`;
 
   const tailored = await callLLM(prompt);
   if (!tailored) { console.log(chalk.red('  Failed to generate')); return null; }
 
-  // ── ATS-realistic scoring ──────────────────────────────────────────────────
   const tailoredLower = tailored.toLowerCase();
-  const jdLower = jobDescription.toLowerCase();
+  const matched = jdKeywords.filter(k => tailoredLower.includes(k));
+  const matchPct = Math.round((matched.length / jdKeywords.length) * 100);
+  const stillMissing = jdKeywords.filter(k => !tailoredLower.includes(k));
 
-  // Extract important keywords/phrases directly from JD text
-  // Focus on nouns, skills, tools, methodologies — what ATS actually scans
-  const jdPhrases = new Set();
-  const phrasePatterns = [
-    // Tools & software
-    /figma|sketch|jira|ga4|quantum metric|html\/css|html|css|adobe|after effects|blender|unreal/gi,
-    // Skills & methodologies
-    /ux design(?:er)?|ui design(?:er)?|product design(?:er)?|interaction design|visual design|motion design/gi,
-    /user[- ]centered design|design thinking|information architecture|design systems?|style guides?/gi,
-    /wireframes?|prototyp(?:es?|ing)|high[- ]fidelity|mockups?|user flows?|user research/gi,
-    /usability testing|a\/b testing|analytics|cro|responsive design|accessibility/gi,
-    /cross[- ]functional|agile|design critiques?|design process/gi,
-    // Soft skills
-    /collaborat(?:e|ion)|communicat(?:e|ion)|present(?:ation)?s?|problem[- ]solving|attention to detail/gi,
-    /project management|mentorship|feedback|leadership/gi,
-    // Industry terms
-    /e[- ]?commerce|customer (?:journey|experience)|conversion rate|brand (?:loyalty|standards)/gi,
-    /consumer[- ]facing|digital (?:experience|platform|product)|scalable solutions?/gi,
-    /engagement|navigation|content hierarchy|shopping experience/gi
-  ];
-
-  for (const pattern of phrasePatterns) {
-    let m;
-    while ((m = pattern.exec(jdLower)) !== null) {
-      jdPhrases.add(m[0].toLowerCase().trim());
-    }
-  }
-
-  // Also add the job title
-  const jobTitleLower = (jobTitle || '').toLowerCase();
-  if (jobTitleLower) jdPhrases.add(jobTitleLower);
-
-  const allKeywords = [...jdPhrases];
-  const stillMissing = [];
-  let matched = 0;
-
-  for (const kw of allKeywords) {
-    if (tailoredLower.includes(kw)) matched++;
-    else stillMissing.push(kw);
-  }
-
-  // Check job title in highlights (bonus)
-  const highlightsSection = tailoredLower.split('work experience')[0] || '';
-  const titleInHighlights = highlightsSection.includes(jobTitleLower);
-
-  // Calculate score with weighted categories
-  const baseScore = allKeywords.length > 0 ? Math.round((matched / allKeywords.length) * 85) : 0;
-  const titleBonus = titleInHighlights ? 10 : (tailoredLower.includes(jobTitleLower) ? 5 : 0);
-  const matchPct = Math.min(100, baseScore + titleBonus);
-
-  console.log(chalk.cyan('\n  ATS Score Analysis'));
-  console.log(chalk.white('  ────────────────────────────────'));
-  console.log(chalk.white('  Job Title in Highlights: ' + (titleInHighlights ? 'YES (+10)' : 'NO')));
-  console.log(chalk.white('  Keywords matched:  ' + matched + '/' + allKeywords.length));
-  console.log(chalk.white('  Keywords missing:  ' + stillMissing.length));
-  console.log(chalk.bold.white('  ATS SCORE:         ' + matchPct + '%'));
-  console.log(chalk.white('  ────────────────────────────────'));
+  console.log(chalk.green('  Match: ' + matchPct + '% (' + matched.length + '/' + jdKeywords.length + ' keywords)'));
   if (stillMissing.length > 0) {
-    console.log(chalk.gray('  Missing: ' + [...new Set(stillMissing)].join(', ')));
+    console.log(chalk.gray('  Still missing: ' + stillMissing.join(', ')));
   }
 
   // Output only DOCX — using original template with text replaced
@@ -328,16 +302,15 @@ Output the FULL tailored resume now. Rewrite EVERY bullet. Plain text only.`;
 
   console.log(chalk.cyan('  Applying changes to your original resume template...'));
   await createTailoredDocx(resumeText, tailored, docxPath);
-  // Show detailed summary
   console.log(chalk.bold.green('\n  ══════════════════════════════════════════'));
   console.log(chalk.bold.green('  ✓ RESUME TAILORED SUCCESSFULLY'));
   console.log(chalk.bold.green('  ══════════════════════════════════════════'));
   console.log(chalk.white('  Company:    ' + companyName));
   console.log(chalk.white('  Job Title:  ' + jobTitle));
-  console.log(chalk.white('  Match:      ' + matchPct + '% (' + matched + '/' + allKeywords.length + ' keywords)'));
+  console.log(chalk.white('  Match:      ' + matchPct + '% (' + matched.length + '/' + jdKeywords.length + ' keywords)'));
   console.log(chalk.white('  Output:     ' + docxPath));
   if (stillMissing.length > 0) {
-    console.log(chalk.gray('  Missing:    ' + [...new Set(stillMissing)].join(', ')));
+    console.log(chalk.gray('  Missing:    ' + stillMissing.join(', ')));
   }
   console.log(chalk.bold.green('  ══════════════════════════════════════════\n'));
 
@@ -352,7 +325,7 @@ async function main() {
     console.log('\n  Resume Tailor - Customize resume for each job (90%+ ATS match)\n');
     console.log('  Usage:');
     console.log('    node src/resume-tailor.js --interactive');
-    console.log('    node src/resume-tailor.js --jd-file jd.txt --company "Instacart" --title "Product Designer"\n');
+    console.log('    node src/resume-tailor.js --jd-file jd.txt --company "Skechers" --title "UX Designer"\n');
     return;
   }
 
@@ -379,7 +352,7 @@ async function main() {
     }
   }
 
-  if (!jobDescription.trim()) { console.log(chalk.red('  No JD provided. Use --jd-file, or --interactive')); return; }
+  if (!jobDescription.trim()) { console.log(chalk.red('  No JD provided. Use --jd-file or --interactive')); return; }
   await tailorResume(jobDescription, companyName, jobTitle);
 }
 
