@@ -6,8 +6,8 @@ const fs = require('fs');
 const path = require('path');
 const https = require('https');
 const mammoth = require('mammoth');
+const JSZip = require('jszip');
 const chalk = require('chalk');
-const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, BorderStyle, TabStopPosition, TabStopType } = require('docx');
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const RESUME_PATH = path.join(__dirname, '..', 'resume', 'Bhairavi Jangale Resume.docx');
@@ -30,7 +30,7 @@ function callLLM(prompt) {
       path: parsed.pathname + parsed.search,
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) },
-      timeout: 60000
+      timeout: 90000
     }, (res) => {
       let data = '';
       res.on('data', chunk => { data += chunk; });
@@ -59,196 +59,114 @@ async function getResumeText() {
   return result.value;
 }
 
-// ── Build DOCX from tailored text ───────────────────────────────────────────
+// ── Extract paragraphs from DOCX XML ────────────────────────────────────────
 
-function buildDocx(tailoredText) {
-  const lines = tailoredText.split('\n').map(l => l.trim()).filter(l => l);
-  const children = [];
-
-  // Helper: create a section heading with bottom border
-  const sectionHeading = (text) => new Paragraph({
-    children: [new TextRun({ text: text.toUpperCase(), bold: true, size: 22, font: 'Calibri' })],
-    spacing: { before: 200, after: 60 },
-    border: { bottom: { style: BorderStyle.SINGLE, size: 1, color: '000000' } },
-  });
-
-  // Helper: bullet point
-  const bullet = (text) => new Paragraph({
-    children: [new TextRun({ text, size: 20, font: 'Calibri' })],
-    spacing: { after: 30 },
-    indent: { left: 200 },
-    bullet: { level: 0 },
-  });
-
-  // Helper: normal text
-  const normal = (text, opts = {}) => new Paragraph({
-    children: [new TextRun({ text, size: 20, font: 'Calibri', ...opts })],
-    spacing: { after: opts.after || 30 },
-    alignment: opts.center ? AlignmentType.CENTER : AlignmentType.LEFT,
-  });
-
-  // Helper: job header (company + date on same line)
-  const jobHeader = (company, date) => new Paragraph({
-    children: [
-      new TextRun({ text: company, bold: true, size: 20, font: 'Calibri' }),
-      new TextRun({ text: '    ' + (date || ''), size: 20, font: 'Calibri', italics: true }),
-    ],
-    spacing: { before: 120, after: 20 },
-  });
-
-  const jobTitle = (title) => new Paragraph({
-    children: [new TextRun({ text: title, italics: true, size: 20, font: 'Calibri' })],
-    spacing: { after: 30 },
-  });
-
-  // Parse sections
-  let currentSection = '';
-  let i = 0;
-
-  while (i < lines.length) {
-    const line = lines[i];
-
-    // Name (first line)
-    if (i === 0) {
-      children.push(new Paragraph({
-        children: [new TextRun({ text: line, bold: true, size: 32, font: 'Calibri' })],
-        alignment: AlignmentType.CENTER,
-        spacing: { after: 40 },
-      }));
-      i++; continue;
+function extractParagraphTexts(xml) {
+  const paragraphs = [];
+  const pRegex = /<w:p[ >][\s\S]*?<\/w:p>/g;
+  let match;
+  while ((match = pRegex.exec(xml)) !== null) {
+    const pXml = match[0];
+    const texts = pXml.match(/<w:t[^>]*>([^<]*)<\/w:t>/g) || [];
+    const fullText = texts.map(t => t.replace(/<[^>]+>/g, '')).join('');
+    if (fullText.trim()) {
+      paragraphs.push({ xml: pXml, text: fullText, start: match.index, end: match.index + pXml.length });
     }
-
-    // Contact line (contains @ or | or .com)
-    if ((line.includes('@') || line.includes('linkedin.com') || line.includes('bhairavijangale.com')) && i <= 2) {
-      children.push(new Paragraph({
-        children: [new TextRun({ text: line, size: 18, font: 'Calibri', color: '0563C1' })],
-        alignment: AlignmentType.CENTER,
-        spacing: { after: 80 },
-      }));
-      i++; continue;
-    }
-
-    // Section headers
-    const sectionHeaders = ['HIGHLIGHTS', 'WORK EXPERIENCE', 'SKILLS', 'EDUCATION', 'PROJECTS'];
-    if (sectionHeaders.includes(line.toUpperCase())) {
-      currentSection = line.toUpperCase();
-      children.push(sectionHeading(line));
-      i++; continue;
-    }
-
-    // Inside HIGHLIGHTS
-    if (currentSection === 'HIGHLIGHTS') {
-      children.push(normal(line));
-      i++; continue;
-    }
-
-    // Inside WORK EXPERIENCE
-    if (currentSection === 'WORK EXPERIENCE') {
-      // Check if this is a company line (contains dates like "Aug 2025", "Jan 2025", etc.)
-      const dateMatch = line.match(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{4}/i);
-      if (dateMatch) {
-        const dateIdx = line.indexOf(dateMatch[0]);
-        const company = line.substring(0, dateIdx).trim();
-        const date = line.substring(dateIdx).trim();
-        children.push(jobHeader(company, date));
-        i++; continue;
-      }
-      // Job title line (short, no date, before bullets)
-      if (line.length < 60 && !line.startsWith('-') && !line.startsWith('•') &&
-          (line.includes('Assistant') || line.includes('Intern') || line.includes('Animator') ||
-           line.includes('Designer') || line.includes('Researcher') || line.includes('Developer'))) {
-        children.push(jobTitle(line));
-        i++; continue;
-      }
-      // Bullet point
-      children.push(bullet(line.replace(/^[-•]\s*/, '')));
-      i++; continue;
-    }
-
-    // Inside SKILLS
-    if (currentSection === 'SKILLS') {
-      const dashIdx = line.indexOf('–');
-      if (dashIdx > 0) {
-        children.push(new Paragraph({
-          children: [
-            new TextRun({ text: line.substring(0, dashIdx + 1), bold: true, size: 20, font: 'Calibri' }),
-            new TextRun({ text: line.substring(dashIdx + 1), size: 20, font: 'Calibri' }),
-          ],
-          spacing: { after: 30 },
-        }));
-      } else {
-        children.push(normal(line));
-      }
-      i++; continue;
-    }
-
-    // Inside EDUCATION
-    if (currentSection === 'EDUCATION') {
-      children.push(normal(line));
-      i++; continue;
-    }
-
-    // Inside PROJECTS
-    if (currentSection === 'PROJECTS') {
-      // Project title (short line, often bold)
-      if (line.length < 100 && !line.startsWith('-') && !line.startsWith('•') &&
-          (line.includes('UI/UX') || line.includes('Website') || line.includes('Project') ||
-           line.includes('Vehicle') || line.includes('Gaming') || line.includes('Aetherion') ||
-           line.includes('Next-Gen') || line.includes('[View'))) {
-        children.push(new Paragraph({
-          children: [new TextRun({ text: line, bold: true, size: 20, font: 'Calibri' })],
-          spacing: { before: 100, after: 30 },
-        }));
-      } else {
-        children.push(bullet(line.replace(/^[-•]\s*/, '')));
-      }
-      i++; continue;
-    }
-
-    // Default
-    children.push(normal(line));
-    i++;
   }
-
-  return new Document({
-    sections: [{
-      properties: {
-        page: {
-          margin: { top: 500, bottom: 500, left: 600, right: 600 },
-          size: { width: 12240, height: 15840 }, // Letter
-        },
-      },
-      children,
-    }],
-  });
+  return paragraphs;
 }
 
-// ── Convert DOCX to PDF ─────────────────────────────────────────────────────
+// ── Replace paragraph text in XML while keeping all formatting ──────────────
 
-async function convertDocxToPdf(docxPath, pdfPath) {
-  const result = await mammoth.convertToHtml({ path: docxPath });
-  const html = `<!DOCTYPE html><html><head><meta charset="utf-8">
-<style>
-  @page { size: letter; margin: 0.5in 0.6in; }
-  body { font-family: Calibri, Arial, sans-serif; font-size: 10.5pt; line-height: 1.35; color: #000; }
-  p { margin: 2px 0; } strong { font-weight: bold; } em { font-style: italic; }
-  ul { margin: 2px 0; padding-left: 18px; } li { margin: 1px 0; }
-</style></head><body>${result.value}</body></html>`;
-
-  try {
-    const { getBrowser, closeBrowser } = require('./browser');
-    const { browser, context, isLocalChrome } = await getBrowser({ requireLocalChrome: true, purpose: 'PDF generation' });
-    const page = await context.newPage();
-    await page.setContent(html, { waitUntil: 'networkidle' });
-    await page.pdf({ path: pdfPath, format: 'Letter', margin: { top: '0.5in', bottom: '0.5in', left: '0.6in', right: '0.6in' }, printBackground: true });
-    await page.close();
-    await closeBrowser(browser, isLocalChrome);
-    return true;
-  } catch (err) {
-    console.log(chalk.yellow(`  PDF conversion failed: ${err.message}`));
-    console.log(chalk.gray('  Open the DOCX and export as PDF from Word.'));
-    return false;
+function replaceParagraphText(pXml, newText) {
+  const tTags = [];
+  const tRegex = /(<w:t[^>]*>)([^<]*)(<\/w:t>)/g;
+  let m;
+  while ((m = tRegex.exec(pXml)) !== null) {
+    tTags.push({ full: m[0], open: m[1], text: m[2], close: m[3], index: m.index });
   }
+  if (tTags.length === 0) return pXml;
+
+  const escaped = newText.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  // Put ALL new text in the first w:t tag, empty the rest
+  let result = pXml;
+  for (let i = tTags.length - 1; i >= 0; i--) {
+    const tag = tTags[i];
+    const replacement = i === 0
+      ? tag.open + escaped + tag.close
+      : tag.open + tag.close;
+    result = result.substring(0, tag.index) + replacement + result.substring(tag.index + tag.full.length);
+  }
+  return result;
+}
+
+// ── Create tailored DOCX by replacing text in original template ─────────────
+
+async function createTailoredDocx(originalText, tailoredText, outputPath) {
+  const data = fs.readFileSync(RESUME_PATH);
+  const zip = await JSZip.loadAsync(data);
+  let xml = await zip.file('word/document.xml').async('string');
+
+  // Build line-by-line mapping: original text -> tailored text
+  const origLines = originalText.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+  const tailLines = tailoredText.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+
+  const replacementMap = new Map();
+  const maxLen = Math.min(origLines.length, tailLines.length);
+  for (let i = 0; i < maxLen; i++) {
+    if (origLines[i] !== tailLines[i] && origLines[i].length > 10) {
+      replacementMap.set(origLines[i], tailLines[i]);
+    }
+  }
+
+  console.log(chalk.gray('  ' + replacementMap.size + ' text changes to apply in template'));
+
+  // Get all paragraphs from XML
+  const origParas = extractParagraphTexts(xml);
+
+  // Apply replacements — work backwards to preserve indices
+  for (const para of [...origParas].reverse()) {
+    const cleanText = para.text.replace(/\s+/g, ' ').trim();
+
+    for (const [origLine, newLine] of replacementMap) {
+      const cleanOrig = origLine.replace(/\s+/g, ' ').trim();
+
+      // Exact match or contains match
+      if (cleanText === cleanOrig || cleanText.includes(cleanOrig) || cleanOrig.includes(cleanText)) {
+        const newPxml = replaceParagraphText(para.xml, newLine);
+        xml = xml.substring(0, para.start) + newPxml + xml.substring(para.end);
+        replacementMap.delete(origLine);
+        break;
+      }
+    }
+  }
+
+  // Fuzzy match for remaining replacements
+  if (replacementMap.size > 0) {
+    console.log(chalk.gray('  ' + replacementMap.size + ' changes using fuzzy match'));
+    const remainingParas = extractParagraphTexts(xml);
+    for (const para of [...remainingParas].reverse()) {
+      const cleanText = para.text.replace(/\s+/g, ' ').trim().toLowerCase();
+      for (const [origLine, newLine] of replacementMap) {
+        const cleanOrig = origLine.replace(/\s+/g, ' ').trim().toLowerCase();
+        if (cleanText.substring(0, 30) === cleanOrig.substring(0, 30)) {
+          const newPxml = replaceParagraphText(para.xml, newLine);
+          xml = xml.substring(0, para.start) + newPxml + xml.substring(para.end);
+          replacementMap.delete(origLine);
+          break;
+        }
+      }
+    }
+  }
+
+  if (replacementMap.size > 0) {
+    console.log(chalk.gray('  ' + replacementMap.size + ' changes could not be matched (formatting preserved)'));
+  }
+
+  zip.file('word/document.xml', xml);
+  const output = await zip.generateAsync({ type: 'nodebuffer' });
+  fs.writeFileSync(outputPath, output);
 }
 
 // ── Main ────────────────────────────────────────────────────────────────────
@@ -259,7 +177,6 @@ async function tailorResume(jobDescription, companyName, jobTitle) {
   console.log(chalk.cyan('\n  Reading your resume...'));
   const resumeText = await getResumeText();
 
-  // Extract JD keywords
   const jdLower = jobDescription.toLowerCase();
   const masterKeywords = [
     'end-to-end design','end-to-end','product designer','product design','customer experiences',
@@ -284,33 +201,29 @@ async function tailorResume(jobDescription, companyName, jobTitle) {
   const resumeLower = resumeText.toLowerCase();
   const missingKeywords = jdKeywords.filter(k => !resumeLower.includes(k));
 
-  console.log(chalk.cyan(`  JD has ${jdKeywords.length} key terms, ${missingKeywords.length} missing from resume`));
-  console.log(chalk.cyan('  Generating tailored resume with AI (targeting 90%+ match)...'));
+  console.log(chalk.cyan('  JD has ' + jdKeywords.length + ' key terms, ' + missingKeywords.length + ' missing from resume'));
+  console.log(chalk.cyan('  Generating tailored resume with Gemini 2.5 Flash...'));
 
   const prompt = `You are an ELITE ATS resume optimizer. TARGET: 90-95% keyword match.
 
 TASK: Rewrite this resume to match the job description. Output the FULL resume text.
 
 MISSING KEYWORDS THAT MUST ALL APPEAR IN OUTPUT:
-${missingKeywords.map(k => '• ' + k).join('\n')}
+${missingKeywords.map(k => '- ' + k).join('\n')}
 
 RULES:
-1. Output the COMPLETE resume — every section, every bullet
+1. Output the COMPLETE resume - every section, every bullet
 2. Keep EXACT same structure: Name, Contact, HIGHLIGHTS, WORK EXPERIENCE, SKILLS, EDUCATION, PROJECTS
 3. Keep all dates, company names, job titles exactly the same
 4. REWRITE every bullet point to pack in JD keywords (2-3 per bullet minimum)
-5. COMPLETELY REWRITE highlights to mirror the JD's top requirements
-6. In SKILLS Core Competencies — add ALL remaining missing keywords
-7. DO NOT fabricate experience — REPHRASE using JD's exact terminology
+5. COMPLETELY REWRITE highlights to mirror the JD top requirements
+6. In SKILLS Core Competencies - add ALL remaining missing keywords
+7. DO NOT fabricate experience - REPHRASE using JD exact terminology
 8. Every keyword from the MISSING list MUST appear at least once
-9. Use the JD's EXACT phrases: "production-ready specs" not "final specs", "design systems" not "component sets"
-10. Add "portfolio" in highlights (bhairavijangale.com)
-11. Add "communication skills" — presenting to stakeholders IS communication
-12. Add "e-commerce" and "consumer products" where you worked on any product/web app
-13. Add "enterprise" and "partner" — working with clients IS partnering with enterprise
-14. Add "checkout, browse, search, cart" as examples of user flows you designed
-15. Output ONLY the resume text. No markdown formatting, no headers like "## ", no explanations.
-16. Use plain text with line breaks between sections.
+9. Use the JD EXACT phrases, not synonyms
+10. Output ONLY the resume text. No markdown, no headers like ## , no explanations.
+11. Keep the EXACT same number of lines/bullets as the original resume.
+12. Each line must match 1:1 with the original - same order, same structure.
 
 CURRENT RESUME:
 ---
@@ -322,44 +235,32 @@ JOB DESCRIPTION:
 ${jobDescription}
 ---
 
-Output the FULL tailored resume now. Plain text only. No markdown.`;
+Output the FULL tailored resume now. Plain text only. Same line count and order as original.`;
 
   const tailored = await callLLM(prompt);
-
   if (!tailored) { console.log(chalk.red('  Failed to generate')); return null; }
 
-  // Check match %
   const tailoredLower = tailored.toLowerCase();
   const matched = jdKeywords.filter(k => tailoredLower.includes(k));
   const matchPct = Math.round((matched.length / jdKeywords.length) * 100);
   const stillMissing = jdKeywords.filter(k => !tailoredLower.includes(k));
 
-  console.log(chalk.cyan(`  Match: ${matchPct}% (${matched.length}/${jdKeywords.length} keywords)`));
-
+  console.log(chalk.green('  Match: ' + matchPct + '% (' + matched.length + '/' + jdKeywords.length + ' keywords)'));
   if (stillMissing.length > 0) {
-    console.log(chalk.gray(`  Still missing: ${stillMissing.join(', ')}`));
+    console.log(chalk.gray('  Still missing: ' + stillMissing.join(', ')));
   }
 
-  // Build DOCX
+  // Output only DOCX — using original template with text replaced
   if (!fs.existsSync(OUTPUT_DIR)) fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-  const safeName = `${(companyName || 'Company').replace(/[^a-zA-Z0-9]/g, '_')}_${(jobTitle || 'Role').replace(/[^a-zA-Z0-9]/g, '_')}`;
-  const docxPath = path.join(OUTPUT_DIR, `${safeName}_Resume.docx`);
-  const pdfPath = path.join(OUTPUT_DIR, `${safeName}_Resume.pdf`);
-  const txtPath = path.join(OUTPUT_DIR, `${safeName}_Resume.txt`);
+  const safeName = (companyName || 'Company').replace(/[^a-zA-Z0-9]/g, '_') + '_' + (jobTitle || 'Role').replace(/[^a-zA-Z0-9]/g, '_');
+  const docxPath = path.join(OUTPUT_DIR, safeName + '_Resume.docx');
 
-  console.log(chalk.cyan('  Building DOCX with your resume formatting...'));
-  const doc = buildDocx(tailored);
-  const buffer = await Packer.toBuffer(doc);
-  fs.writeFileSync(docxPath, buffer);
-  fs.writeFileSync(txtPath, tailored, 'utf8');
-  console.log(chalk.green(`  ✓ DOCX: ${docxPath}`));
-  console.log(chalk.green(`  ✓ TXT:  ${txtPath}`));
+  console.log(chalk.cyan('  Applying changes to your original resume template...'));
+  await createTailoredDocx(resumeText, tailored, docxPath);
+  console.log(chalk.green('\n  Done! Tailored DOCX: ' + docxPath));
+  console.log(chalk.green('  Same template as your original resume - only text changed.'));
 
-  // Convert to PDF
-  console.log(chalk.cyan('  Converting to PDF...'));
-  await convertDocxToPdf(docxPath, pdfPath);
-
-  return { docxPath, pdfPath, txtPath, matchPct };
+  return { docxPath, matchPct };
 }
 
 // ── CLI ─────────────────────────────────────────────────────────────────────
@@ -367,13 +268,9 @@ Output the FULL tailored resume now. Plain text only. No markdown.`;
 async function main() {
   const args = process.argv.slice(2);
   if (args.includes('--help') || args.length === 0) {
-    console.log(`
-  Resume Tailor — Customize resume for each job (90%+ ATS match)
-
-  Usage:
-    node src/resume-tailor.js --jd-file jd.txt --company "Instacart" --title "Product Designer"
-    node src/resume-tailor.js --interactive
-`);
+    console.log('\n  Resume Tailor - Customize resume for each job (90%+ ATS match)\n');
+    console.log('  Usage:');
+    console.log('    node src/resume-tailor.js --jd-file jd.txt --company "Instacart" --title "Product Designer"\n');
     return;
   }
 
@@ -382,26 +279,11 @@ async function main() {
     if (args[i] === '--jd-file' && args[i + 1]) jobDescription = fs.readFileSync(args[++i], 'utf8');
     if (args[i] === '--company' && args[i + 1]) companyName = args[++i];
     if (args[i] === '--title' && args[i + 1]) jobTitle = args[++i];
-    if (args[i] === '--interactive') {
-      const readline = require('readline');
-      const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
-      companyName = await new Promise(r => rl.question('  Company name: ', r));
-      jobTitle = await new Promise(r => rl.question('  Job title: ', r));
-      console.log('  Paste JD below (press Enter twice when done):\n');
-      let lines = [], emptyCount = 0;
-      jobDescription = await new Promise(resolve => {
-        rl.on('line', line => {
-          if (!line.trim()) { emptyCount++; if (emptyCount >= 2) { rl.close(); resolve(lines.join('\n')); return; } }
-          else emptyCount = 0;
-          lines.push(line);
-        });
-      });
-    }
   }
 
-  if (!jobDescription.trim()) { console.log(chalk.red('  No JD provided.')); return; }
+  if (!jobDescription.trim()) { console.log(chalk.red('  No JD provided. Use --jd-file path/to/jd.txt')); return; }
   await tailorResume(jobDescription, companyName, jobTitle);
 }
 
-main().catch(err => { console.error(chalk.red('Error: ' + err.message)); process.exit(1); });
+main().catch(function(err) { console.error(chalk.red('Error: ' + err.message)); process.exit(1); });
 module.exports = { tailorResume };
