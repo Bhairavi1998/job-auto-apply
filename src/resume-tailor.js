@@ -76,7 +76,28 @@ function extractParagraphTexts(xml) {
   return paragraphs;
 }
 
+// ── Check if paragraph has mixed formatting (bold+regular, italic, etc.) ────
+
+function hasMixedFormatting(pXml) {
+  const runs = [];
+  const runRegex = /<w:r[ >][\s\S]*?<\/w:r>/g;
+  let m;
+  while ((m = runRegex.exec(pXml)) !== null) {
+    const runXml = m[0];
+    const hasText = /<w:t[^>]*>[^<]+<\/w:t>/.test(runXml);
+    if (!hasText) continue;
+    const isBold = /<w:b\/>/.test(runXml) || /<w:b w:val="true"/.test(runXml);
+    const isItalic = /<w:i\/>/.test(runXml) || /<w:i w:val="true"/.test(runXml);
+    runs.push({ isBold, isItalic });
+  }
+  if (runs.length <= 1) return false;
+  // Check if all runs have the same formatting
+  const first = runs[0];
+  return runs.some(r => r.isBold !== first.isBold || r.isItalic !== first.isItalic);
+}
+
 // ── Replace paragraph text in XML while keeping all formatting ──────────────
+// Only safe for paragraphs where all runs have the SAME formatting
 
 function replaceParagraphText(pXml, newText) {
   const tTags = [];
@@ -89,7 +110,6 @@ function replaceParagraphText(pXml, newText) {
 
   const escaped = newText.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-  // Put ALL new text in the first w:t tag, empty the rest
   let result = pXml;
   for (let i = tTags.length - 1; i >= 0; i--) {
     const tag = tTags[i];
@@ -126,39 +146,54 @@ async function createTailoredDocx(originalText, tailoredText, outputPath) {
   const origParas = extractParagraphTexts(xml);
 
   // Apply replacements — work backwards to preserve indices
+  // SKIP paragraphs with mixed formatting (company+date, skills labels, education, etc.)
+  let applied = 0, skippedMixed = 0;
   for (const para of [...origParas].reverse()) {
     const cleanText = para.text.replace(/\s+/g, ' ').trim();
 
     for (const [origLine, newLine] of replacementMap) {
       const cleanOrig = origLine.replace(/\s+/g, ' ').trim();
 
-      // Exact match or contains match
       if (cleanText === cleanOrig || cleanText.includes(cleanOrig) || cleanOrig.includes(cleanText)) {
+        // Check if this paragraph has mixed formatting — if so, SKIP to preserve template
+        if (hasMixedFormatting(para.xml)) {
+          skippedMixed++;
+          replacementMap.delete(origLine);
+          break;
+        }
         const newPxml = replaceParagraphText(para.xml, newLine);
         xml = xml.substring(0, para.start) + newPxml + xml.substring(para.end);
         replacementMap.delete(origLine);
+        applied++;
         break;
       }
     }
   }
 
-  // Fuzzy match for remaining replacements
+  // Fuzzy match for remaining — also skip mixed formatting
   if (replacementMap.size > 0) {
-    console.log(chalk.gray('  ' + replacementMap.size + ' changes using fuzzy match'));
     const remainingParas = extractParagraphTexts(xml);
     for (const para of [...remainingParas].reverse()) {
       const cleanText = para.text.replace(/\s+/g, ' ').trim().toLowerCase();
       for (const [origLine, newLine] of replacementMap) {
         const cleanOrig = origLine.replace(/\s+/g, ' ').trim().toLowerCase();
         if (cleanText.substring(0, 30) === cleanOrig.substring(0, 30)) {
+          if (hasMixedFormatting(para.xml)) {
+            skippedMixed++;
+            replacementMap.delete(origLine);
+            break;
+          }
           const newPxml = replaceParagraphText(para.xml, newLine);
           xml = xml.substring(0, para.start) + newPxml + xml.substring(para.end);
           replacementMap.delete(origLine);
+          applied++;
           break;
         }
       }
     }
   }
+
+  console.log(chalk.gray('  Applied: ' + applied + ' | Skipped (mixed format): ' + skippedMixed + ' | Unmatched: ' + replacementMap.size));
 
   if (replacementMap.size > 0) {
     console.log(chalk.gray('  ' + replacementMap.size + ' changes could not be matched (formatting preserved)'));
