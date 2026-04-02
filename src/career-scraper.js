@@ -832,11 +832,24 @@ async function scrapeCareerPages(keywords) {
   }
 
   // Reconcile: find all jobs in local DB that are NOT in Google Sheets
-  // Use sheetJobIds (fetched fresh from the real sheet) as source of truth —
-  // sheet_synced flag is unreliable (marked done even when Apps Script silently failed).
+  // Re-filter before syncing to prevent old bad entries from polluting the sheet.
   try {
     const allDbJobs = tracker.getAllJobs();
-    const missingFromSheet = allDbJobs.filter(j => !sheetJobIds.has(j.job_id));
+    const missingFromSheet = allDbJobs.filter(j => {
+      if (sheetJobIds.has(j.job_id)) return false;
+      // Re-validate: must be US location
+      const loc = j.location || '';
+      if (loc && !isUSLocation(loc)) return false;
+      // Re-validate: check title/rawText for non-US indicators
+      const titleLower = (j.title || '').toLowerCase();
+      const nonUS = ['india','canada','uk','united kingdom','germany','france','netherlands',
+        'australia','singapore','japan','china','brazil','ireland','israel','mexico','spain',
+        'italy','sweden','switzerland','poland','romania','noida','bangalore','bengaluru',
+        'hyderabad','mumbai','pune','chennai','gurgaon','gurugram','toronto','vancouver',
+        'montreal','london','dublin','berlin','munich','amsterdam','paris','tokyo','sydney'];
+      if (nonUS.some(c => titleLower.includes(c))) return false;
+      return true;
+    });
     if (missingFromSheet.length > 0) {
       console.log(chalk.yellow(`\n  Syncing ${missingFromSheet.length} job(s) missing from Google Sheets...`));
       const careerJobs   = missingFromSheet.filter(j => !j.linkedin_url);
