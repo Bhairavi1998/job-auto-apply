@@ -10,14 +10,14 @@ const JSZip = require('jszip');
 const chalk = require('chalk');
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+const GROQ_API_KEY = process.env.GROQ_API_KEY;
 const RESUME_PATH = path.join(__dirname, '..', 'resume', 'Bhairavi Jangale Resume.docx');
 const OUTPUT_DIR = path.join(__dirname, '..', 'output', 'resumes');
 
 // ── Gemini API call ─────────────────────────────────────────────────────────
 
-function callLLM(prompt) {
+function callGemini(prompt) {
   return new Promise((resolve, reject) => {
-    if (!GEMINI_API_KEY) return reject(new Error('GEMINI_API_KEY not set in .env'));
     const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`;
     const parsed = new URL(url);
     const body = JSON.stringify({
@@ -40,16 +40,75 @@ function callLLM(prompt) {
           if (json.candidates && json.candidates[0] && json.candidates[0].content) {
             resolve(json.candidates[0].content.parts[0].text);
           } else {
-            reject(new Error('Gemini API error: ' + JSON.stringify(json).substring(0, 300)));
+            reject(new Error('Gemini: ' + JSON.stringify(json).substring(0, 200)));
           }
         } catch (e) { reject(e); }
       });
     });
     req.on('error', reject);
-    req.on('timeout', () => { req.destroy(); reject(new Error('Gemini API timeout')); });
+    req.on('timeout', () => { req.destroy(); reject(new Error('Gemini timeout')); });
     req.write(body);
     req.end();
   });
+}
+
+// ── Groq API call (fallback) ────────────────────────────────────────────────
+
+function callGroq(prompt) {
+  return new Promise((resolve, reject) => {
+    const body = JSON.stringify({
+      model: 'meta-llama/llama-4-scout-17b-16e-instruct',
+      messages: [{ role: 'user', content: prompt }],
+      temperature: 0.3,
+      max_tokens: 8000
+    });
+
+    const req = https.request({
+      hostname: 'api.groq.com',
+      path: '/openai/v1/chat/completions',
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + GROQ_API_KEY,
+        'Content-Length': Buffer.byteLength(body)
+      },
+      timeout: 90000
+    }, (res) => {
+      let data = '';
+      res.on('data', chunk => { data += chunk; });
+      res.on('end', () => {
+        try {
+          const json = JSON.parse(data);
+          if (json.choices && json.choices[0] && json.choices[0].message) {
+            resolve(json.choices[0].message.content);
+          } else {
+            reject(new Error('Groq: ' + JSON.stringify(json).substring(0, 200)));
+          }
+        } catch (e) { reject(e); }
+      });
+    });
+    req.on('error', reject);
+    req.on('timeout', () => { req.destroy(); reject(new Error('Groq timeout')); });
+    req.write(body);
+    req.end();
+  });
+}
+
+// ── Try Gemini first, fallback to Groq ──────────────────────────────────────
+
+async function callLLM(prompt) {
+  if (GEMINI_API_KEY) {
+    try {
+      return await callGemini(prompt);
+    } catch (e) {
+      console.log(chalk.yellow('  Gemini failed: ' + e.message.substring(0, 60)));
+    }
+  }
+  if (GROQ_API_KEY) {
+    console.log(chalk.cyan('  Switching to Groq (backup)...'));
+    return await callGroq(prompt);
+  }
+  throw new Error('Both Gemini and Groq failed. Try again later.');
 }
 
 // ── Extract resume text ─────────────────────────────────────────────────────
