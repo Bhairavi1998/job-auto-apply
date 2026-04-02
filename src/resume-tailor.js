@@ -302,8 +302,18 @@ Output the FULL tailored resume now. Plain text only. Same line count and order 
 
   console.log(chalk.cyan('  Applying changes to your original resume template...'));
   await createTailoredDocx(resumeText, tailored, docxPath);
-  console.log(chalk.green('\n  Done! Tailored DOCX: ' + docxPath));
-  console.log(chalk.green('  Same template as your original resume - only text changed.'));
+  // Show detailed summary
+  console.log(chalk.bold.green('\n  ══════════════════════════════════════════'));
+  console.log(chalk.bold.green('  ✓ RESUME TAILORED SUCCESSFULLY'));
+  console.log(chalk.bold.green('  ══════════════════════════════════════════'));
+  console.log(chalk.white('  Company:    ' + companyName));
+  console.log(chalk.white('  Job Title:  ' + jobTitle));
+  console.log(chalk.white('  Match:      ' + matchPct + '% (' + matched.length + '/' + jdKeywords.length + ' keywords)'));
+  console.log(chalk.white('  Output:     ' + docxPath));
+  if (stillMissing.length > 0) {
+    console.log(chalk.gray('  Missing:    ' + stillMissing.join(', ')));
+  }
+  console.log(chalk.bold.green('  ══════════════════════════════════════════\n'));
 
   return { docxPath, matchPct };
 }
@@ -315,6 +325,7 @@ async function main() {
   if (args.includes('--help') || args.length === 0) {
     console.log('\n  Resume Tailor - Customize resume for each job (90%+ ATS match)\n');
     console.log('  Usage:');
+    console.log('    node src/resume-tailor.js --interactive');
     console.log('    node src/resume-tailor.js --jd-file jd.txt --company "Instacart" --title "Product Designer"\n');
     return;
   }
@@ -324,9 +335,25 @@ async function main() {
     if (args[i] === '--jd-file' && args[i + 1]) jobDescription = fs.readFileSync(args[++i], 'utf8');
     if (args[i] === '--company' && args[i + 1]) companyName = args[++i];
     if (args[i] === '--title' && args[i + 1]) jobTitle = args[++i];
+    if (args[i] === '--interactive') {
+      const readline = require('readline');
+      const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+      companyName = await new Promise(r => rl.question(chalk.cyan('  Company name: '), r));
+      jobTitle = await new Promise(r => rl.question(chalk.cyan('  Job title: '), r));
+      console.log(chalk.cyan('  Paste job description below (press Enter twice when done):\n'));
+      const lines = [];
+      let emptyCount = 0;
+      jobDescription = await new Promise(resolve => {
+        rl.on('line', line => {
+          if (!line.trim()) { emptyCount++; if (emptyCount >= 2) { rl.close(); resolve(lines.join('\n')); return; } }
+          else emptyCount = 0;
+          lines.push(line);
+        });
+      });
+    }
   }
 
-  if (!jobDescription.trim()) { console.log(chalk.red('  No JD provided. Use --jd-file path/to/jd.txt')); return; }
+  if (!jobDescription.trim()) { console.log(chalk.red('  No JD provided. Use --jd-file, or --interactive')); return; }
   await tailorResume(jobDescription, companyName, jobTitle);
 }
 
