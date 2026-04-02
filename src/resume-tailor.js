@@ -250,13 +250,10 @@ TASK: Rewrite this resume to match the job description. Output the FULL resume t
 MISSING KEYWORDS THAT MUST ALL APPEAR IN OUTPUT:
 ${missingKeywords.map(k => '- ' + k).join('\n')}
 
-CRITICAL PAGE LAYOUT RULES:
-- The original resume is EXACTLY 2 pages: Page 1 = Highlights + Work Experience + Skills + Education. Page 2 = Projects.
-- You MUST keep the total text length the SAME or SHORTER than the original.
-- Original resume total: ${resumeText.length} characters. Your output MUST NOT exceed this.
-- Each bullet point must be the SAME LENGTH or SHORTER than the original bullet.
-- If you add keywords, remove other words to compensate. Be concise.
-- DO NOT make bullets longer. Trim filler words to stay within character limits.
+CRITICAL PAGE LAYOUT RULE:
+- The original resume is EXACTLY 2 pages. You MUST maintain this by keeping each bullet the same length.
+- SWAP words for JD keywords — do not shorten sentences. Keep the same amount of detail.
+- If original bullet is 170 chars, write exactly ~170 chars. Fill with relevant JD details if needed.
 
 CONTENT RULES:
 1. Output the COMPLETE resume - every section, every bullet
@@ -273,9 +270,9 @@ CONTENT RULES:
 12. Each line must match 1:1 with the original - same order, same structure.
 13. DO NOT change: Name, contact info, company names, dates, job titles, education entries, project titles.
 
-CURRENT RESUME:
+CURRENT RESUME (number in brackets = target character count for that line):
 ---
-${resumeText}
+${resumeLines.map(l => '[' + l.trim().length + '] ' + l.trim()).join('\n')}
 ---
 
 JOB DESCRIPTION:
