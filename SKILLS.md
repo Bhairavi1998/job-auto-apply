@@ -100,7 +100,7 @@ Then enter company name, job title, and paste the job description.
 - Example: "built components" → "built design systems" (swap "components" → "design systems")
 - Example: "created prototypes" → "created interactive prototypes" (add JD keyword)
 - DO NOT rewrite entire sentences or change the meaning
-- If a JD requirement is completely missing from the resume, NOTIFY the user first and ask permission before adding
+- If a complete sentence/requirement from the JD is entirely missing from the resume (not just a keyword), NOTIFY the user and ask permission before adding. Do NOT ask about individual missing keywords — just swap those in silently.
 
 ## API Keys (in .env)
 - `GEMINI_API_KEY` - Primary (Gemini 2.5 Flash, ~750 resumes/day free)
