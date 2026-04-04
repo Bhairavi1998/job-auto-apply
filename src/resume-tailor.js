@@ -391,6 +391,16 @@ Output the FULL tailored resume now. Plain text only. Same line count and order 
 
   console.log(chalk.cyan('  Applying changes to your original resume template...'));
   await createTailoredDocx(resumeText, tailored, docxPath);
+  // Show what changed
+  const origLines = resumeText.split('\n').filter(l => l.trim());
+  const tailLines = tailored.split('\n').filter(l => l.trim());
+  const changes = [];
+  for (let i = 0; i < Math.min(origLines.length, tailLines.length); i++) {
+    if (origLines[i].trim() !== tailLines[i].trim()) {
+      changes.push({ line: i + 1, before: origLines[i].trim(), after: tailLines[i].trim() });
+    }
+  }
+
   console.log(chalk.bold.green('\n  ══════════════════════════════════════════'));
   console.log(chalk.bold.green('  ✓ RESUME TAILORED SUCCESSFULLY'));
   console.log(chalk.bold.green('  ══════════════════════════════════════════'));
@@ -401,7 +411,17 @@ Output the FULL tailored resume now. Plain text only. Same line count and order 
   if (stillMissing.length > 0) {
     console.log(chalk.gray('  Missing:    ' + stillMissing.join(', ')));
   }
-  console.log(chalk.bold.green('  ══════════════════════════════════════════\n'));
+  console.log(chalk.bold.green('  ══════════════════════════════════════════'));
+
+  // Show all changes made
+  console.log(chalk.bold.cyan('\n  Changes Made (' + changes.length + '):'));
+  console.log(chalk.white('  ────────────────────────────────────────'));
+  for (const c of changes) {
+    console.log(chalk.red('  - ' + c.before.substring(0, 90) + (c.before.length > 90 ? '...' : '')));
+    console.log(chalk.green('  + ' + c.after.substring(0, 90) + (c.after.length > 90 ? '...' : '')));
+    console.log('');
+  }
+  console.log(chalk.white('  ────────────────────────────────────────\n'));
 
   return { docxPath, matchPct };
 }
