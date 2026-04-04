@@ -21,6 +21,9 @@ Then enter company name, job title, and paste the job description.
 - Only bullet point text is changed to match the job description
 - Hyperlinks (email, LinkedIn, portfolio) stay clickable
 
+## Resume Formatting Rules
+- **Highlights section**: Both points must be single-line points with 10pt font size, each fitting in one line
+
 ## What It Does
 - Reads your base resume from `resume/Bhairavi Jangale Resume.docx`
 - Sends resume + job description to AI (Gemini 2.5 Flash, Groq as backup)
