@@ -379,7 +379,46 @@ Output the FULL tailored resume now. Plain text only. Same line count and order 
   const tailored = await callLLM(prompt);
   if (!tailored) { console.log(chalk.red('  Failed to generate')); return null; }
 
-  const tailoredLower = tailored.toLowerCase();
+  // ── Post-process: enforce character limits per line ────────────────────────
+  // If a tailored line is too long (would overflow) or in the danger zone (126-145),
+  // fall back to the original line to prevent ugly formatting.
+  const origLines = resumeText.split('\n').filter(l => l.trim());
+  let tailLines = tailored.split('\n').filter(l => l.trim());
+  let enforced = 0;
+
+  for (let i = 0; i < Math.min(origLines.length, tailLines.length); i++) {
+    const origLen = origLines[i].trim().length;
+    const tailLen = tailLines[i].trim().length;
+
+    // Skip short lines (headers, titles, dates — not bullets)
+    if (origLen < 40) continue;
+
+    // Determine if original is a "one line" or "1.5 line" bullet
+    const isOneLine = origLen <= 125;
+    const isOneAndHalf = origLen >= 146;
+
+    if (isOneLine && tailLen > origLen + 5) {
+      // Too long for one line — would overflow. Revert to original.
+      tailLines[i] = origLines[i];
+      enforced++;
+    } else if (isOneAndHalf && tailLen >= 126 && tailLen <= 145) {
+      // In danger zone — would have dangling words. Revert to original.
+      tailLines[i] = origLines[i];
+      enforced++;
+    } else if (tailLen > origLen + 10) {
+      // Any bullet more than 10 chars longer — risky. Revert.
+      tailLines[i] = origLines[i];
+      enforced++;
+    }
+  }
+
+  if (enforced > 0) {
+    console.log(chalk.yellow('  Reverted ' + enforced + ' bullet(s) that would break formatting'));
+  }
+
+  const enforcedTailored = tailLines.join('\n');
+
+  const tailoredLower = enforcedTailored.toLowerCase();
   const matched = jdKeywords.filter(k => tailoredLower.includes(k));
   const matchPct = Math.round((matched.length / jdKeywords.length) * 100);
   const stillMissing = jdKeywords.filter(k => !tailoredLower.includes(k));
@@ -395,14 +434,13 @@ Output the FULL tailored resume now. Plain text only. Same line count and order 
   const docxPath = path.join(OUTPUT_DIR, safeName + '_Resume.docx');
 
   console.log(chalk.cyan('  Applying changes to your original resume template...'));
-  await createTailoredDocx(resumeText, tailored, docxPath);
+  await createTailoredDocx(resumeText, enforcedTailored, docxPath);
   // Show what changed
-  const origLines = resumeText.split('\n').filter(l => l.trim());
-  const tailLines = tailored.split('\n').filter(l => l.trim());
+  const finalLines = enforcedTailored.split('\n').filter(l => l.trim());
   const changes = [];
-  for (let i = 0; i < Math.min(origLines.length, tailLines.length); i++) {
-    if (origLines[i].trim() !== tailLines[i].trim()) {
-      changes.push({ line: i + 1, before: origLines[i].trim(), after: tailLines[i].trim() });
+  for (let i = 0; i < Math.min(origLines.length, finalLines.length); i++) {
+    if (origLines[i].trim() !== finalLines[i].trim()) {
+      changes.push({ line: i + 1, before: origLines[i].trim(), after: finalLines[i].trim() });
     }
   }
 
