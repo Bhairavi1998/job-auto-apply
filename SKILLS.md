@@ -24,44 +24,44 @@ Then enter company name, job title, and paste the job description.
 ## Resume Formatting Rules
 
 ### Highlights
-- Point 1: 100-117 chars (one line)
-- Point 2: 100-120 chars (one line)
+- Point 1: 100-118 chars (one line)
+- Point 2: 100-118 chars (one line)
 
 ### Character Rules
-- ONE LINE = 100-125 chars
+- ONE LINE = 100-118 chars (NEVER exceed 118 for one-line bullets)
 - 1.5 LINES = 146-185 chars (fills cleanly)
-- DANGER ZONE = 126-145 chars (1-2 dangling words = ugly, NEVER use this range)
+- DANGER ZONE = 119-145 chars (1-2 dangling words = ugly, NEVER use this range)
 
 ### Work Experience
 
 **EdPlus** (3 bullet points):
 1. 100-118 chars (one line)
 2. 160-176 chars (1.5 lines)
-3. 100-123 chars (one line)
+3. 100-118 chars (one line)
 
 **HiMER Lab** (5 bullet points):
 1. 170-185 chars (1.5 lines)
 2. 160-172 chars (1.5 lines)
 3. 100-115 chars (one line)
-4. 100-119 chars (one line)
+4. 100-118 chars (one line)
 5. 146-155 chars (1.5 lines)
 
 **Parallel Learning** (5 bullet points):
 1. 155-164 chars (1.5 lines)
 2. 160-176 chars (1.5 lines)
-3. 100-124 chars (one line)
-4. 100-131 chars (one line)
-5. 100-122 chars (one line)
+3. 100-118 chars (one line)
+4. 100-118 chars (one line)
+5. 100-118 chars (one line)
 
 **Shree Media** (3 bullet points):
 1. 155-169 chars (1.5 lines)
 2. 146-153 chars (1.5 lines)
-3. 100-123 chars (one line)
+3. 100-118 chars (one line)
 
 **Digipplus** (3 bullet points):
-1. 100-123 chars (one line)
-2. 100-122 chars (one line)
-3. 100-121 chars (one line)
+1. 100-118 chars (one line)
+2. 100-118 chars (one line)
+3. 100-118 chars (one line)
 
 ### Skills (4 lines, 10pt font)
 - **Software Proficiency** – DO NOT change the tools list. Only reorder to prioritize JD-relevant tools first.
