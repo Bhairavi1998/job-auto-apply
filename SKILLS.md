@@ -24,38 +24,39 @@ Then enter company name, job title, and paste the job description.
 ## Resume Formatting Rules
 
 ### Highlights
-- Both points: single-line, 10pt font, fit in one line
+- Point 1: max 117 chars (must fit in one line)
+- Point 2: max 120 chars (must fit in one line)
 
 ### Work Experience
 
 **EdPlus** (3 bullet points):
-1. One line, 10pt font, fit in one line
-2. 1.5 lines, 10pt font
-3. One line, 10pt font, fit in one line
+1. max 118 chars (one line)
+2. max 176 chars (1.5 lines — fills the line cleanly, no dangling words)
+3. max 123 chars (one line)
 
 **HiMER Lab** (5 bullet points):
-1. 1.5 lines, 10pt font
-2. 1.5 lines, 10pt font
-3. One line, 10pt font
-4. One line, 10pt font
-5. 1.5 lines, 10pt font
+1. max 185 chars (1.5 lines — fills cleanly)
+2. max 172 chars (1.5 lines — fills cleanly)
+3. max 115 chars (one line)
+4. max 119 chars (one line)
+5. max 147 chars (1.5 lines — fills cleanly)
 
 **Parallel Learning** (5 bullet points):
-1. 1.5 lines, 10pt font
-2. 1.5 lines, 10pt font
-3. One line, 10pt font
-4. One line, 10pt font
-5. One line, 10pt font
+1. max 164 chars (1.5 lines — fills cleanly)
+2. max 176 chars (1.5 lines — fills cleanly)
+3. max 124 chars (one line)
+4. max 131 chars (one line)
+5. max 122 chars (one line)
 
 **Shree Media** (3 bullet points):
-1. 1.5 lines, 10pt font
-2. 1.5 lines, 10pt font
-3. One line, 10pt font
+1. max 169 chars (1.5 lines — fills cleanly)
+2. max 153 chars (1.5 lines — fills cleanly)
+3. max 123 chars (one line)
 
 **Digipplus** (3 bullet points):
-1. One line, 10pt font
-2. One line, 10pt font
-3. One line, 10pt font
+1. max 123 chars (one line)
+2. max 122 chars (one line)
+3. max 121 chars (one line)
 
 ### Skills (4 lines, 10pt font)
 - **Software Proficiency** – DO NOT change the tools list. Only reorder to prioritize JD-relevant tools first.
@@ -70,15 +71,15 @@ Then enter company name, job title, and paste the job description.
 
 **Next-Gen Vehicle UI/UX** (3 bullet points):
 - Project title: DO NOT change
-- 1. 1.5 lines, 10pt font
-- 2. 1.5 lines, 10pt font
-- 3. One line, 10pt font
+1. max 147 chars (1.5 lines — fills cleanly)
+2. max 170 chars (1.5 lines — fills cleanly)
+3. max 146 chars (1.5 lines — fills cleanly)
 
 **Aetherion-Immersive Gaming Website** (3 bullet points):
 - Project title: DO NOT change
-- 1. 1.5 lines, 10pt font
-- 2. 1.5 lines, 10pt font
-- 3. 1.5 lines, 10pt font
+1. max 152 chars (1.5 lines — fills cleanly)
+2. max 186 chars (1.5 lines — fills cleanly)
+3. max 174 chars (1.5 lines — fills cleanly)
 
 ## What It Does
 - Reads your base resume from `resume/Bhairavi Jangale Resume.docx`

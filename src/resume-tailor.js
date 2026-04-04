@@ -320,30 +320,32 @@ TASK: Rewrite this resume to match the job description. Output the FULL resume t
 MISSING KEYWORDS THAT MUST ALL APPEAR IN OUTPUT:
 ${missingKeywords.map(k => '- ' + k).join('\n')}
 
-STRICT FORMATTING RULES (each bullet must match these EXACT lengths):
+STRICT CHARACTER LIMITS (NEVER exceed these — each bullet must be within 5 chars of the target):
 
-HIGHLIGHTS (2 points):
-- Point 1: single line, 10pt, must fit in one line
-- Point 2: single line, 10pt, must fit in one line
+HIGHLIGHTS:
+- Point 1: EXACTLY ~117 chars (must fit in one line, no overflow)
+- Point 2: EXACTLY ~120 chars (must fit in one line, no overflow)
 
-WORK EXPERIENCE:
-EdPlus (3 bullets): 1. one line | 2. 1.5 lines | 3. one line
-HiMER Lab (5 bullets): 1. 1.5 lines | 2. 1.5 lines | 3. one line | 4. one line | 5. 1.5 lines
-Parallel Learning (5 bullets): 1. 1.5 lines | 2. 1.5 lines | 3. one line | 4. one line | 5. one line
-Shree Media (3 bullets): 1. 1.5 lines | 2. 1.5 lines | 3. one line
-Digipplus (3 bullets): 1. one line | 2. one line | 3. one line
+WORK EXPERIENCE (each bullet has a MAX char count — write to fill it cleanly, no dangling 1-2 words on next line):
+EdPlus: 1. max 118 chars | 2. max 176 chars | 3. max 123 chars
+HiMER Lab: 1. max 185 chars | 2. max 172 chars | 3. max 115 chars | 4. max 119 chars | 5. max 147 chars
+Parallel Learning: 1. max 164 chars | 2. max 176 chars | 3. max 124 chars | 4. max 131 chars | 5. max 122 chars
+Shree Media: 1. max 169 chars | 2. max 153 chars | 3. max 123 chars
+Digipplus: 1. max 123 chars | 2. max 122 chars | 3. max 121 chars
+
+IMPORTANT: For 1.5-line bullets, the text should FILL the second half-line cleanly (end mid-line, not leave just 1-2 words dangling). If original is 176 chars, write 165-176 chars. Never write 140 chars (too short = gap) or 190 chars (too long = overflow).
 
 SKILLS:
 - Software Proficiency: DO NOT change tools. Only reorder to put JD-relevant tools first.
 - AI tools: DO NOT change. Keep exactly as-is.
 - Programming tools: DO NOT change. Keep exactly as-is.
-- Core Competencies: ONLY line that can be modified. Add missing JD keywords here. Must not exceed 1.5 lines.
+- Core Competencies: ONLY line that can be modified. Add missing JD keywords here. Max 188 chars.
 
 EDUCATION: DO NOT change. Keep exactly as-is.
 
-PROJECTS:
-Next-Gen Vehicle UI/UX (3 bullets): 1. 1.5 lines | 2. 1.5 lines | 3. one line
-Aetherion Gaming Website (3 bullets): 1. 1.5 lines | 2. 1.5 lines | 3. 1.5 lines
+PROJECTS (each bullet has a MAX char count):
+Next-Gen Vehicle UI/UX: 1. max 147 chars | 2. max 170 chars | 3. max 146 chars
+Aetherion Gaming Website: 1. max 152 chars | 2. max 186 chars | 3. max 174 chars
 Project titles: DO NOT change.
 
 CONTENT RULES:
