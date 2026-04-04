@@ -24,39 +24,39 @@ Then enter company name, job title, and paste the job description.
 ## Resume Formatting Rules
 
 ### Highlights
-- Point 1: DO NOT CHANGE (one line, 117 chars)
-- Point 2: DO NOT CHANGE (one line, 120 chars)
+- Swap keywords only, must stay EXACTLY 117 chars
+- Swap keywords only, must stay EXACTLY 120 chars
 
-### Work Experience — Only change 1.5-line bullets. Keep one-line bullets exactly as original.
+### Work Experience — Swap keywords in ALL bullets. Keep character count EXACTLY the same as original.
 
 **EdPlus** (3 bullet points):
-1. DO NOT CHANGE (one line, 118 chars)
-2. CHANGE — swap keywords only, must stay 170-176 chars (1.5 lines)
-3. DO NOT CHANGE (one line, 123 chars)
+1. Swap keywords only, must stay EXACTLY 118 chars
+2. Swap keywords only, must stay EXACTLY 176 chars
+3. Swap keywords only, must stay EXACTLY 123 chars
 
 **HiMER Lab** (5 bullet points):
-1. CHANGE — swap keywords only, must stay 180-185 chars (1.5 lines)
-2. CHANGE — swap keywords only, must stay 167-172 chars (1.5 lines)
-3. DO NOT CHANGE (one line, 115 chars)
-4. DO NOT CHANGE (one line, 119 chars)
-5. CHANGE — swap keywords only, must stay 147-152 chars (1.5 lines)
+1. Swap keywords only, must stay EXACTLY 185 chars
+2. Swap keywords only, must stay EXACTLY 172 chars
+3. Swap keywords only, must stay EXACTLY 115 chars
+4. Swap keywords only, must stay EXACTLY 119 chars
+5. Swap keywords only, must stay EXACTLY 147 chars
 
 **Parallel Learning** (5 bullet points):
-1. CHANGE — swap keywords only, must stay 159-164 chars (1.5 lines)
-2. CHANGE — swap keywords only, must stay 171-176 chars (1.5 lines)
-3. DO NOT CHANGE (one line, 124 chars)
-4. DO NOT CHANGE (one line, 131 chars)
-5. DO NOT CHANGE (one line, 122 chars)
+1. Swap keywords only, must stay EXACTLY 164 chars
+2. Swap keywords only, must stay EXACTLY 176 chars
+3. Swap keywords only, must stay EXACTLY 124 chars
+4. Swap keywords only, must stay EXACTLY 131 chars
+5. Swap keywords only, must stay EXACTLY 122 chars
 
 **Shree Media** (3 bullet points):
-1. CHANGE — swap keywords only, must stay 164-169 chars (1.5 lines)
-2. CHANGE — swap keywords only, must stay 148-153 chars (1.5 lines)
-3. DO NOT CHANGE (one line, 123 chars)
+1. Swap keywords only, must stay EXACTLY 169 chars
+2. Swap keywords only, must stay EXACTLY 153 chars
+3. Swap keywords only, must stay EXACTLY 123 chars
 
 **Digipplus** (3 bullet points):
-1. DO NOT CHANGE (one line, 123 chars)
-2. DO NOT CHANGE (one line, 122 chars)
-3. DO NOT CHANGE (one line, 121 chars)
+1. Swap keywords only, must stay EXACTLY 123 chars
+2. Swap keywords only, must stay EXACTLY 122 chars
+3. Swap keywords only, must stay EXACTLY 121 chars
 
 ### Skills (4 lines, 10pt font)
 - **Software Proficiency** – DO NOT change the tools list. Only reorder to prioritize JD-relevant tools first.
@@ -71,15 +71,15 @@ Then enter company name, job title, and paste the job description.
 
 **Next-Gen Vehicle UI/UX** (3 bullet points):
 - Project title: DO NOT change
-1. CHANGE — swap keywords only, must stay 147-152 chars (1.5 lines)
-2. CHANGE — swap keywords only, must stay 165-170 chars (1.5 lines)
-3. CHANGE — swap keywords only, must stay 146-151 chars (1.5 lines)
+1. Swap keywords only, must stay EXACTLY 147 chars
+2. Swap keywords only, must stay EXACTLY 170 chars
+3. Swap keywords only, must stay EXACTLY 146 chars
 
 **Aetherion-Immersive Gaming Website** (3 bullet points):
 - Project title: DO NOT change
-1. CHANGE — swap keywords only, must stay 147-152 chars (1.5 lines)
-2. CHANGE — swap keywords only, must stay 181-186 chars (1.5 lines)
-3. CHANGE — swap keywords only, must stay 169-174 chars (1.5 lines)
+1. Swap keywords only, must stay EXACTLY 152 chars
+2. Swap keywords only, must stay EXACTLY 186 chars
+3. Swap keywords only, must stay EXACTLY 174 chars
 
 ## What It Does
 - Reads your base resume from `resume/Bhairavi Jangale Resume.docx`
