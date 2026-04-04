@@ -22,7 +22,63 @@ Then enter company name, job title, and paste the job description.
 - Hyperlinks (email, LinkedIn, portfolio) stay clickable
 
 ## Resume Formatting Rules
-- **Highlights section**: Both points must be single-line points with 10pt font size, each fitting in one line
+
+### Highlights
+- Both points: single-line, 10pt font, fit in one line
+
+### Work Experience
+
+**EdPlus** (3 bullet points):
+1. One line, 10pt font, fit in one line
+2. 1.5 lines, 10pt font
+3. One line, 10pt font, fit in one line
+
+**HiMER Lab** (5 bullet points):
+1. 1.5 lines, 10pt font
+2. 1.5 lines, 10pt font
+3. One line, 10pt font
+4. One line, 10pt font
+5. 1.5 lines, 10pt font
+
+**Parallel Learning** (5 bullet points):
+1. 1.5 lines, 10pt font
+2. 1.5 lines, 10pt font
+3. One line, 10pt font
+4. One line, 10pt font
+5. One line, 10pt font
+
+**Shree Media** (3 bullet points):
+1. 1.5 lines, 10pt font
+2. 1.5 lines, 10pt font
+3. One line, 10pt font
+
+**Digipplus** (3 bullet points):
+1. One line, 10pt font
+2. One line, 10pt font
+3. One line, 10pt font
+
+### Skills (4 lines, 10pt font)
+- **Software Proficiency** – DO NOT change the tools list. Only reorder to prioritize JD-relevant tools first.
+- **AI tools** – DO NOT change. Keep exactly as-is.
+- **Programming tools** – DO NOT change. Keep exactly as-is.
+- **Core Competencies** – This is the ONLY skills line that can be modified. Add missing JD keywords here. Must not exceed 1.5 lines.
+
+### Education
+- DO NOT change. Keep exactly as-is.
+
+### Projects
+
+**Next-Gen Vehicle UI/UX** (3 bullet points):
+- Project title: DO NOT change
+- 1. 1.5 lines, 10pt font
+- 2. 1.5 lines, 10pt font
+- 3. One line, 10pt font
+
+**Aetherion-Immersive Gaming Website** (3 bullet points):
+- Project title: DO NOT change
+- 1. 1.5 lines, 10pt font
+- 2. 1.5 lines, 10pt font
+- 3. 1.5 lines, 10pt font
 
 ## What It Does
 - Reads your base resume from `resume/Bhairavi Jangale Resume.docx`

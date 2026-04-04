@@ -320,25 +320,44 @@ TASK: Rewrite this resume to match the job description. Output the FULL resume t
 MISSING KEYWORDS THAT MUST ALL APPEAR IN OUTPUT:
 ${missingKeywords.map(k => '- ' + k).join('\n')}
 
-CRITICAL PAGE LAYOUT RULE:
-- The original resume is EXACTLY 2 pages. You MUST maintain this by keeping each bullet the same length.
-- SWAP words for JD keywords — do not shorten sentences. Keep the same amount of detail.
-- If original bullet is 170 chars, write exactly ~170 chars. Fill with relevant JD details if needed.
+STRICT FORMATTING RULES (each bullet must match these EXACT lengths):
+
+HIGHLIGHTS (2 points):
+- Point 1: single line, 10pt, must fit in one line
+- Point 2: single line, 10pt, must fit in one line
+
+WORK EXPERIENCE:
+EdPlus (3 bullets): 1. one line | 2. 1.5 lines | 3. one line
+HiMER Lab (5 bullets): 1. 1.5 lines | 2. 1.5 lines | 3. one line | 4. one line | 5. 1.5 lines
+Parallel Learning (5 bullets): 1. 1.5 lines | 2. 1.5 lines | 3. one line | 4. one line | 5. one line
+Shree Media (3 bullets): 1. 1.5 lines | 2. 1.5 lines | 3. one line
+Digipplus (3 bullets): 1. one line | 2. one line | 3. one line
+
+SKILLS:
+- Software Proficiency: DO NOT change tools. Only reorder to put JD-relevant tools first.
+- AI tools: DO NOT change. Keep exactly as-is.
+- Programming tools: DO NOT change. Keep exactly as-is.
+- Core Competencies: ONLY line that can be modified. Add missing JD keywords here. Must not exceed 1.5 lines.
+
+EDUCATION: DO NOT change. Keep exactly as-is.
+
+PROJECTS:
+Next-Gen Vehicle UI/UX (3 bullets): 1. 1.5 lines | 2. 1.5 lines | 3. one line
+Aetherion Gaming Website (3 bullets): 1. 1.5 lines | 2. 1.5 lines | 3. 1.5 lines
+Project titles: DO NOT change.
 
 CONTENT RULES:
 1. Output the COMPLETE resume - every section, every bullet
 2. Keep EXACT same structure: Name, Contact, HIGHLIGHTS, WORK EXPERIENCE, SKILLS, EDUCATION, PROJECTS
-3. Keep all dates, company names, job titles EXACTLY the same (do NOT rewrite these lines)
-4. REWRITE bullet points to include JD keywords - but keep them the SAME LENGTH
-5. REWRITE highlights to mirror the JD - but keep them the SAME LENGTH
-6. In SKILLS Core Competencies - add missing keywords (this line can be slightly longer)
+3. DO NOT change: Name, contact info, company names, dates, job titles, education, project titles
+4. REWRITE bullet points to include JD keywords - match the line lengths above
+5. "one line" = ~100-130 characters. "1.5 lines" = ~150-185 characters. Match the original [charCount].
+6. SWAP words for JD keywords - do not shorten or lengthen sentences
 7. DO NOT fabricate experience - REPHRASE using JD exact terminology
 8. Every keyword from the MISSING list MUST appear at least once
 9. Use the JD EXACT phrases, not synonyms
 10. Output ONLY the resume text. No markdown, no ## headers, no explanations.
 11. Keep the EXACT same number of lines/bullets as the original resume.
-12. Each line must match 1:1 with the original - same order, same structure.
-13. DO NOT change: Name, contact info, company names, dates, job titles, education entries, project titles.
 
 CURRENT RESUME (number in brackets = target character count for that line):
 ---
@@ -350,7 +369,7 @@ JOB DESCRIPTION:
 ${jobDescription}
 ---
 
-Output the FULL tailored resume now. Plain text only. Same line count and order as original. SAME LENGTH OR SHORTER.`;
+Output the FULL tailored resume now. Plain text only. Same line count and order as original.`;
 
   const tailored = await callLLM(prompt);
   if (!tailored) { console.log(chalk.red('  Failed to generate')); return null; }
