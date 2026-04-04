@@ -24,43 +24,39 @@ Then enter company name, job title, and paste the job description.
 ## Resume Formatting Rules
 
 ### Highlights
-- Point 1: 112-118 chars (one line)
-- Point 2: 115-120 chars (one line)
-
-### Character Rules
-- Each bullet must be within ±5 chars of original length
-- DANGER ZONE = 119-145 chars (1-2 dangling words = ugly, NEVER use this range)
+- Point 1: EXACTLY 117 chars
+- Point 2: EXACTLY 120 chars
 
 ### Work Experience
 
 **EdPlus** (3 bullet points):
-1. 113-118 chars (one line, original: 118)
-2. 171-176 chars (1.5 lines, original: 176)
-3. 118-123 chars (one line, original: 123)
+1. EXACTLY 118 chars
+2. EXACTLY 176 chars
+3. EXACTLY 123 chars
 
 **HiMER Lab** (5 bullet points):
-1. 180-185 chars (1.5 lines, original: 185)
-2. 167-172 chars (1.5 lines, original: 172)
-3. 110-115 chars (one line, original: 115)
-4. 114-119 chars (one line, original: 119)
-5. 147-152 chars (1.5 lines, original: 147)
+1. EXACTLY 185 chars
+2. EXACTLY 172 chars
+3. EXACTLY 115 chars
+4. EXACTLY 119 chars
+5. EXACTLY 147 chars
 
 **Parallel Learning** (5 bullet points):
-1. 159-164 chars (1.5 lines, original: 164)
-2. 171-176 chars (1.5 lines, original: 176)
-3. 119-124 chars (one line, original: 124)
-4. 126-131 chars (one line, original: 131)
-5. 117-122 chars (one line, original: 122)
+1. EXACTLY 164 chars
+2. EXACTLY 176 chars
+3. EXACTLY 124 chars
+4. EXACTLY 131 chars
+5. EXACTLY 122 chars
 
 **Shree Media** (3 bullet points):
-1. 164-169 chars (1.5 lines, original: 169)
-2. 148-153 chars (1.5 lines, original: 153)
-3. 118-123 chars (one line, original: 123)
+1. EXACTLY 169 chars
+2. EXACTLY 153 chars
+3. EXACTLY 123 chars
 
 **Digipplus** (3 bullet points):
-1. 118-123 chars (one line, original: 123)
-2. 117-122 chars (one line, original: 122)
-3. 116-121 chars (one line, original: 121)
+1. EXACTLY 123 chars
+2. EXACTLY 122 chars
+3. EXACTLY 121 chars
 
 ### Skills (4 lines, 10pt font)
 - **Software Proficiency** – DO NOT change the tools list. Only reorder to prioritize JD-relevant tools first.
@@ -75,15 +71,15 @@ Then enter company name, job title, and paste the job description.
 
 **Next-Gen Vehicle UI/UX** (3 bullet points):
 - Project title: DO NOT change
-1. 147-152 chars (1.5 lines, original: 147)
-2. 165-170 chars (1.5 lines, original: 170)
-3. 146-151 chars (1.5 lines, original: 146)
+1. EXACTLY 147 chars
+2. EXACTLY 170 chars
+3. EXACTLY 146 chars
 
 **Aetherion-Immersive Gaming Website** (3 bullet points):
 - Project title: DO NOT change
-1. 147-152 chars (1.5 lines, original: 152)
-2. 181-186 chars (1.5 lines, original: 186)
-3. 169-174 chars (1.5 lines, original: 174)
+1. EXACTLY 152 chars
+2. EXACTLY 186 chars
+3. EXACTLY 174 chars
 
 ## What It Does
 - Reads your base resume from `resume/Bhairavi Jangale Resume.docx`
