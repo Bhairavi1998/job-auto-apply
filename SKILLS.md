@@ -89,10 +89,18 @@ Then enter company name, job title, and paste the job description.
 ## What It Does
 - Reads your base resume from `resume/Bhairavi Jangale Resume.docx`
 - Sends resume + job description to AI (Gemini 2.5 Flash, Groq as backup)
-- Rewrites bullet points to include keywords from the job description
+- **ONLY swaps keywords** — keeps the exact same sentence structure and description
+- Does NOT rewrite or rephrase bullet points — only replaces specific words with JD keywords
+- If the JD has a critical requirement completely missing from the resume, ASK the user before adding
 - Preserves: name, contact, dates, company names, job titles, education, project titles
-- Changes: highlights, bullet point wording, skills keywords
 - Target: 90-100% keyword match with the job description
+
+## Resume Tailoring Rules
+- Keep every bullet point description EXACTLY as-is — only swap individual keywords
+- Example: "built components" → "built design systems" (swap "components" → "design systems")
+- Example: "created prototypes" → "created interactive prototypes" (add JD keyword)
+- DO NOT rewrite entire sentences or change the meaning
+- If a JD requirement is completely missing from the resume, NOTIFY the user first and ask permission before adding
 
 ## API Keys (in .env)
 - `GEMINI_API_KEY` - Primary (Gemini 2.5 Flash, ~750 resumes/day free)
