@@ -320,32 +320,35 @@ TASK: Rewrite this resume to match the job description. Output the FULL resume t
 MISSING KEYWORDS THAT MUST ALL APPEAR IN OUTPUT:
 ${missingKeywords.map(k => '- ' + k).join('\n')}
 
-STRICT CHARACTER LIMITS (NEVER exceed these — each bullet must be within 5 chars of the target):
+STRICT CHARACTER RULES — every bullet must look visually clean:
+- ONE LINE bullet = 100-125 chars (fills one line, no overflow)
+- 1.5 LINE bullet = 146-185 chars (fills line 1 fully + fills half of line 2 cleanly)
+- DANGER ZONE = 126-145 chars (line 1 full + 1-2 dangling words on line 2 = UGLY, NEVER do this)
+
+EXACT RANGES PER BULLET:
 
 HIGHLIGHTS:
-- Point 1: EXACTLY ~117 chars (must fit in one line, no overflow)
-- Point 2: EXACTLY ~120 chars (must fit in one line, no overflow)
+- Point 1: 100-117 chars (one line)
+- Point 2: 100-120 chars (one line)
 
-WORK EXPERIENCE (each bullet has a MAX char count — write to fill it cleanly, no dangling 1-2 words on next line):
-EdPlus: 1. max 118 chars | 2. max 176 chars | 3. max 123 chars
-HiMER Lab: 1. max 185 chars | 2. max 172 chars | 3. max 115 chars | 4. max 119 chars | 5. max 147 chars
-Parallel Learning: 1. max 164 chars | 2. max 176 chars | 3. max 124 chars | 4. max 131 chars | 5. max 122 chars
-Shree Media: 1. max 169 chars | 2. max 153 chars | 3. max 123 chars
-Digipplus: 1. max 123 chars | 2. max 122 chars | 3. max 121 chars
-
-IMPORTANT: For 1.5-line bullets, the text should FILL the second half-line cleanly (end mid-line, not leave just 1-2 words dangling). If original is 176 chars, write 165-176 chars. Never write 140 chars (too short = gap) or 190 chars (too long = overflow).
+WORK EXPERIENCE:
+EdPlus: 1. 100-118 chars | 2. 160-176 chars | 3. 100-123 chars
+HiMER Lab: 1. 170-185 chars | 2. 160-172 chars | 3. 100-115 chars | 4. 100-119 chars | 5. 146-155 chars
+Parallel Learning: 1. 155-164 chars | 2. 160-176 chars | 3. 100-124 chars | 4. 100-131 chars | 5. 100-122 chars
+Shree Media: 1. 155-169 chars | 2. 146-153 chars | 3. 100-123 chars
+Digipplus: 1. 100-123 chars | 2. 100-122 chars | 3. 100-121 chars
 
 SKILLS:
 - Software Proficiency: DO NOT change tools. Only reorder to put JD-relevant tools first.
 - AI tools: DO NOT change. Keep exactly as-is.
 - Programming tools: DO NOT change. Keep exactly as-is.
-- Core Competencies: ONLY line that can be modified. Add missing JD keywords here. Max 188 chars.
+- Core Competencies: ONLY line that can be modified. Add missing JD keywords here. 150-188 chars.
 
 EDUCATION: DO NOT change. Keep exactly as-is.
 
-PROJECTS (each bullet has a MAX char count):
-Next-Gen Vehicle UI/UX: 1. max 147 chars | 2. max 170 chars | 3. max 146 chars
-Aetherion Gaming Website: 1. max 152 chars | 2. max 186 chars | 3. max 174 chars
+PROJECTS:
+Next-Gen Vehicle UI/UX: 1. 146-155 chars | 2. 160-170 chars | 3. 146-155 chars
+Aetherion Gaming Website: 1. 146-155 chars | 2. 170-186 chars | 3. 160-174 chars
 Project titles: DO NOT change.
 
 CONTENT RULES:

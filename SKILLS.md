@@ -24,39 +24,44 @@ Then enter company name, job title, and paste the job description.
 ## Resume Formatting Rules
 
 ### Highlights
-- Point 1: max 117 chars (must fit in one line)
-- Point 2: max 120 chars (must fit in one line)
+- Point 1: 100-117 chars (one line)
+- Point 2: 100-120 chars (one line)
+
+### Character Rules
+- ONE LINE = 100-125 chars
+- 1.5 LINES = 146-185 chars (fills cleanly)
+- DANGER ZONE = 126-145 chars (1-2 dangling words = ugly, NEVER use this range)
 
 ### Work Experience
 
 **EdPlus** (3 bullet points):
-1. max 118 chars (one line)
-2. max 176 chars (1.5 lines — fills the line cleanly, no dangling words)
-3. max 123 chars (one line)
+1. 100-118 chars (one line)
+2. 160-176 chars (1.5 lines)
+3. 100-123 chars (one line)
 
 **HiMER Lab** (5 bullet points):
-1. max 185 chars (1.5 lines — fills cleanly)
-2. max 172 chars (1.5 lines — fills cleanly)
-3. max 115 chars (one line)
-4. max 119 chars (one line)
-5. max 147 chars (1.5 lines — fills cleanly)
+1. 170-185 chars (1.5 lines)
+2. 160-172 chars (1.5 lines)
+3. 100-115 chars (one line)
+4. 100-119 chars (one line)
+5. 146-155 chars (1.5 lines)
 
 **Parallel Learning** (5 bullet points):
-1. max 164 chars (1.5 lines — fills cleanly)
-2. max 176 chars (1.5 lines — fills cleanly)
-3. max 124 chars (one line)
-4. max 131 chars (one line)
-5. max 122 chars (one line)
+1. 155-164 chars (1.5 lines)
+2. 160-176 chars (1.5 lines)
+3. 100-124 chars (one line)
+4. 100-131 chars (one line)
+5. 100-122 chars (one line)
 
 **Shree Media** (3 bullet points):
-1. max 169 chars (1.5 lines — fills cleanly)
-2. max 153 chars (1.5 lines — fills cleanly)
-3. max 123 chars (one line)
+1. 155-169 chars (1.5 lines)
+2. 146-153 chars (1.5 lines)
+3. 100-123 chars (one line)
 
 **Digipplus** (3 bullet points):
-1. max 123 chars (one line)
-2. max 122 chars (one line)
-3. max 121 chars (one line)
+1. 100-123 chars (one line)
+2. 100-122 chars (one line)
+3. 100-121 chars (one line)
 
 ### Skills (4 lines, 10pt font)
 - **Software Proficiency** – DO NOT change the tools list. Only reorder to prioritize JD-relevant tools first.
@@ -71,15 +76,15 @@ Then enter company name, job title, and paste the job description.
 
 **Next-Gen Vehicle UI/UX** (3 bullet points):
 - Project title: DO NOT change
-1. max 147 chars (1.5 lines — fills cleanly)
-2. max 170 chars (1.5 lines — fills cleanly)
-3. max 146 chars (1.5 lines — fills cleanly)
+1. 146-155 chars (1.5 lines)
+2. 160-170 chars (1.5 lines)
+3. 146-155 chars (1.5 lines)
 
 **Aetherion-Immersive Gaming Website** (3 bullet points):
 - Project title: DO NOT change
-1. max 152 chars (1.5 lines — fills cleanly)
-2. max 186 chars (1.5 lines — fills cleanly)
-3. max 174 chars (1.5 lines — fills cleanly)
+1. 146-155 chars (1.5 lines)
+2. 170-186 chars (1.5 lines)
+3. 160-174 chars (1.5 lines)
 
 ## What It Does
 - Reads your base resume from `resume/Bhairavi Jangale Resume.docx`
