@@ -466,16 +466,12 @@ Output the FULL tailored resume. Every bullet must be EXACTLY the character coun
     const isOneLine = origLen <= 125;
     const isOneAndHalf = origLen >= 146;
 
-    if (isOneLine && tailLen > origLen + 5) {
-      // Too long for one line — would overflow. Revert to original.
+    if (tailLen > origLen + 25) {
+      // Way too long — would definitely overflow. Revert to original.
       tailLines[i] = origLines[i];
       enforced++;
-    } else if (isOneAndHalf && tailLen >= 126 && tailLen <= 145) {
-      // In danger zone — would have dangling words. Revert to original.
-      tailLines[i] = origLines[i];
-      enforced++;
-    } else if (tailLen > origLen + 10) {
-      // Any bullet more than 10 chars longer — risky. Revert.
+    } else if (tailLen < origLen * 0.5) {
+      // Way too short — something went wrong (truncation). Revert.
       tailLines[i] = origLines[i];
       enforced++;
     }
