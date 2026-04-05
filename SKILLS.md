@@ -74,9 +74,6 @@ Then enter company name, job title, and paste the job description.
 
 ### Education
 - DO NOT change. Keep exactly as-is.
-- Education section MUST end on page 1. It should never spill to page 2.
-- Page 1 = Highlights + Work Experience + Skills + Education
-- Page 2 = Projects only
 
 ### Projects
 
@@ -99,7 +96,7 @@ Then enter company name, job title, and paste the job description.
 - Does NOT rewrite or rephrase bullet points — only replaces specific words with JD keywords
 - If the JD has a critical requirement completely missing from the resume, ASK the user before adding
 - Preserves: name, contact, dates, company names, job titles, education, project titles
-- Target: 90-100% keyword match with the job description
+- Target: 92%+ keyword match with the job description
 
 ## Resume Tailoring Rules
 - Swap keywords in ALL bullet points — both one-line and 1.5-line
@@ -107,8 +104,10 @@ Then enter company name, job title, and paste the job description.
 - To maintain length: swap keywords + trim filler words ("and", "the", "that", "also") to compensate
 - Example: "built components" → "built design systems" (swap keyword, trim filler if needed)
 - DO NOT rewrite entire sentences or change the meaning
-- DO NOT remove important content words — only swap keywords and trim/add filler words
-- Target: 89%+ keyword match with job description
+- **NEVER DELETE or REMOVE any existing keywords, skills, or technical terms from the original resume. Every original keyword MUST stay.**
+- Only two allowed operations: (a) ADD a JD keyword naturally into the sentence, or (b) REPLACE a generic/filler word with a JD keyword — NEVER replace an existing skill/tool/method with another.
+- The complete sentence MUST still make grammatical sense and read naturally after changes.
+- Target: 92%+ keyword match with job description
 - Core Competencies line catches any remaining missing keywords
 - If a complete sentence/requirement from the JD is entirely missing (not just a keyword), NOTIFY user and ask permission before adding
 
