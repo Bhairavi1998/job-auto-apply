@@ -366,8 +366,14 @@ async function tailorResume(jobDescription, companyName, jobTitle) {
   const resumeLines = resumeText.split('\n').filter(l => l.trim().length > 0);
   const lineLengths = resumeLines.map((l, i) => `Line ${i + 1} (${l.trim().length} chars): ${l.trim().substring(0, 60)}...`);
 
+  // Load SKILLS.md rules
+  const skillsPath = path.join(__dirname, '..', 'SKILLS.md');
+  let skillsRules = '';
+  try { skillsRules = fs.readFileSync(skillsPath, 'utf8'); } catch (e) { /* no SKILLS.md */ }
+
   console.log(chalk.cyan('  JD has ' + jdKeywords.length + ' key terms, ' + missingKeywords.length + ' missing from resume'));
   console.log(chalk.cyan('  Generating tailored resume with Gemini 2.5 Flash...'));
+  if (skillsRules) console.log(chalk.gray('  Following SKILLS.md formatting rules'));
 
   // Mark each bullet line with its exact character count
   const markedLines = resumeLines.map((l, i) => {
@@ -377,6 +383,11 @@ async function tailorResume(jobDescription, companyName, jobTitle) {
   }).join('\n');
 
   const prompt = `You are an ELITE ATS resume optimizer. TARGET: 89%+ keyword match with the job description.
+
+FORMATTING RULES FROM SKILLS.MD (YOU MUST FOLLOW THESE EXACTLY):
+---
+${skillsRules}
+---
 
 TASK: Swap keywords in ALL bullet points to match the job description. Output the FULL resume text.
 
