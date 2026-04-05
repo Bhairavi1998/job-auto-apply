@@ -386,28 +386,33 @@ async function tailorResume(jobDescription, companyName, jobTitle) {
   console.log(chalk.cyan('  Generating tailored resume with Gemini 2.5 Flash...'));
   if (skillsRules) console.log(chalk.gray('  Following SKILLS.md formatting rules'));
 
-  const prompt = `You are an ATS resume keyword optimizer. You MUST follow the FORMATTING RULES below.
+  const prompt = `You are an ATS resume keyword optimizer. You MUST follow EVERY rule in SKILLS.md below. Violations will be rejected.
 
-FORMATTING RULES (from SKILLS.md — follow these STRICTLY):
----
+═══════════════════════════════════════════════════════════
+SKILLS.MD RULES (MANDATORY — follow these EXACTLY):
+═══════════════════════════════════════════════════════════
 ${skillsRules}
----
+═══════════════════════════════════════════════════════════
 
-TASK: Find bullet points in this resume where you can SWAP or ADD keywords from the job description.
+ACTUAL CHARACTER COUNTS PER LINE (verify your replacements match):
+${lineLengths.join('\n')}
+
+TASK: Find bullet points where you can ADD or SWAP keywords from the job description.
 Return a JSON array of text replacements.
 
 KEYWORDS TO ADD:
 ${missingKeywords.map(k => '- ' + k).join('\n')}
 
-RULES:
-1. Only modify bullet points. NEVER change name, contact, company names, dates, job titles, education, project titles, or Skills lines (Software Proficiency, AI tools, Programming tools).
-2. NEVER DELETE or REMOVE any existing keywords, skills, or technical terms from the original resume. Every original keyword MUST stay.
-3. You may ONLY do two things: (a) ADD a JD keyword naturally into the sentence, or (b) REPLACE a generic/filler word with a JD keyword — but NEVER replace an existing skill/tool/method with another.
+STRICT RULES (violating ANY rule = invalid output):
+1. Only modify bullet points and Core Competencies. NEVER change name, contact, company names, dates, job titles, education, project titles, or Skills lines (Software Proficiency, AI tools, Programming tools).
+2. NEVER DELETE or REMOVE any existing keywords, skills, or technical terms from the original resume. Every original keyword MUST stay in the sentence.
+3. You may ONLY: (a) ADD a JD keyword naturally into the sentence, or (b) REPLACE a generic/filler word with a JD keyword — NEVER replace an existing skill/tool/method with another.
 4. The complete sentence MUST still make grammatical sense and read naturally after your change.
 5. The "old" field must be EXACT text from the resume (character for character).
-6. The "new" field must be the SAME LENGTH or SHORTER than "old". NEVER make it longer.
-7. You may modify the Core Competencies line to add missing keywords.
-8. Return ONLY valid JSON. No markdown, no explanation, no code fences.
+6. The "new" field MUST be the SAME character count or SHORTER than "old". Count the characters. NEVER make it longer.
+7. Each bullet MUST stay at the EXACT character count specified in SKILLS.md above. Pad or trim filler words ("and", "the", "that", "also", "to") to hit the exact count.
+8. DO NOT touch: Software Proficiency, AI tools, Programming tools lines. ONLY Core Competencies can be modified among skills.
+9. Return ONLY valid JSON. No markdown, no explanation, no code fences.
 
 Example:
 [
@@ -447,16 +452,36 @@ Return ONLY the JSON array.`;
 
   console.log(chalk.cyan('  AI suggested ' + replacements.length + ' keyword swaps'));
 
-  // Apply replacements to resume text line by line
+  // Apply replacements with strict validation per SKILLS.md
   let tailored = resumeText;
   let appliedCount = 0;
+  let rejectedCount = 0;
   for (const rep of replacements) {
     if (!rep.old || !rep.new || rep.old === rep.new) continue;
+    // Reject if new text is longer than old (violates SKILLS.md char count rules)
+    if (rep.new.length > rep.old.length) {
+      console.log(chalk.yellow(`  Rejected (too long +${rep.new.length - rep.old.length} chars): "${rep.new.substring(0, 50)}..."`));
+      rejectedCount++;
+      continue;
+    }
+    // Reject if existing skills/tools are removed (check important words from old that vanish in new)
+    const oldWords = rep.old.toLowerCase().split(/\s+/).filter(w => w.length > 3);
+    const newLower = rep.new.toLowerCase();
+    const skillTerms = ['figma', 'sketch', 'adobe', 'jira', 'miro', 'react', 'html', 'css', 'python', 'swift',
+      'usability', 'wireframe', 'prototype', 'accessibility', 'heuristic', 'stakeholder', 'agile', 'scrum',
+      'analytics', 'research', 'design', 'ux', 'ui', 'user', 'interaction', 'visual', 'responsive'];
+    const removedSkill = oldWords.find(w => skillTerms.some(s => w.includes(s)) && !newLower.includes(w));
+    if (removedSkill) {
+      console.log(chalk.yellow(`  Rejected (removes "${removedSkill}"): "${rep.old.substring(0, 50)}..."`));
+      rejectedCount++;
+      continue;
+    }
     if (tailored.includes(rep.old)) {
       tailored = tailored.replace(rep.old, rep.new);
       appliedCount++;
     }
   }
+  if (rejectedCount > 0) console.log(chalk.yellow(`  Rejected ${rejectedCount} swaps that violated SKILLS.md rules`));
   console.log(chalk.cyan('  Applied ' + appliedCount + '/' + replacements.length + ' swaps'));
 
   // ── Enforce line lengths: no line can exceed its original length ───────────
