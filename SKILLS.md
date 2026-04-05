@@ -24,42 +24,47 @@ Then enter company name, job title, and paste the job description.
 ## Resume Formatting Rules
 
 ### Highlights
-- DO NOT CHANGE. Keep exactly as original.
+- Swap keywords, must stay EXACTLY 117 chars
+- Swap keywords, must stay EXACTLY 120 chars
 
 ### Work Experience
 
 **Rules:**
-- One-line bullets (≤125 chars): DO NOT CHANGE. Keep exactly as original.
-- 1.5-line bullets (>125 chars): ADD JD keywords only. Never remove existing words. Only add.
+- Swap keywords in ALL bullets (both one-line and 1.5-line)
+- Each bullet must stay EXACTLY the same character count as original
+- To maintain length: swap keywords + trim/add filler words to compensate
+- One-line bullets must still fit in one line after changes
+- 1.5-line bullets must not exceed original length
 
 **EdPlus** (3 bullet points):
-1. DO NOT CHANGE (one line, 118 chars)
-2. ADD keywords only, never remove existing words (176 chars)
-3. DO NOT CHANGE (one line, 123 chars)
+1. Swap keywords, must stay EXACTLY 118 chars
+2. Swap keywords, must stay EXACTLY 176 chars
+3. Swap keywords, must stay EXACTLY 123 chars
 
 **HiMER Lab** (5 bullet points):
-1. ADD keywords only, never remove existing words (185 chars)
-2. ADD keywords only, never remove existing words (172 chars)
-3. DO NOT CHANGE (one line, 115 chars)
-4. DO NOT CHANGE (one line, 119 chars)
-5. ADD keywords only, never remove existing words (147 chars)
+1. Swap keywords, must stay EXACTLY 185 chars
+2. Swap keywords, must stay EXACTLY 172 chars
+3. Swap keywords, must stay EXACTLY 115 chars
+4. Swap keywords, must stay EXACTLY 119 chars
+5. Swap keywords, must stay EXACTLY 147 chars
 
 **Parallel Learning** (5 bullet points):
-1. ADD keywords only, never remove existing words (164 chars)
-2. ADD keywords only, never remove existing words (176 chars)
-3. DO NOT CHANGE (one line, 124 chars)
-4. DO NOT CHANGE (one line, 131 chars)
-5. DO NOT CHANGE (one line, 122 chars)
+1. Swap keywords, must stay EXACTLY 164 chars
+2. Swap keywords, must stay EXACTLY 176 chars
+3. Swap keywords, must stay EXACTLY 124 chars
+4. Swap keywords, must stay EXACTLY 131 chars
+5. Swap keywords, must stay EXACTLY 122 chars
 
 **Shree Media** (3 bullet points):
-1. ADD keywords only, never remove existing words (169 chars)
-2. ADD keywords only, never remove existing words (153 chars)
-3. DO NOT CHANGE (one line, 123 chars)
+1. Swap keywords, must stay EXACTLY 169 chars
+2. Swap keywords, must stay EXACTLY 153 chars
+3. Swap keywords, must stay EXACTLY 123 chars
 
 **Digipplus** (3 bullet points):
-1. DO NOT CHANGE (one line, 123 chars)
-2. DO NOT CHANGE (one line, 122 chars)
-3. DO NOT CHANGE (one line, 121 chars)
+1. Swap keywords, must stay EXACTLY 123 chars
+2. Swap keywords, must stay EXACTLY 122 chars
+3. Swap keywords, must stay EXACTLY 121 chars
+
 
 ### Skills (4 lines, 10pt font)
 - **Software Proficiency** – DO NOT change the tools list. Only reorder to prioritize JD-relevant tools first.
@@ -74,15 +79,15 @@ Then enter company name, job title, and paste the job description.
 
 **Next-Gen Vehicle UI/UX** (3 bullet points):
 - Project title: DO NOT change
-1. ADD keywords only, never remove existing words (147 chars)
-2. ADD keywords only, never remove existing words (170 chars)
-3. ADD keywords only, never remove existing words (146 chars)
+1. Swap keywords, must stay EXACTLY 147 chars
+2. Swap keywords, must stay EXACTLY 170 chars
+3. Swap keywords, must stay EXACTLY 146 chars
 
 **Aetherion-Immersive Gaming Website** (3 bullet points):
 - Project title: DO NOT change
-1. ADD keywords only, never remove existing words (152 chars)
-2. ADD keywords only, never remove existing words (186 chars)
-3. ADD keywords only, never remove existing words (174 chars)
+1. Swap keywords, must stay EXACTLY 152 chars
+2. Swap keywords, must stay EXACTLY 186 chars
+3. Swap keywords, must stay EXACTLY 174 chars
 
 ## What It Does
 - Reads your base resume from `resume/Bhairavi Jangale Resume.docx`
@@ -94,11 +99,15 @@ Then enter company name, job title, and paste the job description.
 - Target: 90-100% keyword match with the job description
 
 ## Resume Tailoring Rules
-- Keep every bullet point description EXACTLY as-is — only swap individual keywords
-- Example: "built components" → "built design systems" (swap "components" → "design systems")
-- Example: "created prototypes" → "created interactive prototypes" (add JD keyword)
+- Swap keywords in ALL bullet points — both one-line and 1.5-line
+- Each bullet must stay EXACTLY the same character count as original
+- To maintain length: swap keywords + trim filler words ("and", "the", "that", "also") to compensate
+- Example: "built components" → "built design systems" (swap keyword, trim filler if needed)
 - DO NOT rewrite entire sentences or change the meaning
-- If a complete sentence/requirement from the JD is entirely missing from the resume (not just a keyword), NOTIFY the user and ask permission before adding. Do NOT ask about individual missing keywords — just swap those in silently.
+- DO NOT remove important content words — only swap keywords and trim/add filler words
+- Target: 89%+ keyword match with job description
+- Core Competencies line catches any remaining missing keywords
+- If a complete sentence/requirement from the JD is entirely missing (not just a keyword), NOTIFY user and ask permission before adding
 
 ## API Keys (in .env)
 - `GEMINI_API_KEY` - Primary (Gemini 2.5 Flash, ~750 resumes/day free)
