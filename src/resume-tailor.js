@@ -401,12 +401,13 @@ ${missingKeywords.map(k => '- ' + k).join('\n')}
 
 RULES:
 1. Only modify bullet points. NEVER change name, contact, company names, dates, job titles, education, project titles, or Skills lines (Software Proficiency, AI tools, Programming tools).
-2. For each change: keep the EXACT same sentence. Only swap individual words for JD keywords or add a keyword naturally.
-3. The "old" field must be EXACT text from the resume (character for character).
-4. The "new" field must be the SAME LENGTH or SHORTER than "old". NEVER make it longer.
-5. NEVER remove existing important words. Only swap or add.
-6. You may modify the Core Competencies line to add missing keywords.
-7. Return ONLY valid JSON. No markdown, no explanation, no code fences.
+2. NEVER DELETE or REMOVE any existing keywords, skills, or technical terms from the original resume. Every original keyword MUST stay.
+3. You may ONLY do two things: (a) ADD a JD keyword naturally into the sentence, or (b) REPLACE a generic/filler word with a JD keyword — but NEVER replace an existing skill/tool/method with another.
+4. The complete sentence MUST still make grammatical sense and read naturally after your change.
+5. The "old" field must be EXACT text from the resume (character for character).
+6. The "new" field must be the SAME LENGTH or SHORTER than "old". NEVER make it longer.
+7. You may modify the Core Competencies line to add missing keywords.
+8. Return ONLY valid JSON. No markdown, no explanation, no code fences.
 
 Example:
 [
