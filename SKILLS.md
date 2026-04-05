@@ -74,6 +74,9 @@ Then enter company name, job title, and paste the job description.
 
 ### Education
 - DO NOT change. Keep exactly as-is.
+- Education section MUST end on page 1. It should never spill to page 2.
+- Page 1 = Highlights + Work Experience + Skills + Education
+- Page 2 = Projects only
 
 ### Projects
 
