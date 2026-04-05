@@ -668,12 +668,12 @@ Return ONLY valid JSON (no markdown, no explanation):
   console.log(chalk.cyan('  Applying changes to your original resume template...'));
   await createTailoredDocx(resumeText, enforcedTailored, docxPath);
 
-  // Show what changed
-  const finalLines = enforcedTailored.split('\n').filter(l => l.trim());
+  // Show what changed (compare with blank lines preserved so line numbers align)
+  const finalAllLines = enforcedTailored.split('\n');
   const changes = [];
-  for (let i = 0; i < Math.min(origLines.length, finalLines.length); i++) {
-    if (origLines[i].trim() !== finalLines[i].trim()) {
-      changes.push({ line: i + 1, before: origLines[i].trim(), after: finalLines[i].trim() });
+  for (let i = 0; i < Math.min(origLines.length, finalAllLines.length); i++) {
+    if (origLines[i].trim() !== finalAllLines[i].trim() && origLines[i].trim().length > 0) {
+      changes.push({ line: i + 1, before: origLines[i].trim(), after: finalAllLines[i].trim() });
     }
   }
 
