@@ -369,57 +369,49 @@ async function tailorResume(jobDescription, companyName, jobTitle) {
   console.log(chalk.cyan('  JD has ' + jdKeywords.length + ' key terms, ' + missingKeywords.length + ' missing from resume'));
   console.log(chalk.cyan('  Generating tailored resume with Gemini 2.5 Flash...'));
 
-  // Identify which lines are one-line (≤125 chars) vs 1.5-line (>125 chars)
-  const oneLineIndices = new Set();
-  const multiLineIndices = new Set();
-  resumeLines.forEach((l, i) => {
-    const len = l.trim().length;
-    if (len > 40 && len <= 125) oneLineIndices.add(i);
-    else if (len > 125) multiLineIndices.add(i);
-  });
-
-  // Build the prompt with ONE-LINE bullets marked as DO NOT CHANGE
+  // Mark each bullet line with its exact character count
   const markedLines = resumeLines.map((l, i) => {
     const len = l.trim().length;
-    if (oneLineIndices.has(i)) return '[DO NOT CHANGE - keep this line exactly as-is] ' + l.trim();
-    if (multiLineIndices.has(i)) return '[ADD JD keywords to this line - keep all existing words, only add - ' + len + ' chars] ' + l.trim();
+    if (len > 40) return '[EXACTLY ' + len + ' chars] ' + l.trim();
     return l.trim();
   }).join('\n');
 
-  const prompt = `You are an ATS resume keyword optimizer.
+  const prompt = `You are an ELITE ATS resume optimizer. TARGET: 89%+ keyword match with the job description.
 
-TASK: Add job description keywords to this resume. Output the FULL resume text.
+TASK: Swap keywords in ALL bullet points to match the job description. Output the FULL resume text.
 
-MISSING KEYWORDS TO ADD:
+MISSING KEYWORDS THAT MUST APPEAR IN THE OUTPUT:
 ${missingKeywords.map(k => '- ' + k).join('\n')}
 
-STRICT RULES:
+CRITICAL RULES:
 
-1. Lines marked [DO NOT CHANGE] — output them EXACTLY as they are. Character for character. No changes at all.
+1. SWAP keywords in EVERY bullet point — both short (one-line) and long (1.5-line) bullets.
+   Example: "built components" → "built design systems" (swap "components" for "design systems")
+   Example: "created prototypes" → "created interactive prototypes" (add adjective from JD)
+   Example: "user testing" → "usability testing" (swap to match JD's exact phrasing)
 
-2. Lines marked [ADD JD keywords] — keep EVERY existing word. Only ADD JD keywords by inserting them naturally.
-   Example original: "Built UI components library and high-fidelity prototypes in Figma for web and mobile applications"
-   Example tailored: "Built UI components library and high-fidelity prototypes in Figma for web and mobile applications, ensuring design system compliance"
-   (Added "design system" — did NOT remove any original words)
+2. NEVER change the LENGTH of any bullet. Each line has [EXACTLY N chars] marked — your output for that line MUST be exactly that many characters. Not 1 more, not 1 less. Count carefully.
 
-3. NEVER remove, replace, or rephrase any existing words from any bullet point.
+3. To keep exact length when swapping keywords: if the new keyword is longer, remove filler words (like "and", "the", "that", "also", "various") to compensate. If shorter, add a relevant word.
 
-4. Highlights: DO NOT CHANGE. Keep exactly as original.
+4. NEVER remove important content words — only swap keywords and trim/add filler words to maintain exact character count.
 
-5. Skills — Software Proficiency, AI tools, Programming tools: DO NOT CHANGE.
-   Core Competencies: ONLY line where you can add missing JD keywords.
+5. DO NOT CHANGE these lines (output them character-for-character identical):
+   - Name, contact info, phone, email, LinkedIn, portfolio URL
+   - Company names, dates, job titles (EdPlus, HiMER Lab, etc.)
+   - Education entries (all 3 lines)
+   - Project titles (Next-Gen Vehicle, Aetherion)
+   - Skills: Software Proficiency, AI tools, Programming tools lines
 
-6. Education: DO NOT CHANGE.
+6. Core Competencies in SKILLS — this is where you ADD any remaining missing keywords that don't fit in bullets.
 
-7. Project titles: DO NOT CHANGE.
+7. Every keyword from the MISSING list MUST appear at least once in the output.
 
-8. Name, contact, company names, dates, job titles: DO NOT CHANGE.
+8. Output ONLY the resume text. No markdown, no ## headers, no explanations, no [EXACTLY N chars] markers.
 
-9. Output ONLY the resume text. No markdown, no headers, no explanations.
+9. Keep the EXACT same number of lines as the original.
 
-10. Keep the EXACT same number of lines as the original.
-
-CURRENT RESUME:
+CURRENT RESUME (each bullet shows its required character count):
 ---
 ${markedLines}
 ---
@@ -429,7 +421,7 @@ JOB DESCRIPTION:
 ${jobDescription}
 ---
 
-Output the FULL resume now. Lines marked DO NOT CHANGE must be identical to original.`;
+Output the FULL tailored resume. Every bullet must be EXACTLY the character count shown. Count carefully.`;
 
   const tailored = await callLLM(prompt);
   if (!tailored) { console.log(chalk.red('  Failed to generate')); return null; }
