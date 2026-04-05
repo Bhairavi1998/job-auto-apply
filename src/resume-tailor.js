@@ -283,27 +283,65 @@ async function tailorResume(jobDescription, companyName, jobTitle) {
   const resumeText = await getResumeText();
 
   const jdLower = jobDescription.toLowerCase();
-  const masterKeywords = [
-    'end-to-end design','end-to-end','product designer','product design','customer experiences',
-    'consumer products','visual design','interaction design','interaction quality',
-    'figma','design systems','component-based','interactive prototypes','high-fidelity',
-    'production-ready specs','design documentation','cross-functional','cross-functional collaboration',
-    'experimentation','a/b testing','data-driven','data-driven decision-making','data-driven insights',
-    'user-centered','user-centered design','usability','usability testing',
-    'e-commerce','marketplace','multi-stakeholder','motion design','motion graphics','animation',
-    'wireframes','wireframing','prototyping','rapid prototyping',
-    'user research','qualitative','quantitative','insights','storytelling',
-    'agile','iterative','iterative design','accessibility','wcag','responsive design',
-    'problem solving','craft','design quality','design craft',
-    'collaboration','collaborative','communication skills','portfolio',
-    'enterprise','partner','stakeholder','checkout','browse','search','cart','discovery',
-    'user flows','task flows','journey mapping','design thinking','information architecture',
-    'personas','heuristic evaluation','competitive audit','scope','trade-offs',
-    'technical feasibility','business objectives','fast-paced','ship','launch',
-    'define problems','explore solutions','design critique','presentations','present'
-  ];
-  const jdKeywords = masterKeywords.filter(k => jdLower.includes(k));
   const resumeLower = resumeText.toLowerCase();
+
+  // ── Extract keywords DIRECTLY from this specific JD ──────────────────────
+  // Step 1: Extract multi-word phrases (2-4 words) that appear in the JD
+  const jdSentences = jdLower.replace(/[•\-–—]/g, ' ').split(/[.;!\n]+/).filter(s => s.trim().length > 10);
+  const extractedPhrases = new Set();
+
+  // Common UX/design/tech phrase patterns to look for in ANY JD
+  const phrasePatterns = [
+    // Tools & software
+    /\b(figma|sketch|adobe xd|jira|miro|invision|zeplin|framer|after effects|blender|unreal engine|unity)\b/gi,
+    // Design skills
+    /\b(ux design(?:er)?|ui design(?:er)?|product design(?:er)?|interaction design(?:er)?|visual design(?:er)?|motion design)\b/gi,
+    /\b(user[- ]centered design|design thinking|information architecture|design systems?|style guides?)\b/gi,
+    /\b(wireframes?|wireframing|prototyp(?:es?|ing)|rapid prototyping|high[- ]fidelity|mockups?|user flows?)\b/gi,
+    /\b(usability testing|a\/b testing|user research|heuristic evaluation|design critiques?)\b/gi,
+    /\b(responsive design|accessibility|wcag|inclusive design)\b/gi,
+    // Methodologies
+    /\b(agile|scrum|iterative|design sprints?|cross[- ]functional|end[- ]to[- ]end)\b/gi,
+    /\b(data[- ]driven|qualitative|quantitative|analytics|experimentation)\b/gi,
+    // Soft skills
+    /\b(collaborat(?:e|ion|ive)|communicat(?:e|ion)|present(?:ation)?s?|stakeholder|mentor(?:ship|ing)?)\b/gi,
+    /\b(problem[- ]solving|attention to detail|leadership|strategic thinking)\b/gi,
+    // Industry & business
+    /\b(e[- ]?commerce|marketplace|customer (?:experience|journey)|conversion|brand|enterprise)\b/gi,
+    /\b(product lifecycle|shipped? (?:features?|products?)|deploy(?:ment)?|launch)\b/gi,
+    /\b(portfolio|craft|design quality|scalable)\b/gi,
+    // Tech terms
+    /\b(html|css|react|swift|python|javascript|api|ai|machine learning|copilot|llm)\b/gi,
+    /\b(low[- ]code|no[- ]code|saas|b2b|b2c|fintech|healthtech|edtech)\b/gi,
+    // Specific compound phrases
+    /\b(interaction models?|technical constraints?|business (?:goals|objectives)|trade[- ]offs)\b/gi,
+    /\b(design documentation|production[- ]ready|component[- ]based|content hierarchy)\b/gi,
+    /\b(user[- ]centered experiences?|shipped features?|product (?:lifecycle|strategy))\b/gi
+  ];
+
+  for (const pattern of phrasePatterns) {
+    let m;
+    while ((m = pattern.exec(jdLower)) !== null) {
+      extractedPhrases.add(m[0].toLowerCase().trim());
+    }
+  }
+
+  // Step 2: Also extract important 2-3 word noun phrases from JD sentences
+  for (const sent of jdSentences) {
+    const words = sent.trim().split(/\s+/).filter(w => w.length > 2);
+    for (let i = 0; i < words.length - 1; i++) {
+      const bigram = words[i] + ' ' + words[i + 1];
+      // Only keep bigrams that look like skill/tool/method phrases
+      if (/design|user|data|cross|product|interaction|visual|motion|system|research|testing|driven|centered|fidelity|prototype|wireframe|agile|iterative|collaborat|stakeholder|accessib|responsive/.test(bigram)) {
+        extractedPhrases.add(bigram.toLowerCase());
+      }
+    }
+  }
+
+  // Add the job title itself
+  if (jobTitle) extractedPhrases.add(jobTitle.toLowerCase());
+
+  const jdKeywords = [...extractedPhrases].filter(k => k.length > 2);
   const missingKeywords = jdKeywords.filter(k => !resumeLower.includes(k));
 
   // Build per-line character counts for the prompt
