@@ -587,22 +587,55 @@ Output the full tailored resume now. Clean text only, no annotations.`;
   const enforcedTailored = tailLines.join('\n');
   const tailoredLower = enforcedTailored.toLowerCase();
 
-  const matched = jdKeywords.filter(k => atsMatch(k, tailoredLower));
-  const matchPct = Math.round((matched.length / jdKeywords.length) * 100);
-  const stillMissing = jdKeywords.filter(k => !atsMatch(k, tailoredLower));
-
-  console.log(chalk.green('  ATS Score: ' + matchPct + '% (' + matched.length + '/' + jdKeywords.length + ' keywords)'));
-  if (stillMissing.length > 0) {
-    console.log(chalk.gray('  Still missing: ' + stillMissing.join(', ')));
-  }
-
-  // Output only DOCX — using original template with text replaced
+  // Output DOCX first, then score with AI
   if (!fs.existsSync(OUTPUT_DIR)) fs.mkdirSync(OUTPUT_DIR, { recursive: true });
   const safeName = (companyName || 'Company').replace(/[^a-zA-Z0-9]/g, '_') + '_' + (jobTitle || 'Role').replace(/[^a-zA-Z0-9]/g, '_');
   const docxPath = path.join(OUTPUT_DIR, safeName + '_Resume.docx');
 
   console.log(chalk.cyan('  Applying changes to your original resume template...'));
   await createTailoredDocx(resumeText, enforcedTailored, docxPath);
+
+  // ── ATS Score: use Gemini to score (same as checking on Claude) ────────────
+  console.log(chalk.cyan('  Scoring resume with AI (like a real ATS)...'));
+  let matchPct = 0;
+  let stillMissing = [];
+  let atsVerdict = '';
+  try {
+    const scorePrompt = `You are an ATS (Applicant Tracking System) scanner. Score this resume against the job description.
+
+Check every keyword, skill, tool, methodology, and requirement from the JD. For each, check if it appears in the resume (exact match or close synonym).
+
+RESUME:
+---
+${enforcedTailored}
+---
+
+JOB DESCRIPTION:
+---
+${jobDescription}
+---
+
+Return ONLY valid JSON (no markdown, no explanation):
+{
+  "score": 85,
+  "matched": ["keyword1", "keyword2"],
+  "missing": ["keyword3", "keyword4"],
+  "verdict": "one line summary"
+}`;
+
+    const scoreResponse = await callLLM(scorePrompt);
+    let cleaned = scoreResponse.trim();
+    if (cleaned.startsWith('\`\`\`')) cleaned = cleaned.replace(/^\`\`\`[a-z]*\n?/, '').replace(/\n?\`\`\`$/, '');
+    const scoreData = JSON.parse(cleaned);
+    matchPct = scoreData.score || 0;
+    stillMissing = scoreData.missing || [];
+    atsVerdict = scoreData.verdict || '';
+  } catch (e) {
+    // Fallback to simple matching if AI scoring fails
+    const matched = jdKeywords.filter(k => atsMatch(k, tailoredLower));
+    matchPct = Math.round((matched.length / jdKeywords.length) * 100);
+    stillMissing = jdKeywords.filter(k => !atsMatch(k, tailoredLower));
+  }
   // Show what changed
   const finalLines = enforcedTailored.split('\n').filter(l => l.trim());
   const changes = [];
@@ -617,7 +650,8 @@ Output the full tailored resume now. Clean text only, no annotations.`;
   console.log(chalk.bold.green('  ══════════════════════════════════════════'));
   console.log(chalk.white('  Company:    ' + companyName));
   console.log(chalk.white('  Job Title:  ' + jobTitle));
-  console.log(chalk.white('  ATS Score:  ' + matchPct + '% (' + matched.length + '/' + jdKeywords.length + ' keywords)'));
+  console.log(chalk.white('  ATS Score:  ' + matchPct + '%'));
+  if (atsVerdict) console.log(chalk.white('  Verdict:    ' + atsVerdict));
   console.log(chalk.white('  Output:     ' + docxPath));
   if (stillMissing.length > 0) {
     console.log(chalk.gray('  Missing:    ' + stillMissing.join(', ')));
