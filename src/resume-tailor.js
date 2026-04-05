@@ -336,7 +336,15 @@ async function tailorResume(jobDescription, companyName, jobTitle) {
     // Specific compound phrases
     /\b(interaction models?|technical constraints?|business (?:goals|objectives)|trade[- ]offs)\b/gi,
     /\b(design documentation|production[- ]ready|component[- ]based|content hierarchy)\b/gi,
-    /\b(user[- ]centered experiences?|shipped features?|product (?:lifecycle|strategy))\b/gi
+    /\b(user[- ]centered experiences?|shipped features?|product (?:lifecycle|strategy))\b/gi,
+    // Additional patterns for broader coverage
+    /\b(human[- ]centered|human[- ]computer interaction)\b/gi,
+    /\b(iterate|iterating|research insights?|visual specs?|design outputs?)\b/gi,
+    /\b(design process|design principles?|design patterns?|design standards?)\b/gi,
+    /\b(user[- ]centered|service design|conceptual design|systems thinking)\b/gi,
+    /\b(product (?:manager|feedback|areas?|features?))\b/gi,
+    /\b(polished|cohesive|intuitive|ambiguous)\b/gi,
+    /\b(advocate|refine|translate|explore)\b/gi
   ];
 
   for (const pattern of phrasePatterns) {
@@ -557,7 +565,7 @@ async function main() {
       let emptyCount = 0;
       jobDescription = await new Promise(resolve => {
         rl.on('line', line => {
-          if (!line.trim()) { emptyCount++; if (emptyCount >= 2) { rl.close(); resolve(lines.join('\n')); return; } }
+          if (!line.trim()) { emptyCount++; if (emptyCount >= 3) { rl.close(); resolve(lines.join('\n')); return; } }
           else emptyCount = 0;
           lines.push(line);
         });
