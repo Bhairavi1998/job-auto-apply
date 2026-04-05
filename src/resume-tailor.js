@@ -386,56 +386,27 @@ async function tailorResume(jobDescription, companyName, jobTitle) {
   console.log(chalk.cyan('  Generating tailored resume with Gemini 2.5 Flash...'));
   if (skillsRules) console.log(chalk.gray('  Following SKILLS.md formatting rules'));
 
-  // Mark each bullet line with its exact character count
-  const markedLines = resumeLines.map((l, i) => {
-    const len = l.trim().length;
-    if (len > 40) return '[EXACTLY ' + len + ' chars] ' + l.trim();
-    return l.trim();
-  }).join('\n');
+  const prompt = `You are an ELITE ATS resume optimizer. Your goal: 90%+ ATS keyword match.
 
-  const prompt = `You are an ELITE ATS resume optimizer. TARGET: 89%+ keyword match with the job description.
+TASK: Swap keywords in this resume to match the job description. Output ONLY the clean resume text.
 
-FORMATTING RULES FROM SKILLS.MD (YOU MUST FOLLOW THESE EXACTLY):
----
-${skillsRules}
----
-
-TASK: Swap keywords in ALL bullet points to match the job description. Output the FULL resume text.
-
-MISSING KEYWORDS THAT MUST APPEAR IN THE OUTPUT:
+KEYWORDS TO ADD (must ALL appear in your output):
 ${missingKeywords.map(k => '- ' + k).join('\n')}
 
-CRITICAL RULES:
+RULES:
+1. SWAP keywords in bullet points to include JD terms. Keep same sentence structure.
+2. Keep each bullet approximately the same length as original. Do not make bullets significantly longer or shorter.
+3. NEVER remove important keywords that are ALREADY in the resume. Only ADD or SWAP.
+4. DO NOT CHANGE: name, contact, company names, dates, job titles, education, project titles.
+5. DO NOT CHANGE: Software Proficiency, AI tools, Programming tools lines in Skills.
+6. Core Competencies line: ADD any missing JD keywords here that don't fit in bullets.
+7. IMPORTANT: Output CLEAN resume text only. No annotations, no character counts, no brackets, no markdown, no explanations.
+8. Keep the EXACT same number of lines as the original.
+9. Every keyword from the list above MUST appear at least once.
 
-1. SWAP keywords in EVERY bullet point — both short (one-line) and long (1.5-line) bullets.
-   Example: "built components" → "built design systems" (swap "components" for "design systems")
-   Example: "created prototypes" → "created interactive prototypes" (add adjective from JD)
-   Example: "user testing" → "usability testing" (swap to match JD's exact phrasing)
-
-2. NEVER change the LENGTH of any bullet. Each line has [EXACTLY N chars] marked — your output for that line MUST be exactly that many characters. Not 1 more, not 1 less. Count carefully.
-
-3. To keep exact length when swapping keywords: if the new keyword is longer, remove filler words (like "and", "the", "that", "also", "various") to compensate. If shorter, add a relevant word.
-
-4. NEVER remove important content words — only swap keywords and trim/add filler words to maintain exact character count.
-
-5. DO NOT CHANGE these lines (output them character-for-character identical):
-   - Name, contact info, phone, email, LinkedIn, portfolio URL
-   - Company names, dates, job titles (EdPlus, HiMER Lab, etc.)
-   - Education entries (all 3 lines)
-   - Project titles (Next-Gen Vehicle, Aetherion)
-   - Skills: Software Proficiency, AI tools, Programming tools lines
-
-6. Core Competencies in SKILLS — this is where you ADD any remaining missing keywords that don't fit in bullets.
-
-7. Every keyword from the MISSING list MUST appear at least once in the output.
-
-8. Output ONLY the resume text. No markdown, no ## headers, no explanations, no [EXACTLY N chars] markers.
-
-9. Keep the EXACT same number of lines as the original.
-
-CURRENT RESUME (each bullet shows its required character count):
+RESUME:
 ---
-${markedLines}
+${resumeLines.join('\n')}
 ---
 
 JOB DESCRIPTION:
@@ -443,10 +414,16 @@ JOB DESCRIPTION:
 ${jobDescription}
 ---
 
-Output the FULL tailored resume. Every bullet must be EXACTLY the character count shown. Count carefully.`;
+Output the full tailored resume now. Clean text only, no annotations.`;
 
-  const tailored = await callLLM(prompt);
+  let tailored = await callLLM(prompt);
   if (!tailored) { console.log(chalk.red('  Failed to generate')); return null; }
+
+  // Strip any annotation markers Gemini might include
+  tailored = tailored.replace(/\[EXACTLY \d+ chars\]\s*/g, '');
+  tailored = tailored.replace(/\[\d+ chars\]\s*/g, '');
+  tailored = tailored.replace(/^---$/gm, '');
+  tailored = tailored.replace(/^```.*$/gm, '');
 
   // ── Post-process: enforce character limits per line ────────────────────────
   // If a tailored line is too long (would overflow) or in the danger zone (126-145),
