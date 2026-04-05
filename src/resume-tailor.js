@@ -513,13 +513,76 @@ Output the FULL tailored resume. Every bullet must be EXACTLY the character coun
   }
 
   const enforcedTailored = tailLines.join('\n');
-
   const tailoredLower = enforcedTailored.toLowerCase();
-  const matched = jdKeywords.filter(k => tailoredLower.includes(k));
-  const matchPct = Math.round((matched.length / jdKeywords.length) * 100);
-  const stillMissing = jdKeywords.filter(k => !tailoredLower.includes(k));
 
-  console.log(chalk.green('  Match: ' + matchPct + '% (' + matched.length + '/' + jdKeywords.length + ' keywords)'));
+  // ── ATS-realistic scoring ──────────────────────────────────────────────────
+  // Match like a real ATS: word roots, synonyms, partial matches
+  const synonyms = {
+    'prototyping': ['prototype', 'prototypes', 'prototyped'],
+    'prototype': ['prototyping', 'prototypes', 'prototyped'],
+    'prototypes': ['prototyping', 'prototype', 'prototyped'],
+    'wireframing': ['wireframes', 'wireframe'],
+    'wireframes': ['wireframing', 'wireframe'],
+    'collaborate': ['collaboration', 'collaborative', 'collaborating'],
+    'collaboration': ['collaborate', 'collaborative', 'collaborating'],
+    'collaborative': ['collaborate', 'collaboration', 'collaborating'],
+    'communicate': ['communication', 'communicating'],
+    'communication': ['communicate', 'communicating'],
+    'iterate': ['iterative', 'iterating', 'iteration'],
+    'iterative': ['iterate', 'iterating', 'iteration'],
+    'user-centered': ['user centered', 'human-centered', 'human centered', 'user-centred'],
+    'human-centered': ['human centered', 'user-centered', 'user centered'],
+    'product designer': ['product design'],
+    'product design': ['product designer'],
+    'interaction design': ['interaction designer'],
+    'visual design': ['visual designer', 'visual storytelling'],
+    'usability testing': ['usability test', 'user testing'],
+    'user research': ['user researcher', 'ux research'],
+    'design systems': ['design system', 'component library'],
+    'deploy': ['deployment', 'deployed', 'deploying', 'launch', 'launched', 'ship', 'shipped'],
+    'launch': ['launched', 'ship', 'shipped', 'deploy', 'deployed'],
+    'ship': ['shipped', 'shipping', 'launch', 'launched', 'deploy'],
+    'shipped features': ['shipped products', 'shipping products', 'launched features'],
+    'advocate': ['advocating', 'advocacy'],
+    'refine': ['refined', 'refining', 'refinement'],
+    'explore': ['exploring', 'exploration', 'explored'],
+    'translate': ['translating', 'translated', 'translation'],
+    'polished': ['polish', 'high-fidelity', 'high fidelity'],
+    'design process': ['design workflow', 'design methodology'],
+    'design principles': ['design standards', 'design guidelines'],
+    'research insights': ['research findings', 'user insights', 'insights'],
+    'cross-functional': ['cross functional', 'multidisciplinary'],
+    'end-to-end': ['end to end', 'full lifecycle', 'entire lifecycle'],
+    'product lifecycle': ['product life cycle', 'entire product lifecycle', 'full lifecycle'],
+    'design outputs': ['design deliverables', 'design artifacts'],
+    'visual specs': ['visual specifications', 'design specs', 'specs'],
+    'cohesive': ['consistent', 'unified', 'coherent'],
+    'ambiguous': ['complex', 'undefined', 'uncertain'],
+    'intuitive': ['user-friendly', 'easy-to-use', 'seamless'],
+    'human-computer interaction': ['hci', 'human computer interaction'],
+    'stakeholder': ['stakeholders'],
+    'accessibility': ['accessible', 'wcag', 'inclusive'],
+  };
+
+  function atsMatch(keyword, text) {
+    // Direct match
+    if (text.includes(keyword)) return true;
+    // Check synonyms
+    const syns = synonyms[keyword] || [];
+    for (const syn of syns) {
+      if (text.includes(syn)) return true;
+    }
+    // Check word root (stem matching) — remove common suffixes
+    const stem = keyword.replace(/(ing|tion|ment|ive|ity|able|ful|ness|er|ed|es|s)$/, '');
+    if (stem.length > 3 && text.includes(stem)) return true;
+    return false;
+  }
+
+  const matched = jdKeywords.filter(k => atsMatch(k, tailoredLower));
+  const matchPct = Math.round((matched.length / jdKeywords.length) * 100);
+  const stillMissing = jdKeywords.filter(k => !atsMatch(k, tailoredLower));
+
+  console.log(chalk.green('  ATS Score: ' + matchPct + '% (' + matched.length + '/' + jdKeywords.length + ' keywords)'));
   if (stillMissing.length > 0) {
     console.log(chalk.gray('  Still missing: ' + stillMissing.join(', ')));
   }
@@ -545,7 +608,7 @@ Output the FULL tailored resume. Every bullet must be EXACTLY the character coun
   console.log(chalk.bold.green('  ══════════════════════════════════════════'));
   console.log(chalk.white('  Company:    ' + companyName));
   console.log(chalk.white('  Job Title:  ' + jobTitle));
-  console.log(chalk.white('  Match:      ' + matchPct + '% (' + matched.length + '/' + jdKeywords.length + ' keywords)'));
+  console.log(chalk.white('  ATS Score:  ' + matchPct + '% (' + matched.length + '/' + jdKeywords.length + ' keywords)'));
   console.log(chalk.white('  Output:     ' + docxPath));
   if (stillMissing.length > 0) {
     console.log(chalk.gray('  Missing:    ' + stillMissing.join(', ')));
