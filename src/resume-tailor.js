@@ -313,60 +313,59 @@ async function tailorResume(jobDescription, companyName, jobTitle) {
   console.log(chalk.cyan('  JD has ' + jdKeywords.length + ' key terms, ' + missingKeywords.length + ' missing from resume'));
   console.log(chalk.cyan('  Generating tailored resume with Gemini 2.5 Flash...'));
 
-  const prompt = `You are an ELITE ATS resume optimizer. TARGET: 90-95% keyword match.
+  // Identify which lines are one-line (≤125 chars) vs 1.5-line (>125 chars)
+  const oneLineIndices = new Set();
+  const multiLineIndices = new Set();
+  resumeLines.forEach((l, i) => {
+    const len = l.trim().length;
+    if (len > 40 && len <= 125) oneLineIndices.add(i);
+    else if (len > 125) multiLineIndices.add(i);
+  });
 
-TASK: Rewrite this resume to match the job description. Output the FULL resume text.
+  // Build the prompt with ONE-LINE bullets marked as DO NOT CHANGE
+  const markedLines = resumeLines.map((l, i) => {
+    const len = l.trim().length;
+    if (oneLineIndices.has(i)) return '[DO NOT CHANGE - keep this line exactly as-is] ' + l.trim();
+    if (multiLineIndices.has(i)) return '[ADD JD keywords to this line - keep all existing words, only add - ' + len + ' chars] ' + l.trim();
+    return l.trim();
+  }).join('\n');
 
-MISSING KEYWORDS THAT MUST ALL APPEAR IN OUTPUT:
+  const prompt = `You are an ATS resume keyword optimizer.
+
+TASK: Add job description keywords to this resume. Output the FULL resume text.
+
+MISSING KEYWORDS TO ADD:
 ${missingKeywords.map(k => '- ' + k).join('\n')}
 
-STRICT CHARACTER RULES — every bullet must look visually clean:
-- ONE LINE bullet = 100-125 chars (fills one line, no overflow)
-- 1.5 LINE bullet = 146-185 chars (fills line 1 fully + fills half of line 2 cleanly)
-- DANGER ZONE = 126-145 chars (line 1 full + 1-2 dangling words on line 2 = UGLY, NEVER do this)
+STRICT RULES:
 
-EXACT RANGES PER BULLET:
+1. Lines marked [DO NOT CHANGE] — output them EXACTLY as they are. Character for character. No changes at all.
 
-HIGHLIGHTS:
-- Point 1: 100-117 chars (one line)
-- Point 2: 100-120 chars (one line)
+2. Lines marked [ADD JD keywords] — keep EVERY existing word. Only ADD JD keywords by inserting them naturally.
+   Example original: "Built UI components library and high-fidelity prototypes in Figma for web and mobile applications"
+   Example tailored: "Built UI components library and high-fidelity prototypes in Figma for web and mobile applications, ensuring design system compliance"
+   (Added "design system" — did NOT remove any original words)
 
-WORK EXPERIENCE:
-EdPlus: 1. 100-118 chars | 2. 160-176 chars | 3. 100-123 chars
-HiMER Lab: 1. 170-185 chars | 2. 160-172 chars | 3. 100-115 chars | 4. 100-119 chars | 5. 146-155 chars
-Parallel Learning: 1. 155-164 chars | 2. 160-176 chars | 3. 100-124 chars | 4. 100-131 chars | 5. 100-122 chars
-Shree Media: 1. 155-169 chars | 2. 146-153 chars | 3. 100-123 chars
-Digipplus: 1. 100-123 chars | 2. 100-122 chars | 3. 100-121 chars
+3. NEVER remove, replace, or rephrase any existing words from any bullet point.
 
-SKILLS:
-- Software Proficiency: DO NOT change tools. Only reorder to put JD-relevant tools first.
-- AI tools: DO NOT change. Keep exactly as-is.
-- Programming tools: DO NOT change. Keep exactly as-is.
-- Core Competencies: ONLY line that can be modified. Add missing JD keywords here. 150-188 chars.
+4. Highlights: DO NOT CHANGE. Keep exactly as original.
 
-EDUCATION: DO NOT change. Keep exactly as-is.
+5. Skills — Software Proficiency, AI tools, Programming tools: DO NOT CHANGE.
+   Core Competencies: ONLY line where you can add missing JD keywords.
 
-PROJECTS:
-Next-Gen Vehicle UI/UX: 1. 146-155 chars | 2. 160-170 chars | 3. 146-155 chars
-Aetherion Gaming Website: 1. 146-155 chars | 2. 170-186 chars | 3. 160-174 chars
-Project titles: DO NOT change.
+6. Education: DO NOT CHANGE.
 
-CONTENT RULES:
-1. Output the COMPLETE resume - every section, every bullet
-2. Keep EXACT same structure: Name, Contact, HIGHLIGHTS, WORK EXPERIENCE, SKILLS, EDUCATION, PROJECTS
-3. DO NOT change: Name, contact info, company names, dates, job titles, education, project titles
-4. REWRITE bullet points to include JD keywords - match the line lengths above
-5. "one line" = ~100-130 characters. "1.5 lines" = ~150-185 characters. Match the original [charCount].
-6. SWAP words for JD keywords - do not shorten or lengthen sentences
-7. DO NOT fabricate experience - REPHRASE using JD exact terminology
-8. Every keyword from the MISSING list MUST appear at least once
-9. Use the JD EXACT phrases, not synonyms
-10. Output ONLY the resume text. No markdown, no ## headers, no explanations.
-11. Keep the EXACT same number of lines/bullets as the original resume.
+7. Project titles: DO NOT CHANGE.
 
-CURRENT RESUME (number in brackets = target character count for that line):
+8. Name, contact, company names, dates, job titles: DO NOT CHANGE.
+
+9. Output ONLY the resume text. No markdown, no headers, no explanations.
+
+10. Keep the EXACT same number of lines as the original.
+
+CURRENT RESUME:
 ---
-${resumeLines.map(l => '[' + l.trim().length + '] ' + l.trim()).join('\n')}
+${markedLines}
 ---
 
 JOB DESCRIPTION:
@@ -374,7 +373,7 @@ JOB DESCRIPTION:
 ${jobDescription}
 ---
 
-Output the FULL tailored resume now. Plain text only. Same line count and order as original.`;
+Output the FULL resume now. Lines marked DO NOT CHANGE must be identical to original.`;
 
   const tailored = await callLLM(prompt);
   if (!tailored) { console.log(chalk.red('  Failed to generate')); return null; }
