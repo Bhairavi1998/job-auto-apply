@@ -491,6 +491,27 @@ Output the FULL tailored resume. Every bullet must be EXACTLY the character coun
     console.log(chalk.yellow('  Reverted ' + enforced + ' bullet(s) that would break formatting'));
   }
 
+  // Force missing keywords into Core Competencies line as a safety net
+  let tempTailored = tailLines.join('\n');
+  let tempLower = tempTailored.toLowerCase();
+  const firstPassMissing = jdKeywords.filter(k => !tempLower.includes(k));
+
+  if (firstPassMissing.length > 0) {
+    // Find Core Competencies line index
+    const ccIndex = tailLines.findIndex(l => l.includes('Core Competencies'));
+    if (ccIndex >= 0) {
+      const ccLine = tailLines[ccIndex].trim();
+      // Add missing keywords that are short enough to be skills (not phrases >30 chars)
+      const toAdd = firstPassMissing.filter(k => k.length <= 25 && !ccLine.toLowerCase().includes(k));
+      if (toAdd.length > 0) {
+        // Capitalize first letter of each keyword
+        const formatted = toAdd.map(k => k.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '));
+        tailLines[ccIndex] = ccLine + ', ' + formatted.join(', ');
+        console.log(chalk.cyan('  Added ' + toAdd.length + ' missing keywords to Core Competencies'));
+      }
+    }
+  }
+
   const enforcedTailored = tailLines.join('\n');
 
   const tailoredLower = enforcedTailored.toLowerCase();
