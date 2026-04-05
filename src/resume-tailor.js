@@ -453,8 +453,32 @@ Return ONLY the JSON array.`;
   }
   console.log(chalk.cyan('  Applied ' + appliedCount + '/' + replacements.length + ' swaps'));
 
-  const origLines = resumeText.split('\n').filter(l => l.trim());
-  const tailLines = tailored.split('\n').filter(l => l.trim());
+  // ── Enforce line lengths: no line can exceed its original length ───────────
+  const origLines = resumeText.split('\n');
+  let tailLines = tailored.split('\n');
+  let trimmed = 0;
+
+  for (let i = 0; i < Math.min(origLines.length, tailLines.length); i++) {
+    const origLen = origLines[i].trim().length;
+    const tailLen = tailLines[i].trim().length;
+
+    // Only check bullet lines (>40 chars)
+    if (origLen < 40) continue;
+
+    // If tailored line is longer than original, trim it
+    if (tailLen > origLen) {
+      let cut = tailLines[i].trim().substring(0, origLen);
+      const lastSpace = cut.lastIndexOf(' ');
+      if (lastSpace > origLen - 15) cut = cut.substring(0, lastSpace);
+      tailLines[i] = tailLines[i].startsWith(' ') ? ' ' + cut : cut;
+      trimmed++;
+    }
+  }
+
+  if (trimmed > 0) {
+    console.log(chalk.yellow('  Trimmed ' + trimmed + ' line(s) to prevent overflow'));
+    tailored = tailLines.join('\n');
+  }
 
   // ── ATS matching function (used by safety net and scoring) ─────────────────
   const synonyms = {
