@@ -386,23 +386,28 @@ async function tailorResume(jobDescription, companyName, jobTitle) {
   console.log(chalk.cyan('  Generating tailored resume with Gemini 2.5 Flash...'));
   if (skillsRules) console.log(chalk.gray('  Following SKILLS.md formatting rules'));
 
-  const prompt = `You are an ELITE ATS resume optimizer. Your goal: 90%+ ATS keyword match.
+  const prompt = `You are an ATS resume keyword optimizer.
 
-TASK: Swap keywords in this resume to match the job description. Output ONLY the clean resume text.
+TASK: Find bullet points in this resume where you can SWAP or ADD keywords from the job description.
+Return a JSON array of text replacements.
 
-KEYWORDS TO ADD (must ALL appear in your output):
+KEYWORDS TO ADD:
 ${missingKeywords.map(k => '- ' + k).join('\n')}
 
 RULES:
-1. SWAP keywords in bullet points to include JD terms. Keep same sentence structure.
-2. Keep each bullet approximately the same length as original. Do not make bullets significantly longer or shorter.
-3. NEVER remove important keywords that are ALREADY in the resume. Only ADD or SWAP.
-4. DO NOT CHANGE: name, contact, company names, dates, job titles, education, project titles.
-5. DO NOT CHANGE: Software Proficiency, AI tools, Programming tools lines in Skills.
-6. Core Competencies line: ADD any missing JD keywords here that don't fit in bullets.
-7. IMPORTANT: Output CLEAN resume text only. No annotations, no character counts, no brackets, no markdown, no explanations.
-8. Keep the EXACT same number of lines as the original.
-9. Every keyword from the list above MUST appear at least once.
+1. Only modify bullet points. NEVER change name, contact, company names, dates, job titles, education, project titles, or Skills lines (Software Proficiency, AI tools, Programming tools).
+2. For each change: keep the EXACT same sentence. Only swap individual words for JD keywords or add a keyword naturally.
+3. The "old" field must be EXACT text from the resume (character for character).
+4. The "new" field must be approximately the same length as "old".
+5. NEVER remove existing important words. Only swap or add.
+6. You may modify the Core Competencies line to add missing keywords.
+7. Return ONLY valid JSON. No markdown, no explanation, no code fences.
+
+Example:
+[
+  {"old": "built components library", "new": "built design systems library"},
+  {"old": "created prototypes in Figma", "new": "created interactive prototypes in Figma"}
+]
 
 RESUME:
 ---
@@ -414,62 +419,42 @@ JOB DESCRIPTION:
 ${jobDescription}
 ---
 
-Output the full tailored resume now. Clean text only, no annotations.`;
+Return ONLY the JSON array.`;
 
-  let tailored = await callLLM(prompt);
-  if (!tailored) { console.log(chalk.red('  Failed to generate')); return null; }
+  const response = await callLLM(prompt);
+  if (!response) { console.log(chalk.red('  Failed to generate')); return null; }
 
-  // Strip any annotation markers Gemini might include
-  tailored = tailored.replace(/\[EXACTLY \d+ chars\]\s*/g, '');
-  tailored = tailored.replace(/\[\d+ chars\]\s*/g, '');
-  tailored = tailored.replace(/^---$/gm, '');
-  tailored = tailored.replace(/^```.*$/gm, '');
+  // Parse JSON replacements
+  let replacements = [];
+  try {
+    let cleaned = response.trim();
+    if (cleaned.startsWith('\`\`\`')) cleaned = cleaned.replace(/^\`\`\`[a-z]*\\n?/, '').replace(/\\n?\`\`\`$/, '');
+    replacements = JSON.parse(cleaned);
+  } catch (e) {
+    console.log(chalk.yellow('  AI returned non-JSON. Trying to extract JSON...'));
+    const jsonMatch = response.match(/\[[\s\S]*\]/);
+    if (jsonMatch) {
+      try { replacements = JSON.parse(jsonMatch[0]); }
+      catch (e2) { console.log(chalk.red('  Could not parse response')); return null; }
+    }
+  }
 
-  // ── Post-process: enforce character limits per line ────────────────────────
-  // If a tailored line is too long (would overflow) or in the danger zone (126-145),
-  // fall back to the original line to prevent ugly formatting.
+  console.log(chalk.cyan('  AI suggested ' + replacements.length + ' keyword swaps'));
+
+  // Apply replacements to resume text line by line
+  let tailored = resumeText;
+  let appliedCount = 0;
+  for (const rep of replacements) {
+    if (!rep.old || !rep.new || rep.old === rep.new) continue;
+    if (tailored.includes(rep.old)) {
+      tailored = tailored.replace(rep.old, rep.new);
+      appliedCount++;
+    }
+  }
+  console.log(chalk.cyan('  Applied ' + appliedCount + '/' + replacements.length + ' swaps'));
+
   const origLines = resumeText.split('\n').filter(l => l.trim());
-  let tailLines = tailored.split('\n').filter(l => l.trim());
-  let enforced = 0;
-
-  for (let i = 0; i < Math.min(origLines.length, tailLines.length); i++) {
-    const origLen = origLines[i].trim().length;
-    const tailLen = tailLines[i].trim().length;
-
-    // Skip short lines (headers, titles, dates — not bullets)
-    if (origLen < 40) continue;
-
-    // Determine if original is a "one line" or "1.5 line" bullet
-    const isOneLine = origLen <= 125;
-    const isOneAndHalf = origLen >= 146;
-
-    // One-line bullets (≤125 chars): must NOT get longer — any overflow shows on next line
-    if (isOneLine && tailLen > origLen) {
-      // Trim to exact original length by cutting from the end at last space
-      let trimmed = tailLines[i].trim().substring(0, origLen);
-      const lastSpace = trimmed.lastIndexOf(' ');
-      if (lastSpace > origLen - 15) trimmed = trimmed.substring(0, lastSpace);
-      tailLines[i] = trimmed;
-      enforced++;
-    }
-    // 1.5-line bullets: must not exceed original length (prevents page overflow)
-    else if (isOneAndHalf && tailLen > origLen) {
-      let trimmed = tailLines[i].trim().substring(0, origLen);
-      const lastSpace = trimmed.lastIndexOf(' ');
-      if (lastSpace > origLen - 15) trimmed = trimmed.substring(0, lastSpace);
-      tailLines[i] = trimmed;
-      enforced++;
-    }
-    // Any bullet less than 50% of original — truncation bug, revert
-    else if (tailLen < origLen * 0.5) {
-      tailLines[i] = origLines[i];
-      enforced++;
-    }
-  }
-
-  if (enforced > 0) {
-    console.log(chalk.yellow('  Reverted ' + enforced + ' bullet(s) that would break formatting'));
-  }
+  const tailLines = tailored.split('\n').filter(l => l.trim());
 
   // ── ATS matching function (used by safety net and scoring) ─────────────────
   const synonyms = {
@@ -528,32 +513,25 @@ Output the full tailored resume now. Clean text only, no annotations.`;
     return false;
   }
 
-  // ── Force missing keywords into resume as safety net ────────────────────────
-  // Use atsMatch (synonyms/stems) to check what's truly missing
-  let tempLower = tailLines.join('\n').toLowerCase();
-  const trulyMissing = jdKeywords.filter(k => !atsMatch(k, tempLower));
+  // ── Force missing keywords into Core Competencies as safety net ─────────────
+  const tailoredLower2 = tailored.toLowerCase();
+  const trulyMissing = jdKeywords.filter(k => !atsMatch(k, tailoredLower2));
 
   if (trulyMissing.length > 0) {
-    console.log(chalk.cyan('  Forcing ' + trulyMissing.length + ' missing keywords into resume...'));
-
-    // Strategy 1: Add to Core Competencies line (max 5 keywords to prevent overflow)
-    const ccIndex = tailLines.findIndex(l => l.includes('Core Competencies'));
-    if (ccIndex >= 0) {
-      const ccLine = tailLines[ccIndex].trim();
-      const origCCLen = origLines[ccIndex] ? origLines[ccIndex].trim().length : 188;
-      const toAddCC = trulyMissing.filter(k => k.length <= 20 && !ccLine.toLowerCase().includes(k)).slice(0, 5);
-      if (toAddCC.length > 0) {
-        const formatted = toAddCC.map(k => k.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '));
+    const ccMatch = tailored.match(/Core Competencies[^\n]*/);
+    if (ccMatch) {
+      const ccLine = ccMatch[0];
+      const toAdd = trulyMissing.filter(k => k.length <= 20 && !ccLine.toLowerCase().includes(k)).slice(0, 5);
+      if (toAdd.length > 0) {
+        const formatted = toAdd.map(k => k.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '));
         const newCC = ccLine + ', ' + formatted.join(', ');
-        // Cap at original length + 50 chars max to prevent page overflow
-        tailLines[ccIndex] = newCC.length > origCCLen + 50 ? newCC.substring(0, origCCLen + 50) : newCC;
+        tailored = tailored.replace(ccLine, newCC);
+        console.log(chalk.cyan('  Added ' + toAdd.length + ' missing keywords to Core Competencies'));
       }
     }
-
-    // No Strategy 2 — don't insert keywords into bullets (causes page overflow)
   }
 
-  const enforcedTailored = tailLines.join('\n');
+  const enforcedTailored = tailored;
   const tailoredLower = enforcedTailored.toLowerCase();
 
   // Output DOCX first, then score with AI
