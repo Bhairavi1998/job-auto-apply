@@ -468,32 +468,7 @@ Output the full tailored resume now. Clean text only, no annotations.`;
     console.log(chalk.yellow('  Reverted ' + enforced + ' bullet(s) that would break formatting'));
   }
 
-  // Force missing keywords into Core Competencies line as a safety net
-  let tempTailored = tailLines.join('\n');
-  let tempLower = tempTailored.toLowerCase();
-  const firstPassMissing = jdKeywords.filter(k => !tempLower.includes(k));
-
-  if (firstPassMissing.length > 0) {
-    // Find Core Competencies line index
-    const ccIndex = tailLines.findIndex(l => l.includes('Core Competencies'));
-    if (ccIndex >= 0) {
-      const ccLine = tailLines[ccIndex].trim();
-      // Add missing keywords that are short enough to be skills (not phrases >30 chars)
-      const toAdd = firstPassMissing.filter(k => k.length <= 25 && !ccLine.toLowerCase().includes(k));
-      if (toAdd.length > 0) {
-        // Capitalize first letter of each keyword
-        const formatted = toAdd.map(k => k.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '));
-        tailLines[ccIndex] = ccLine + ', ' + formatted.join(', ');
-        console.log(chalk.cyan('  Added ' + toAdd.length + ' missing keywords to Core Competencies'));
-      }
-    }
-  }
-
-  const enforcedTailored = tailLines.join('\n');
-  const tailoredLower = enforcedTailored.toLowerCase();
-
-  // ── ATS-realistic scoring ──────────────────────────────────────────────────
-  // Match like a real ATS: word roots, synonyms, partial matches
+  // ── ATS matching function (used by safety net and scoring) ─────────────────
   const synonyms = {
     'prototyping': ['prototype', 'prototypes', 'prototyped'],
     'prototype': ['prototyping', 'prototypes', 'prototyped'],
@@ -542,18 +517,75 @@ Output the full tailored resume now. Clean text only, no annotations.`;
   };
 
   function atsMatch(keyword, text) {
-    // Direct match
     if (text.includes(keyword)) return true;
-    // Check synonyms
     const syns = synonyms[keyword] || [];
-    for (const syn of syns) {
-      if (text.includes(syn)) return true;
-    }
-    // Check word root (stem matching) — remove common suffixes
+    for (const syn of syns) { if (text.includes(syn)) return true; }
     const stem = keyword.replace(/(ing|tion|ment|ive|ity|able|ful|ness|er|ed|es|s)$/, '');
     if (stem.length > 3 && text.includes(stem)) return true;
     return false;
   }
+
+  // ── Force missing keywords into resume as safety net ────────────────────────
+  // Use atsMatch (synonyms/stems) to check what's truly missing
+  let tempLower = tailLines.join('\n').toLowerCase();
+  const trulyMissing = jdKeywords.filter(k => !atsMatch(k, tempLower));
+
+  if (trulyMissing.length > 0) {
+    console.log(chalk.cyan('  Forcing ' + trulyMissing.length + ' missing keywords into resume...'));
+
+    // Strategy 1: Add to Core Competencies line (catches most keywords)
+    const ccIndex = tailLines.findIndex(l => l.includes('Core Competencies'));
+    if (ccIndex >= 0) {
+      const ccLine = tailLines[ccIndex].trim();
+      const toAddCC = trulyMissing.filter(k => k.length <= 25 && !ccLine.toLowerCase().includes(k));
+      if (toAddCC.length > 0) {
+        const formatted = toAddCC.map(k => k.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '));
+        tailLines[ccIndex] = ccLine + ', ' + formatted.join(', ');
+      }
+    }
+
+    // Strategy 2: Add product-specific keywords to Highlights (e.g., Copilot)
+    // Find highlights lines (lines 3-4, after name and contact)
+    const highlightIndices = [];
+    for (let i = 0; i < tailLines.length; i++) {
+      if (tailLines[i].includes('HIGHLIGHTS')) {
+        // Next 2 non-empty lines are highlights
+        let count = 0;
+        for (let j = i + 1; j < tailLines.length && count < 2; j++) {
+          if (tailLines[j].trim().length > 40) { highlightIndices.push(j); count++; }
+        }
+        break;
+      }
+    }
+
+    // Check again what's still missing after Core Competencies addition
+    tempLower = tailLines.join('\n').toLowerCase();
+    const stillTrulyMissing = jdKeywords.filter(k => !atsMatch(k, tempLower));
+
+    // For keywords still missing, try to insert into 1.5-line bullets
+    if (stillTrulyMissing.length > 0) {
+      for (const keyword of stillTrulyMissing) {
+        if (keyword.length > 25) continue; // Skip long phrases
+        // Find a 1.5-line bullet to insert into
+        for (let i = 0; i < tailLines.length; i++) {
+          const len = tailLines[i].trim().length;
+          if (len > 130 && len < 180 && !tailLines[i].toLowerCase().includes(keyword)) {
+            // Append keyword naturally
+            const line = tailLines[i].trim();
+            if (line.endsWith('.')) {
+              tailLines[i] = line.slice(0, -1) + ', incorporating ' + keyword + '.';
+            } else {
+              tailLines[i] = line + ', ' + keyword;
+            }
+            break;
+          }
+        }
+      }
+    }
+  }
+
+  const enforcedTailored = tailLines.join('\n');
+  const tailoredLower = enforcedTailored.toLowerCase();
 
   const matched = jdKeywords.filter(k => atsMatch(k, tailoredLower));
   const matchPct = Math.round((matched.length / jdKeywords.length) * 100);
