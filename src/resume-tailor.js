@@ -213,7 +213,11 @@ async function createTailoredDocx(originalText, tailoredText, outputPath) {
     for (const [origLine, newLine] of replacementMap) {
       const cleanOrig = origLine.replace(/\s+/g, ' ').trim();
 
-      if (cleanText === cleanOrig || cleanText.includes(cleanOrig) || cleanOrig.includes(cleanText)) {
+      // Normalize both for comparison: decode XML entities, collapse whitespace
+      const normClean = cleanText.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+      const normOrig = cleanOrig.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+
+      if (normClean === normOrig || normClean.includes(normOrig) || normOrig.includes(normClean)) {
         // SKIP paragraphs with hyperlinks (contact info, project links)
         if (para.xml.includes('<w:hyperlink')) {
           skippedMixed++;
@@ -222,6 +226,12 @@ async function createTailoredDocx(originalText, tailoredText, outputPath) {
         }
         // Check if this paragraph has mixed formatting — if so, SKIP to preserve template
         if (hasMixedFormatting(para.xml)) {
+          skippedMixed++;
+          replacementMap.delete(origLine);
+          break;
+        }
+        // SAFETY: if new text is drastically shorter than original, skip (likely truncated)
+        if (newLine.trim().length < normClean.length * 0.5) {
           skippedMixed++;
           replacementMap.delete(origLine);
           break;
@@ -242,13 +252,21 @@ async function createTailoredDocx(originalText, tailoredText, outputPath) {
       const cleanText = para.text.replace(/\s+/g, ' ').trim().toLowerCase();
       for (const [origLine, newLine] of replacementMap) {
         const cleanOrig = origLine.replace(/\s+/g, ' ').trim().toLowerCase();
-        if (cleanText.substring(0, 30) === cleanOrig.substring(0, 30)) {
+        const normFuzzyClean = cleanText.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+        const normFuzzyOrig = cleanOrig.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+        if (normFuzzyClean.substring(0, 30) === normFuzzyOrig.substring(0, 30)) {
           if (para.xml.includes('<w:hyperlink')) {
             skippedMixed++;
             replacementMap.delete(origLine);
             break;
           }
           if (hasMixedFormatting(para.xml)) {
+            skippedMixed++;
+            replacementMap.delete(origLine);
+            break;
+          }
+          // SAFETY: skip if new text is drastically shorter
+          if (newLine.trim().length < normFuzzyClean.length * 0.5) {
             skippedMixed++;
             replacementMap.delete(origLine);
             break;
