@@ -466,12 +466,22 @@ Output the FULL tailored resume. Every bullet must be EXACTLY the character coun
     const isOneLine = origLen <= 125;
     const isOneAndHalf = origLen >= 146;
 
-    if (tailLen > origLen + 25) {
-      // Way too long — would definitely overflow. Revert to original.
+    // One-line bullets (≤125 chars): must NOT get longer — any overflow shows on next line
+    if (isOneLine && tailLen > origLen) {
+      // Trim to exact original length by cutting from the end at last space
+      let trimmed = tailLines[i].trim().substring(0, origLen);
+      const lastSpace = trimmed.lastIndexOf(' ');
+      if (lastSpace > origLen - 15) trimmed = trimmed.substring(0, lastSpace);
+      tailLines[i] = trimmed;
+      enforced++;
+    }
+    // 1.5-line bullets: allow up to +15 chars but not shorter than -30
+    else if (isOneAndHalf && tailLen > origLen + 15) {
       tailLines[i] = origLines[i];
       enforced++;
-    } else if (tailLen < origLen * 0.5) {
-      // Way too short — something went wrong (truncation). Revert.
+    }
+    // Any bullet less than 50% of original — truncation bug, revert
+    else if (tailLen < origLen * 0.5) {
       tailLines[i] = origLines[i];
       enforced++;
     }
