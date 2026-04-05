@@ -300,8 +300,10 @@ async function tailorResume(jobDescription, companyName, jobTitle) {
   console.log(chalk.cyan('\n  Reading your resume...'));
   const resumeText = await getResumeText();
 
-  const jdLower = jobDescription.toLowerCase();
-  const resumeLower = resumeText.toLowerCase();
+  // Normalize unicode dashes/quotes to ASCII before processing
+  const normalizeText = (t) => t.replace(/[\u2010-\u2015\u2212]/g, '-').replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"');
+  const jdLower = normalizeText(jobDescription).toLowerCase();
+  const resumeLower = normalizeText(resumeText).toLowerCase();
 
   // ── Extract keywords DIRECTLY from this specific JD ──────────────────────
   // Step 1: Extract multi-word phrases (2-4 words) that appear in the JD
@@ -344,22 +346,23 @@ async function tailorResume(jobDescription, companyName, jobTitle) {
     }
   }
 
-  // Step 2: Also extract important 2-3 word noun phrases from JD sentences
-  for (const sent of jdSentences) {
-    const words = sent.trim().split(/\s+/).filter(w => w.length > 2);
-    for (let i = 0; i < words.length - 1; i++) {
-      const bigram = words[i] + ' ' + words[i + 1];
-      // Only keep bigrams that look like skill/tool/method phrases
-      if (/design|user|data|cross|product|interaction|visual|motion|system|research|testing|driven|centered|fidelity|prototype|wireframe|agile|iterative|collaborat|stakeholder|accessib|responsive/.test(bigram)) {
-        extractedPhrases.add(bigram.toLowerCase());
-      }
-    }
-  }
-
   // Add the job title itself
   if (jobTitle) extractedPhrases.add(jobTitle.toLowerCase());
 
-  const jdKeywords = [...extractedPhrases].filter(k => k.length > 2);
+  // Clean up: remove any phrases with commas, very short ones, or gibberish
+  const jdKeywords = [...extractedPhrases].filter(k => {
+    if (k.length < 3) return false;
+    if (k.includes(',')) return false;
+    // Remove phrases that are just common words, not real skills
+    const junk = ['the','and','for','with','that','this','from','into','also','will','have','been',
+      'across','where','their','about','your','when','what','which','they','than','each',
+      'between','through','during','before','after','within','using','based','related',
+      'entire','keep','help','how','our','can','may','must','should'];
+    const words = k.split(/\s+/);
+    if (words.every(w => junk.includes(w))) return false;
+    if (words.length === 1 && junk.includes(words[0])) return false;
+    return true;
+  });
   const missingKeywords = jdKeywords.filter(k => !resumeLower.includes(k));
 
   // Build per-line character counts for the prompt
