@@ -452,9 +452,12 @@ Output the full tailored resume now. Clean text only, no annotations.`;
       tailLines[i] = trimmed;
       enforced++;
     }
-    // 1.5-line bullets: allow up to +15 chars but not shorter than -30
-    else if (isOneAndHalf && tailLen > origLen + 15) {
-      tailLines[i] = origLines[i];
+    // 1.5-line bullets: must not exceed original length (prevents page overflow)
+    else if (isOneAndHalf && tailLen > origLen) {
+      let trimmed = tailLines[i].trim().substring(0, origLen);
+      const lastSpace = trimmed.lastIndexOf(' ');
+      if (lastSpace > origLen - 15) trimmed = trimmed.substring(0, lastSpace);
+      tailLines[i] = trimmed;
       enforced++;
     }
     // Any bullet less than 50% of original — truncation bug, revert
@@ -533,55 +536,21 @@ Output the full tailored resume now. Clean text only, no annotations.`;
   if (trulyMissing.length > 0) {
     console.log(chalk.cyan('  Forcing ' + trulyMissing.length + ' missing keywords into resume...'));
 
-    // Strategy 1: Add to Core Competencies line (catches most keywords)
+    // Strategy 1: Add to Core Competencies line (max 5 keywords to prevent overflow)
     const ccIndex = tailLines.findIndex(l => l.includes('Core Competencies'));
     if (ccIndex >= 0) {
       const ccLine = tailLines[ccIndex].trim();
-      const toAddCC = trulyMissing.filter(k => k.length <= 25 && !ccLine.toLowerCase().includes(k));
+      const origCCLen = origLines[ccIndex] ? origLines[ccIndex].trim().length : 188;
+      const toAddCC = trulyMissing.filter(k => k.length <= 20 && !ccLine.toLowerCase().includes(k)).slice(0, 5);
       if (toAddCC.length > 0) {
         const formatted = toAddCC.map(k => k.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '));
-        tailLines[ccIndex] = ccLine + ', ' + formatted.join(', ');
+        const newCC = ccLine + ', ' + formatted.join(', ');
+        // Cap at original length + 50 chars max to prevent page overflow
+        tailLines[ccIndex] = newCC.length > origCCLen + 50 ? newCC.substring(0, origCCLen + 50) : newCC;
       }
     }
 
-    // Strategy 2: Add product-specific keywords to Highlights (e.g., Copilot)
-    // Find highlights lines (lines 3-4, after name and contact)
-    const highlightIndices = [];
-    for (let i = 0; i < tailLines.length; i++) {
-      if (tailLines[i].includes('HIGHLIGHTS')) {
-        // Next 2 non-empty lines are highlights
-        let count = 0;
-        for (let j = i + 1; j < tailLines.length && count < 2; j++) {
-          if (tailLines[j].trim().length > 40) { highlightIndices.push(j); count++; }
-        }
-        break;
-      }
-    }
-
-    // Check again what's still missing after Core Competencies addition
-    tempLower = tailLines.join('\n').toLowerCase();
-    const stillTrulyMissing = jdKeywords.filter(k => !atsMatch(k, tempLower));
-
-    // For keywords still missing, try to insert into 1.5-line bullets
-    if (stillTrulyMissing.length > 0) {
-      for (const keyword of stillTrulyMissing) {
-        if (keyword.length > 25) continue; // Skip long phrases
-        // Find a 1.5-line bullet to insert into
-        for (let i = 0; i < tailLines.length; i++) {
-          const len = tailLines[i].trim().length;
-          if (len > 130 && len < 180 && !tailLines[i].toLowerCase().includes(keyword)) {
-            // Append keyword naturally
-            const line = tailLines[i].trim();
-            if (line.endsWith('.')) {
-              tailLines[i] = line.slice(0, -1) + ', incorporating ' + keyword + '.';
-            } else {
-              tailLines[i] = line + ', ' + keyword;
-            }
-            break;
-          }
-        }
-      }
-    }
+    // No Strategy 2 — don't insert keywords into bullets (causes page overflow)
   }
 
   const enforcedTailored = tailLines.join('\n');
