@@ -386,7 +386,12 @@ async function tailorResume(jobDescription, companyName, jobTitle) {
   console.log(chalk.cyan('  Generating tailored resume with Gemini 2.5 Flash...'));
   if (skillsRules) console.log(chalk.gray('  Following SKILLS.md formatting rules'));
 
-  const prompt = `You are an ATS resume keyword optimizer.
+  const prompt = `You are an ATS resume keyword optimizer. You MUST follow the FORMATTING RULES below.
+
+FORMATTING RULES (from SKILLS.md — follow these STRICTLY):
+---
+${skillsRules}
+---
 
 TASK: Find bullet points in this resume where you can SWAP or ADD keywords from the job description.
 Return a JSON array of text replacements.
@@ -398,7 +403,7 @@ RULES:
 1. Only modify bullet points. NEVER change name, contact, company names, dates, job titles, education, project titles, or Skills lines (Software Proficiency, AI tools, Programming tools).
 2. For each change: keep the EXACT same sentence. Only swap individual words for JD keywords or add a keyword naturally.
 3. The "old" field must be EXACT text from the resume (character for character).
-4. The "new" field must be approximately the same length as "old".
+4. The "new" field must be the SAME LENGTH or SHORTER than "old". NEVER make it longer.
 5. NEVER remove existing important words. Only swap or add.
 6. You may modify the Core Competencies line to add missing keywords.
 7. Return ONLY valid JSON. No markdown, no explanation, no code fences.
