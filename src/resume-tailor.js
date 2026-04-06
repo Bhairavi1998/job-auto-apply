@@ -590,54 +590,48 @@ Return ONLY the JSON array.`;
 
     console.log(chalk.cyan(`  Scoring resume with AI (round ${round}/${MAX_ROUNDS})...`));
     try {
-      const scorePrompt = `Extract every distinct keyword from this job description: hard skills, soft skills, tools, technologies, methodologies, certifications, domain terms, and specific requirements. List ALL of them — be exhaustive, miss nothing.
+      const scorePrompt = `Extract every distinct keyword and requirement from this job description. Include: hard skills, soft skills, tools, technologies, methodologies, certifications, domain terms, qualifications, and specific responsibilities.
 
-Then check which keywords appear in the resume (exact match or very close synonym only). Generic matches do NOT count ("design" does NOT match "user research").
+Be EXHAUSTIVE — extract 25-50 keywords. Miss nothing. Include multi-word phrases (e.g., "user research", "cross-functional collaboration", "design systems").
+
+DO NOT check the resume. ONLY extract from the JD.
 
 JOB DESCRIPTION:
 ---
 ${jobDescription}
 ---
 
-RESUME:
----
-${enforcedTailored}
----
-
-Return ONLY valid JSON (no markdown):
-{
-  "all_keywords": ["keyword1", "keyword2", "keyword3", ...],
-  "matched": ["keyword1", "keyword2"],
-  "missing": ["keyword3"]
-}`;
+Return ONLY a JSON array of keywords (no markdown, no objects):
+["keyword1", "keyword2", "keyword3", ...]`;
 
       const scoreResponse = await callLLM(scorePrompt);
       let cleaned = scoreResponse.trim();
       if (cleaned.startsWith('\`\`\`')) cleaned = cleaned.replace(/^\`\`\`[a-z]*\n?/, '').replace(/\n?\`\`\`$/, '');
-      const scoreData = JSON.parse(cleaned);
+      const aiKeywords = JSON.parse(cleaned);
 
-      // AI extracted keywords — calculate score from the actual lists
-      const aiAll = scoreData.all_keywords || [];
-      const aiMatched = scoreData.matched || [];
-      const aiMissing = scoreData.missing || [];
-      const aiTotal = aiAll.length || (aiMatched.length + aiMissing.length);
-      const aiScore = aiTotal > 0 ? Math.round((aiMatched.length / aiTotal) * 100) : 0;
-
-      // Local keyword matching as cross-check
-      const localMatched = jdKeywords.filter(k => atsMatch(k, currentLower));
-      const localScore = jdKeywords.length > 0 ? Math.round((localMatched.length / jdKeywords.length) * 100) : 0;
-
-      // Use the LOWER score to prevent inflation
-      matchPct = Math.min(aiScore, localScore);
-      stillMissing = aiMissing;
-      atsVerdict = `AI: ${aiScore}% (${aiMatched.length}/${aiTotal}) | Local: ${localScore}% (${localMatched.length}/${jdKeywords.length})`;
-      console.log(chalk.gray(`    ${atsVerdict}`));
+      // AI extracts keywords, LOCAL CODE does ALL the matching — no trusting Gemini
+      const matched = [];
+      const missing = [];
+      for (const kw of aiKeywords) {
+        const kwLower = kw.toLowerCase().trim();
+        if (kwLower.length < 2) continue;
+        if (atsMatch(kwLower, currentLower)) {
+          matched.push(kwLower);
+        } else {
+          missing.push(kwLower);
+        }
+      }
+      const total = matched.length + missing.length;
+      matchPct = total > 0 ? Math.round((matched.length / total) * 100) : 0;
+      stillMissing = missing;
+      atsVerdict = `${matched.length}/${total} keywords matched`;
+      console.log(chalk.gray(`    ${atsVerdict} — missing: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? '...' : ''}`));
     } catch (e) {
-      // Fallback to local matching only
+      // Fallback to local regex-extracted keywords
       const matched = jdKeywords.filter(k => atsMatch(k, currentLower));
       matchPct = Math.round((matched.length / jdKeywords.length) * 100);
       stillMissing = jdKeywords.filter(k => !atsMatch(k, currentLower));
-      atsVerdict = `Local: ${matchPct}% (${matched.length}/${jdKeywords.length})`;
+      atsVerdict = `${matched.length}/${jdKeywords.length} keywords (fallback)`;
     }
 
     console.log(chalk.cyan(`  Round ${round} score: ${matchPct}%`));
