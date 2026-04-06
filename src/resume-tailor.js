@@ -593,12 +593,11 @@ Return ONLY the JSON array.`;
   let stillMissing = [];
   let atsVerdict = '';
 
-  for (let round = 1; round <= MAX_ROUNDS; round++) {
-    const currentLower = enforcedTailored.toLowerCase();
-
-    console.log(chalk.cyan(`  Scoring resume with AI (round ${round}/${MAX_ROUNDS})...`));
-    try {
-      const scorePrompt = `Extract every distinct keyword and requirement from this job description. Include: hard skills, soft skills, tools, technologies, methodologies, certifications, domain terms, qualifications, and specific responsibilities.
+  // Extract JD keywords ONCE via AI (reuse across rounds — saves API calls)
+  let aiExtractedKeywords = [];
+  try {
+    console.log(chalk.cyan('  Extracting keywords from JD...'));
+    const scorePrompt = `Extract every distinct keyword and requirement from this job description. Include: hard skills, soft skills, tools, technologies, methodologies, certifications, domain terms, qualifications, and specific responsibilities.
 
 Be EXHAUSTIVE — extract 25-50 keywords. Miss nothing. Include multi-word phrases (e.g., "user research", "cross-functional collaboration", "design systems").
 
@@ -612,41 +611,50 @@ ${jobDescription}
 Return ONLY a JSON array of keywords (no markdown, no objects):
 ["keyword1", "keyword2", "keyword3", ...]`;
 
-      const scoreResponse = await callLLM(scorePrompt);
-      let cleaned = scoreResponse.trim();
-      if (cleaned.startsWith('\`\`\`')) cleaned = cleaned.replace(/^\`\`\`[a-z]*\n?/, '').replace(/\n?\`\`\`$/, '');
-      const aiKeywords = JSON.parse(cleaned);
+    const scoreResponse = await callLLM(scorePrompt);
+    let cleaned = scoreResponse.trim();
+    if (cleaned.startsWith('\`\`\`')) cleaned = cleaned.replace(/^\`\`\`[a-z]*\n?/, '').replace(/\n?\`\`\`$/, '');
+    aiExtractedKeywords = JSON.parse(cleaned);
+  } catch (e) {
+    console.log(chalk.yellow('  AI keyword extraction failed, using local regex'));
+  }
 
-      // AI extracts keywords, LOCAL CODE does ALL the matching with word boundaries
-      const genericWords = new Set(['able','also','and','are','based','been','can','come','create',
-        'each','every','for','from','have','help','how','into','keep','make','more','must','new',
-        'our','out','own','should','some','such','that','the','they','this','use','using','very',
-        'well','what','when','which','will','with','work','working','would','your']);
-      const matched = [];
-      const missing = [];
-      for (const kw of aiKeywords) {
-        const kwLower = kw.toLowerCase().trim();
-        if (kwLower.length < 2) continue;
-        // Skip generic single words that inflate scores
-        if (kwLower.split(/\s+/).length === 1 && genericWords.has(kwLower)) continue;
-        if (atsMatch(kwLower, currentLower)) {
-          matched.push(kwLower);
-        } else {
-          missing.push(kwLower);
-        }
+  const genericWords = new Set(['able','also','and','are','based','been','can','come','create',
+    'each','every','for','from','have','help','how','into','keep','make','more','must','new',
+    'our','out','own','should','some','such','that','the','they','this','use','using','very',
+    'well','what','when','which','will','with','work','working','would','your']);
+
+  // Score function: checks keywords against bullet points ONLY (excludes Core Competencies)
+  function scoreResume(resumeText) {
+    // Remove Core Competencies line — keywords dumped there shouldn't inflate the score
+    const lines = resumeText.toLowerCase().split('\n');
+    const bulletText = lines.filter(l => !l.includes('core competencies')).join('\n');
+
+    const keywords = aiExtractedKeywords.length > 0 ? aiExtractedKeywords : jdKeywords;
+    const matched = [];
+    const missing = [];
+    for (const kw of keywords) {
+      const kwLower = (typeof kw === 'string' ? kw : '').toLowerCase().trim();
+      if (kwLower.length < 2) continue;
+      if (kwLower.split(/\s+/).length === 1 && genericWords.has(kwLower)) continue;
+      if (atsMatch(kwLower, bulletText)) {
+        matched.push(kwLower);
+      } else {
+        missing.push(kwLower);
       }
-      const total = matched.length + missing.length;
-      matchPct = total > 0 ? Math.round((matched.length / total) * 100) : 0;
-      stillMissing = missing;
-      atsVerdict = `${matched.length}/${total} keywords matched`;
-      console.log(chalk.gray(`    ${atsVerdict} — missing: ${missing.slice(0, 5).join(', ')}${missing.length > 5 ? '...' : ''}`));
-    } catch (e) {
-      // Fallback to local regex-extracted keywords
-      const matched = jdKeywords.filter(k => atsMatch(k, currentLower));
-      matchPct = Math.round((matched.length / jdKeywords.length) * 100);
-      stillMissing = jdKeywords.filter(k => !atsMatch(k, currentLower));
-      atsVerdict = `${matched.length}/${jdKeywords.length} keywords (fallback)`;
     }
+    const total = matched.length + missing.length;
+    const pct = total > 0 ? Math.round((matched.length / total) * 100) : 0;
+    return { pct, matched, missing, total };
+  }
+
+  for (let round = 1; round <= MAX_ROUNDS; round++) {
+    console.log(chalk.cyan(`  Scoring resume (round ${round}/${MAX_ROUNDS})...`));
+    const result = scoreResume(enforcedTailored);
+    matchPct = result.pct;
+    stillMissing = result.missing;
+    atsVerdict = `${result.matched.length}/${result.total} keywords in bullets`;
+    console.log(chalk.gray(`    ${atsVerdict} — missing: ${result.missing.slice(0, 5).join(', ')}${result.missing.length > 5 ? '...' : ''}`));
 
     console.log(chalk.cyan(`  Round ${round} score: ${matchPct}%`));
 
@@ -656,21 +664,20 @@ Return ONLY a JSON array of keywords (no markdown, no objects):
     // Last round — no more injection attempts
     if (round === MAX_ROUNDS) break;
 
-    // Strategy: use LLM to make targeted swaps for missing keywords, then inject remainder into CC
+    // Use LLM to rewrite bullet points with missing keywords (no CC stuffing — it games the score)
     if (stillMissing.length > 0) {
-      console.log(chalk.yellow(`  ${stillMissing.length} keywords missing → fixing with targeted swaps...`));
+      console.log(chalk.yellow(`  ${stillMissing.length} keywords missing → rewriting bullets...`));
 
-      // Ask LLM to swap missing keywords into bullet points
       try {
-        const fixPrompt = `You are an ATS resume optimizer. This resume scored ${matchPct}% — it needs 92%+. These keywords are MISSING:
+        const fixPrompt = `You are an ATS resume optimizer. This resume scored ${matchPct}% — it needs 92%+. These keywords are MISSING from the bullet points:
 
 MISSING KEYWORDS:
 ${stillMissing.map(k => '- ' + k).join('\n')}
 
-STRATEGY: Rewrite bullet points to include these missing keywords. Replace irrelevant terms with JD-relevant ones. Rewrite Core Competencies to include missing skills. Every changed sentence must read naturally.
+STRATEGY: Rewrite bullet points to include these missing keywords. Replace irrelevant terms with JD-relevant ones. Foreground what the JD cares about. Every rewritten sentence must read naturally and be grammatically correct.
 
 RULES:
-1. NEVER touch: name, contact, dates, company names, job titles, education, project titles, Software Proficiency, AI tools, Programming tools.
+1. ONLY modify bullet points (work experience + projects). NEVER touch: name, contact, dates, company names, job titles, education, project titles, Software Proficiency, AI tools, Programming tools, Core Competencies.
 2. "old" must be EXACT text from the resume. "new" must be SAME LENGTH or SHORTER. NEVER longer.
 3. Return ONLY valid JSON array. No markdown.
 
@@ -699,25 +706,9 @@ Return ONLY the JSON array of {"old": "...", "new": "..."} replacements.`;
               fixApplied++;
             }
           }
-          if (fixApplied > 0) console.log(chalk.yellow(`  Applied ${fixApplied} targeted swaps for missing keywords`));
+          if (fixApplied > 0) console.log(chalk.yellow(`  Applied ${fixApplied} bullet rewrites`));
         }
-      } catch (e) { /* LLM fix failed, fall through to CC injection */ }
-
-      // Inject any still-missing keywords into Core Competencies
-      const ccMatch2 = enforcedTailored.match(/Core Competencies[^\n]*/);
-      if (ccMatch2) {
-        const ccLine2 = ccMatch2[0];
-        const currentLower2 = enforcedTailored.toLowerCase();
-        const toAdd2 = stillMissing
-          .filter(k => k.length <= 30 && !wordBoundaryMatch(k.toLowerCase(), currentLower2))
-          .slice(0, 10);
-        if (toAdd2.length > 0) {
-          const formatted2 = toAdd2.map(k => k.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '));
-          const newCC2 = ccLine2 + ', ' + formatted2.join(', ');
-          enforcedTailored = enforcedTailored.replace(ccLine2, newCC2);
-          console.log(chalk.yellow(`  Added ${toAdd2.length} keywords to Core Competencies`));
-        }
-      }
+      } catch (e) { /* LLM fix failed */ }
     }
   }
 
