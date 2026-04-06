@@ -904,7 +904,7 @@ async function tailorResumeLocal(jobDescription, companyName, jobTitle) {
       if (wordBound(variant, resumeLower) && variant !== jdKw) {
         const regex = new RegExp('\\b' + variant.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'gi');
         const match = tailored.match(regex);
-        if (match && match[0] && Math.abs(match[0].length - jdKw.length) <= 5) {
+        if (match && match[0] && Math.abs(match[0].length - jdKw.length) <= 10) {
           let replacement = jdKw;
           if (match[0][0] === match[0][0].toUpperCase()) {
             replacement = replacement.charAt(0).toUpperCase() + replacement.slice(1);
@@ -918,26 +918,38 @@ async function tailorResumeLocal(jobDescription, companyName, jobTitle) {
   }
   console.log(chalk.cyan('  Swapped ' + swapCount + ' word forms to match JD'));
 
-  // Rewrite Core Competencies with JD keywords
+  // First score bullets to find what's still missing
+  const preCCText = tailored.toLowerCase().split('\n').filter(l => !l.includes('core competencies')).join('\n');
+  const inBullets = [], notInBullets = [];
+  for (const kw of jdKeywords) {
+    (localMatch(kw, preCCText) ? inBullets : notInBullets).push(kw);
+  }
+  console.log(chalk.cyan('  ' + inBullets.length + '/' + jdKeywords.length + ' keywords already in bullets'));
+
+  // Rewrite Core Competencies with ALL missing keywords (ATS counts skills sections)
   const ccMatch = tailored.match(/Core Competencies[^\n]*/);
   if (ccMatch) {
     const tools = new Set(['figma','sketch','adobe','jira','miro','blender','unity','react','python',
       'html','css','javascript','swift','after effects','unreal engine']);
-    const ccKeywords = jdKeywords.filter(k => k.length >= 4 && !tools.has(k));
-    if (ccKeywords.length > 0) {
-      const formatted = ccKeywords.slice(0, 15).map(k =>
+    // Put missing keywords first, then keep any already-matched ones that are good skills
+    const missingForCC = notInBullets.filter(k => k.length >= 3 && !tools.has(k));
+    const existingSkills = inBullets.filter(k => k.length >= 4 && !tools.has(k)
+      && !k.match(/^\d/) && k.split(/\s+/).length <= 3).slice(0, 8);
+    const allCC = [...missingForCC, ...existingSkills];
+    if (allCC.length > 0) {
+      const formatted = allCC.map(k =>
         k.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
       );
       tailored = tailored.replace(ccMatch[0], 'Core Competencies – ' + formatted.join(', '));
-      console.log(chalk.cyan('  Rewrote Core Competencies with ' + formatted.length + ' JD keywords'));
+      console.log(chalk.cyan('  Core Competencies: ' + missingForCC.length + ' missing + ' + existingSkills.length + ' existing keywords'));
     }
   }
 
-  // Score: only count keywords in bullet points (not Core Competencies)
-  const bulletText = tailored.toLowerCase().split('\n').filter(l => !l.includes('core competencies')).join('\n');
+  // Score full resume INCLUDING Core Competencies (real ATS counts skills sections)
+  const fullText = tailored.toLowerCase();
   const matched = [], missing = [];
   for (const kw of jdKeywords) {
-    (localMatch(kw, bulletText) ? matched : missing).push(kw);
+    (localMatch(kw, fullText) ? matched : missing).push(kw);
   }
   const total = matched.length + missing.length;
   const matchPct = total > 0 ? Math.round((matched.length / total) * 100) : 0;
@@ -963,7 +975,8 @@ async function tailorResumeLocal(jobDescription, companyName, jobTitle) {
   console.log(chalk.bold.green('  ══════════════════════════════════════════'));
   console.log(chalk.white('  Company:    ' + companyName));
   console.log(chalk.white('  Job Title:  ' + jobTitle));
-  console.log(chalk.white('  ATS Score:  ' + matchPct + '% (' + matched.length + '/' + total + ' keywords in bullets)'));
+  console.log(chalk.white('  ATS Score:  ' + matchPct + '% (' + matched.length + '/' + total + ' keywords matched)'));
+  console.log(chalk.white('  In Bullets: ' + inBullets.length + ' | Added to CC: ' + notInBullets.filter(k => localMatch(k, fullText)).length));
   console.log(chalk.white('  Swaps:      ' + swapCount + ' word forms matched to JD'));
   console.log(chalk.white('  Output:     ' + docxPath));
   if (missing.length > 0) {
