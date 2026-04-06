@@ -945,14 +945,24 @@ async function tailorResumeLocal(jobDescription, companyName, jobTitle) {
     }
   }
 
-  // Score full resume INCLUDING Core Competencies (real ATS counts skills sections)
+  // Weighted scoring: bullets = 1.0, CC-only = 0.5 (ATS weighs context higher than skill lists)
+  const bulletTextFinal = tailored.toLowerCase().split('\n').filter(l => !l.includes('core competencies')).join('\n');
   const fullText = tailored.toLowerCase();
   const matched = [], missing = [];
+  let weightedScore = 0;
   for (const kw of jdKeywords) {
-    (localMatch(kw, fullText) ? matched : missing).push(kw);
+    if (localMatch(kw, bulletTextFinal)) {
+      matched.push(kw);
+      weightedScore += 1.0;  // Full weight — keyword in actual experience
+    } else if (localMatch(kw, fullText)) {
+      matched.push(kw);
+      weightedScore += 0.5;  // Half weight — keyword only in Core Competencies
+    } else {
+      missing.push(kw);
+    }
   }
-  const total = matched.length + missing.length;
-  const matchPct = total > 0 ? Math.round((matched.length / total) * 100) : 0;
+  const total = jdKeywords.length;
+  const matchPct = total > 0 ? Math.round((weightedScore / total) * 100) : 0;
 
   // Generate DOCX
   if (!fs.existsSync(OUTPUT_DIR)) fs.mkdirSync(OUTPUT_DIR, { recursive: true });
