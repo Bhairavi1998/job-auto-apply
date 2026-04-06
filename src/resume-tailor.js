@@ -990,15 +990,16 @@ async function main() {
   if (args.includes('--help') || args.length === 0) {
     console.log('\n  Resume Tailor - Customize resume for each job\n');
     console.log('  Usage:');
-    console.log('    node src/resume-tailor.js --local --jd-file jd.txt --company "Skechers" --title "UX Designer"');
     console.log('    node src/resume-tailor.js --jd-file jd.txt --company "Skechers" --title "UX Designer"');
-    console.log('    node src/resume-tailor.js --local --interactive');
-    console.log('    node src/resume-tailor.js --interactive\n');
-    console.log('  --local    Local mode (zero API calls, instant, unlimited)\n');
+    console.log('    node src/resume-tailor.js --interactive');
+    console.log('    node src/resume-tailor.js --api --jd-file jd.txt --company "Skechers" --title "UX Designer"\n');
+    console.log('  Default is local mode (zero API calls, instant, unlimited)');
+    console.log('  --api      Use Gemini/Groq API for deeper rewrites (uses API quota)\n');
     return;
   }
 
-  const useLocal = args.includes('--local');
+  // Default to local mode (no API). Use --api to force API mode.
+  const useLocal = !args.includes('--api');
   let jobDescription = '', companyName = 'Company', jobTitle = 'Role';
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--jd-file' && args[i + 1]) jobDescription = fs.readFileSync(args[++i], 'utf8');
