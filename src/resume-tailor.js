@@ -590,56 +590,54 @@ Return ONLY the JSON array.`;
 
     console.log(chalk.cyan(`  Scoring resume with AI (round ${round}/${MAX_ROUNDS})...`));
     try {
-      const scorePrompt = `You are a STRICT ATS (Applicant Tracking System) keyword scanner. Be harsh and accurate — do NOT inflate the score.
+      const scorePrompt = `Extract every distinct keyword from this job description: hard skills, soft skills, tools, technologies, methodologies, certifications, domain terms, and specific requirements. List ALL of them — be exhaustive, miss nothing.
 
-STEP 1: Extract every distinct hard skill, soft skill, tool, technology, methodology, certification, and specific requirement from the JD below. List them ALL — do not skip any.
-
-STEP 2: For EACH extracted keyword, check if it appears in the resume as an EXACT match or very close synonym. Generic/vague matches do NOT count. For example:
-- "Python" in JD → "Python" in resume = match
-- "user research" in JD → "user research" in resume = match
-- "user research" in JD → "design" in resume = NOT a match (too generic)
-- "Figma" in JD → resume has no Figma mention = missing
-
-STEP 3: Calculate score = (number of matched keywords / total keywords extracted) × 100. Round to nearest integer.
-
-IMPORTANT: Be strict. Only count REAL matches. Do NOT be generous or inflate the score.
-
-RESUME:
----
-${enforcedTailored}
----
+Then check which keywords appear in the resume (exact match or very close synonym only). Generic matches do NOT count ("design" does NOT match "user research").
 
 JOB DESCRIPTION:
 ---
 ${jobDescription}
 ---
 
-Return ONLY valid JSON (no markdown, no explanation):
+RESUME:
+---
+${enforcedTailored}
+---
+
+Return ONLY valid JSON (no markdown):
 {
-  "total_keywords": 25,
-  "matched_count": 15,
-  "score": 60,
+  "all_keywords": ["keyword1", "keyword2", "keyword3", ...],
   "matched": ["keyword1", "keyword2"],
-  "missing": ["keyword3", "keyword4"],
-  "verdict": "one line summary"
+  "missing": ["keyword3"]
 }`;
 
       const scoreResponse = await callLLM(scorePrompt);
       let cleaned = scoreResponse.trim();
       if (cleaned.startsWith('\`\`\`')) cleaned = cleaned.replace(/^\`\`\`[a-z]*\n?/, '').replace(/\n?\`\`\`$/, '');
       const scoreData = JSON.parse(cleaned);
-      // Prefer calculating from counts if available (more reliable than LLM's own score)
-      if (scoreData.total_keywords && scoreData.matched_count) {
-        matchPct = Math.round((scoreData.matched_count / scoreData.total_keywords) * 100);
-      } else {
-        matchPct = scoreData.score || 0;
-      }
-      stillMissing = scoreData.missing || [];
-      atsVerdict = scoreData.verdict || '';
+
+      // AI extracted keywords — calculate score from the actual lists
+      const aiAll = scoreData.all_keywords || [];
+      const aiMatched = scoreData.matched || [];
+      const aiMissing = scoreData.missing || [];
+      const aiTotal = aiAll.length || (aiMatched.length + aiMissing.length);
+      const aiScore = aiTotal > 0 ? Math.round((aiMatched.length / aiTotal) * 100) : 0;
+
+      // Local keyword matching as cross-check
+      const localMatched = jdKeywords.filter(k => atsMatch(k, currentLower));
+      const localScore = jdKeywords.length > 0 ? Math.round((localMatched.length / jdKeywords.length) * 100) : 0;
+
+      // Use the LOWER score to prevent inflation
+      matchPct = Math.min(aiScore, localScore);
+      stillMissing = aiMissing;
+      atsVerdict = `AI: ${aiScore}% (${aiMatched.length}/${aiTotal}) | Local: ${localScore}% (${localMatched.length}/${jdKeywords.length})`;
+      console.log(chalk.gray(`    ${atsVerdict}`));
     } catch (e) {
+      // Fallback to local matching only
       const matched = jdKeywords.filter(k => atsMatch(k, currentLower));
       matchPct = Math.round((matched.length / jdKeywords.length) * 100);
       stillMissing = jdKeywords.filter(k => !atsMatch(k, currentLower));
+      atsVerdict = `Local: ${matchPct}% (${matched.length}/${jdKeywords.length})`;
     }
 
     console.log(chalk.cyan(`  Round ${round} score: ${matchPct}%`));
