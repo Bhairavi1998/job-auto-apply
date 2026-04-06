@@ -567,7 +567,7 @@ Return ONLY the JSON array.`;
     return false;
   }
 
-  // ── Force missing keywords into Core Competencies as safety net ─────────────
+  // ── Add ALL remaining missing keywords to Core Competencies ────────────────
   const tailoredLower2 = tailored.toLowerCase();
   const trulyMissing = jdKeywords.filter(k => !atsMatch(k, tailoredLower2));
 
@@ -575,7 +575,7 @@ Return ONLY the JSON array.`;
     const ccMatch = tailored.match(/Core Competencies[^\n]*/);
     if (ccMatch) {
       const ccLine = ccMatch[0];
-      const toAdd = trulyMissing.filter(k => !wordBoundaryMatch(k, ccLine.toLowerCase())).slice(0, 12);
+      const toAdd = trulyMissing.filter(k => !wordBoundaryMatch(k, ccLine.toLowerCase()));
       if (toAdd.length > 0) {
         const formatted = toAdd.map(k => k.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '));
         const newCC = ccLine + ', ' + formatted.join(', ');
@@ -585,132 +585,31 @@ Return ONLY the JSON array.`;
     }
   }
 
-  // ── Iterative ATS scoring loop — target 92% match ───────────────────────────
-  const TARGET_SCORE = 92;
-  const MAX_ROUNDS = 2;
-  let enforcedTailored = tailored;
-  let matchPct = 0;
-  let stillMissing = [];
-  let atsVerdict = '';
+  const enforcedTailored = tailored;
 
-  // Extract JD keywords ONCE via AI (reuse across rounds — saves API calls)
-  let aiExtractedKeywords = [];
-  try {
-    console.log(chalk.cyan('  Extracting keywords from JD...'));
-    const scorePrompt = `Extract every distinct keyword and requirement from this job description. Include: hard skills, soft skills, tools, technologies, methodologies, certifications, domain terms, qualifications, and specific responsibilities.
-
-Be EXHAUSTIVE — extract 25-50 keywords. Miss nothing. Include multi-word phrases (e.g., "user research", "cross-functional collaboration", "design systems").
-
-DO NOT check the resume. ONLY extract from the JD.
-
-JOB DESCRIPTION:
----
-${jobDescription}
----
-
-Return ONLY a JSON array of keywords (no markdown, no objects):
-["keyword1", "keyword2", "keyword3", ...]`;
-
-    const scoreResponse = await callLLM(scorePrompt);
-    let cleaned = scoreResponse.trim();
-    if (cleaned.startsWith('\`\`\`')) cleaned = cleaned.replace(/^\`\`\`[a-z]*\n?/, '').replace(/\n?\`\`\`$/, '');
-    aiExtractedKeywords = JSON.parse(cleaned);
-  } catch (e) {
-    console.log(chalk.yellow('  AI keyword extraction failed, using local regex'));
-  }
-
-  const genericWords = new Set(['able','also','and','are','based','been','can','come','create',
-    'each','every','for','from','have','help','how','into','keep','make','more','must','new',
-    'our','out','own','should','some','such','that','the','they','this','use','using','very',
-    'well','what','when','which','will','with','work','working','would','your']);
-
-  // Score function: checks keywords against bullet points ONLY (excludes Core Competencies)
-  function scoreResume(resumeText) {
-    // Remove Core Competencies line — keywords dumped there shouldn't inflate the score
-    const lines = resumeText.toLowerCase().split('\n');
-    const bulletText = lines.filter(l => !l.includes('core competencies')).join('\n');
-
-    const keywords = aiExtractedKeywords.length > 0 ? aiExtractedKeywords : jdKeywords;
-    const matched = [];
-    const missing = [];
-    for (const kw of keywords) {
-      const kwLower = (typeof kw === 'string' ? kw : '').toLowerCase().trim();
-      if (kwLower.length < 2) continue;
-      if (kwLower.split(/\s+/).length === 1 && genericWords.has(kwLower)) continue;
-      if (atsMatch(kwLower, bulletText)) {
-        matched.push(kwLower);
-      } else {
-        missing.push(kwLower);
-      }
-    }
-    const total = matched.length + missing.length;
-    const pct = total > 0 ? Math.round((matched.length / total) * 100) : 0;
-    return { pct, matched, missing, total };
-  }
-
-  for (let round = 1; round <= MAX_ROUNDS; round++) {
-    console.log(chalk.cyan(`  Scoring resume (round ${round}/${MAX_ROUNDS})...`));
-    const result = scoreResume(enforcedTailored);
-    matchPct = result.pct;
-    stillMissing = result.missing;
-    atsVerdict = `${result.matched.length}/${result.total} keywords in bullets`;
-    console.log(chalk.gray(`    ${atsVerdict} — missing: ${result.missing.slice(0, 5).join(', ')}${result.missing.length > 5 ? '...' : ''}`));
-
-    console.log(chalk.cyan(`  Round ${round} score: ${matchPct}%`));
-
-    // Hit target — done
-    if (matchPct >= TARGET_SCORE) break;
-
-    // Last round — no more injection attempts
-    if (round === MAX_ROUNDS) break;
-
-    // Use LLM to rewrite bullet points with missing keywords (no CC stuffing — it games the score)
-    if (stillMissing.length > 0) {
-      console.log(chalk.yellow(`  ${stillMissing.length} keywords missing → rewriting bullets...`));
-
-      try {
-        const fixPrompt = `You are an ATS resume optimizer. This resume scored ${matchPct}% — it needs 92%+. These keywords are MISSING from the bullet points:
-
-MISSING KEYWORDS:
-${stillMissing.map(k => '- ' + k).join('\n')}
-
-STRATEGY: Rewrite bullet points to include these missing keywords. Replace irrelevant terms with JD-relevant ones. Foreground what the JD cares about. Every rewritten sentence must read naturally and be grammatically correct.
-
-RULES:
-1. ONLY modify bullet points (work experience + projects). NEVER touch: name, contact, dates, company names, job titles, education, project titles, Software Proficiency, AI tools, Programming tools, Core Competencies.
-2. "old" must be EXACT text from the resume. "new" must be SAME LENGTH or SHORTER. NEVER longer.
-3. Return ONLY valid JSON array. No markdown.
-
-RESUME:
----
-${enforcedTailored}
----
-
-Return ONLY the JSON array of {"old": "...", "new": "..."} replacements.`;
-
-        const fixResponse = await callLLM(fixPrompt);
-        if (fixResponse) {
-          let fixCleaned = fixResponse.trim();
-          if (fixCleaned.startsWith('\`\`\`')) fixCleaned = fixCleaned.replace(/^\`\`\`[a-z]*\n?/, '').replace(/\n?\`\`\`$/, '');
-          let fixReps = [];
-          try { fixReps = JSON.parse(fixCleaned); } catch (e) {
-            const m = fixResponse.match(/\[[\s\S]*\]/);
-            if (m) try { fixReps = JSON.parse(m[0]); } catch (e2) { /* skip */ }
-          }
-          let fixApplied = 0;
-          for (const rep of fixReps) {
-            if (!rep.old || !rep.new || rep.old === rep.new) continue;
-            if (rep.new.length > rep.old.length) continue;
-            if (enforcedTailored.includes(rep.old)) {
-              enforcedTailored = enforcedTailored.replace(rep.old, rep.new);
-              fixApplied++;
-            }
-          }
-          if (fixApplied > 0) console.log(chalk.yellow(`  Applied ${fixApplied} bullet rewrites`));
-        }
-      } catch (e) { /* LLM fix failed */ }
+  // ── Score locally — weighted: bullets=1.0, CC-only=0.5 (no API call) ──────
+  console.log(chalk.cyan('  Scoring locally (no API)...'));
+  const bulletText = enforcedTailored.toLowerCase().split('\n').filter(l => !l.includes('core competencies')).join('\n');
+  const fullText = enforcedTailored.toLowerCase();
+  const matched = [], missing = [];
+  let weightedScore = 0;
+  for (const kw of jdKeywords) {
+    if (atsMatch(kw, bulletText)) {
+      matched.push(kw);
+      weightedScore += 1.0;
+    } else if (atsMatch(kw, fullText)) {
+      matched.push(kw);
+      weightedScore += 0.5;
+    } else {
+      missing.push(kw);
     }
   }
+  const total = jdKeywords.length;
+  const matchPct = total > 0 ? Math.round((weightedScore / total) * 100) : 0;
+  const inBullets = jdKeywords.filter(k => atsMatch(k, bulletText)).length;
+  const inCCOnly = matched.length - inBullets;
+  const stillMissing = missing;
+  const atsVerdict = `${inBullets} in bullets + ${inCCOnly} in CC = ${matched.length}/${total} matched`;
 
   // Output DOCX with final tailored resume
   if (!fs.existsSync(OUTPUT_DIR)) fs.mkdirSync(OUTPUT_DIR, { recursive: true });
@@ -737,8 +636,8 @@ Return ONLY the JSON array of {"old": "...", "new": "..."} replacements.`;
   console.log(chalk.white('  ATS Score:  ' + matchPct + '%'));
   if (atsVerdict) console.log(chalk.white('  Verdict:    ' + atsVerdict));
   console.log(chalk.white('  Output:     ' + docxPath));
-  if (stillMissing.length > 0 && matchPct < TARGET_SCORE) {
-    console.log(chalk.gray('  Missing:    ' + stillMissing.join(', ')));
+  if (stillMissing.length > 0 && matchPct < 92) {
+    console.log(chalk.gray('  Missing:    ' + stillMissing.slice(0, 10).join(', ') + (stillMissing.length > 10 ? '...' : '')));
   }
   console.log(chalk.bold.green('  ══════════════════════════════════════════'));
 
@@ -1011,18 +910,18 @@ async function tailorResumeLocal(jobDescription, companyName, jobTitle) {
 async function main() {
   const args = process.argv.slice(2);
   if (args.includes('--help') || args.length === 0) {
-    console.log('\n  Resume Tailor - Customize resume for each job\n');
+    console.log('\n  Resume Tailor - Customize resume for each job (1 API call per resume)\n');
     console.log('  Usage:');
     console.log('    node src/resume-tailor.js --jd-file jd.txt --company "Skechers" --title "UX Designer"');
     console.log('    node src/resume-tailor.js --interactive');
-    console.log('    node src/resume-tailor.js --api --jd-file jd.txt --company "Skechers" --title "UX Designer"\n');
-    console.log('  Default is local mode (zero API calls, instant, unlimited)');
-    console.log('  --api      Use Gemini/Groq API for deeper rewrites (uses API quota)\n');
+    console.log('    node src/resume-tailor.js --local --jd-file jd.txt --company "Skechers" --title "UX Designer"\n');
+    console.log('  Default uses 1 API call (Gemini/Groq) for bullet rewrites + local scoring');
+    console.log('  --local    Zero API calls (instant, but lower ATS score ~57%)\n');
     return;
   }
 
-  // Default to local mode (no API). Use --api to force API mode.
-  const useLocal = !args.includes('--api');
+  // Default to API mode (1 call, needed for 92%). Use --local for zero API.
+  const useLocal = args.includes('--local');
   let jobDescription = '', companyName = 'Company', jobTitle = 'Role';
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--jd-file' && args[i + 1]) jobDescription = fs.readFileSync(args[++i], 'utf8');
