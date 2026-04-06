@@ -587,7 +587,7 @@ Return ONLY the JSON array.`;
 
   // ── Iterative ATS scoring loop — target 92% match ───────────────────────────
   const TARGET_SCORE = 92;
-  const MAX_ROUNDS = 5;
+  const MAX_ROUNDS = 2;
   let enforcedTailored = tailored;
   let matchPct = 0;
   let stillMissing = [];
