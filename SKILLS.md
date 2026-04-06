@@ -92,24 +92,22 @@ Then enter company name, job title, and paste the job description.
 ## What It Does
 - Reads your base resume from `resume/Bhairavi Jangale Resume.docx`
 - Sends resume + job description to AI (Gemini 2.5 Flash, Groq as backup)
-- **ONLY swaps keywords** — keeps the exact same sentence structure and description
-- Does NOT rewrite or rephrase bullet points — only replaces specific words with JD keywords
-- If the JD has a critical requirement completely missing from the resume, ASK the user before adding
+- Rewrites bullet points to maximize ATS keyword match with the target JD
+- Replaces irrelevant skills/terms with JD-relevant ones (e.g., "texture baking" → "research synthesis")
 - Preserves: name, contact, dates, company names, job titles, education, project titles
 - Target: 92%+ keyword match with the job description
 
 ## Resume Tailoring Rules
-- Swap keywords in ALL bullet points — both one-line and 1.5-line
+- Rewrite ALL bullet points to foreground JD-relevant activities and skills
 - Each bullet must stay EXACTLY the same character count as original
-- To maintain length: swap keywords + trim filler words ("and", "the", "that", "also") to compensate
-- Example: "built components" → "built design systems" (swap keyword, trim filler if needed)
-- DO NOT rewrite entire sentences or change the meaning
-- **NEVER DELETE or REMOVE any existing keywords, skills, or technical terms from the original resume. Every original keyword MUST stay.**
-- Only two allowed operations: (a) ADD a JD keyword naturally into the sentence, or (b) REPLACE a generic/filler word with a JD keyword — NEVER replace an existing skill/tool/method with another.
-- The complete sentence MUST still make grammatical sense and read naturally after changes.
+- Highlights lines should lead with the most JD-relevant experience
+- Replace irrelevant technical terms with JD-relevant ones (keep sentence natural)
+- Rewrite Core Competencies COMPLETELY to list skills from the JD
+- If a bullet has both relevant and irrelevant content, expand relevant part and compress irrelevant part
+- Every rewritten sentence must be grammatically correct and read naturally
+- DO NOT touch: Software Proficiency, AI tools, Programming tools lines
 - Target: 92%+ keyword match with job description
-- Core Competencies line catches any remaining missing keywords
-- If a complete sentence/requirement from the JD is entirely missing (not just a keyword), NOTIFY user and ask permission before adding
+- Iterative scoring loop: score → fix missing keywords → re-score (up to 5 rounds)
 
 ## API Keys (in .env)
 - `GEMINI_API_KEY` - Primary (Gemini 2.5 Flash, ~750 resumes/day free)

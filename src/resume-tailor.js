@@ -386,49 +386,53 @@ async function tailorResume(jobDescription, companyName, jobTitle) {
   console.log(chalk.cyan('  Generating tailored resume with Gemini 2.5 Flash...'));
   if (skillsRules) console.log(chalk.gray('  Following SKILLS.md formatting rules'));
 
-  const prompt = `You are an ATS resume keyword optimizer. You MUST follow EVERY rule in SKILLS.md below. Violations will be rejected.
+  const prompt = `You are an expert ATS resume optimizer. Your goal: make this resume score 92%+ against the job description.
 
 ═══════════════════════════════════════════════════════════
-SKILLS.MD RULES (MANDATORY — follow these EXACTLY):
+SKILLS.MD RULES (MANDATORY — character counts must match):
 ═══════════════════════════════════════════════════════════
 ${skillsRules}
 ═══════════════════════════════════════════════════════════
 
-ACTUAL CHARACTER COUNTS PER LINE (verify your replacements match):
+ACTUAL CHARACTER COUNTS PER LINE (your replacements MUST match these):
 ${lineLengths.join('\n')}
 
-TASK: Find bullet points where you can ADD or SWAP keywords from the job description.
-Return a JSON array of text replacements.
-
-KEYWORDS TO ADD:
+KEYWORDS MISSING FROM RESUME:
 ${missingKeywords.map(k => '- ' + k).join('\n')}
 
-STRICT RULES (violating ANY rule = invalid output):
-1. Only modify bullet points and Core Competencies. NEVER change name, contact, company names, dates, job titles, education, project titles, or Skills lines (Software Proficiency, AI tools, Programming tools).
-2. NEVER DELETE or REMOVE any existing keywords, skills, or technical terms from the original resume. Every original keyword MUST stay in the sentence.
-3. You may ONLY: (a) ADD a JD keyword naturally into the sentence, or (b) REPLACE a generic/filler word with a JD keyword — NEVER replace an existing skill/tool/method with another.
-4. The complete sentence MUST still make grammatical sense and read naturally after your change.
-5. The "old" field must be EXACT text from the resume (character for character).
-6. The "new" field MUST be the SAME character count or SHORTER than "old". Count the characters. NEVER make it longer.
-7. Each bullet MUST stay at the EXACT character count specified in SKILLS.md above. Pad or trim filler words ("and", "the", "that", "also", "to") to hit the exact count.
-8. DO NOT touch: Software Proficiency, AI tools, Programming tools lines. ONLY Core Competencies can be modified among skills.
-9. Return ONLY valid JSON. No markdown, no explanation, no code fences.
-
-Example:
-[
-  {"old": "built components library", "new": "built design systems library"},
-  {"old": "created prototypes in Figma", "new": "created interactive prototypes in Figma"}
-]
+JOB DESCRIPTION:
+---
+${jobDescription}
+---
 
 RESUME:
 ---
 ${resumeLines.join('\n')}
 ---
 
-JOB DESCRIPTION:
----
-${jobDescription}
----
+YOUR TASK: Rewrite bullet points to maximize keyword match with the JD. Return JSON replacements.
+
+STRATEGY (do ALL of these):
+1. REWRITE Highlights lines to lead with the most JD-relevant experience. Foreground skills the JD cares about.
+2. REWRITE bullet points to foreground JD-relevant activities. If a bullet mentions both relevant and irrelevant work, expand the relevant part and compress the irrelevant part.
+3. REPLACE irrelevant technical terms with JD-relevant ones. E.g., if the JD is for UX Research, replace "texture baking" → "research synthesis", "UV mapping" → "affinity mapping". Keep the sentence natural.
+4. REWRITE Core Competencies COMPLETELY to list skills from the JD. Drop design-only keywords and add research/role-specific keywords.
+5. Keep what's already relevant — if a bullet already matches the JD well, don't change it.
+
+HARD RULES:
+1. NEVER change: name, contact info, company names, dates, job titles, education, project titles.
+2. DO NOT touch: Software Proficiency, AI tools, Programming tools lines.
+3. The "old" field must be EXACT text from the resume (character for character).
+4. The "new" field MUST be SAME character count or SHORTER than "old". Count carefully. NEVER longer.
+5. Every rewritten sentence must be grammatically correct and read naturally.
+6. Each bullet MUST stay at the EXACT character count from SKILLS.md. Adjust filler words to hit the count.
+7. Return ONLY valid JSON array. No markdown, no explanation.
+
+Example:
+[
+  {"old": "Executed UV mapping, texture baking, and lighting setups for photorealistic renders", "new": "Conducted user interviews, surveys, and card sorting to validate design decisions"},
+  {"old": "Core Competencies – Interaction Design, Information Architecture", "new": "Core Competencies – User Research, Usability Testing, Research Synthesis"}
+]
 
 Return ONLY the JSON array.`;
 
@@ -452,27 +456,14 @@ Return ONLY the JSON array.`;
 
   console.log(chalk.cyan('  AI suggested ' + replacements.length + ' keyword swaps'));
 
-  // Apply replacements with strict validation per SKILLS.md
+  // Apply replacements — only reject if new text is longer than old (char count violation)
   let tailored = resumeText;
   let appliedCount = 0;
   let rejectedCount = 0;
   for (const rep of replacements) {
     if (!rep.old || !rep.new || rep.old === rep.new) continue;
-    // Reject if new text is longer than old (violates SKILLS.md char count rules)
     if (rep.new.length > rep.old.length) {
-      console.log(chalk.yellow(`  Rejected (too long +${rep.new.length - rep.old.length} chars): "${rep.new.substring(0, 50)}..."`));
-      rejectedCount++;
-      continue;
-    }
-    // Reject if existing skills/tools are removed (check important words from old that vanish in new)
-    const oldWords = rep.old.toLowerCase().split(/\s+/).filter(w => w.length > 3);
-    const newLower = rep.new.toLowerCase();
-    const skillTerms = ['figma', 'sketch', 'adobe', 'jira', 'miro', 'react', 'html', 'css', 'python', 'swift',
-      'usability', 'wireframe', 'prototype', 'accessibility', 'heuristic', 'stakeholder', 'agile', 'scrum',
-      'analytics', 'research', 'design', 'ux', 'ui', 'user', 'interaction', 'visual', 'responsive'];
-    const removedSkill = oldWords.find(w => skillTerms.some(s => w.includes(s)) && !newLower.includes(w));
-    if (removedSkill) {
-      console.log(chalk.yellow(`  Rejected (removes "${removedSkill}"): "${rep.old.substring(0, 50)}..."`));
+      console.log(chalk.yellow(`  Rejected (+${rep.new.length - rep.old.length} chars): "${rep.new.substring(0, 60)}..."`));
       rejectedCount++;
       continue;
     }
@@ -665,18 +656,17 @@ Return ONLY valid JSON (no markdown, no explanation):
 
       // Ask LLM to swap missing keywords into bullet points
       try {
-        const fixPrompt = `You are an ATS resume keyword optimizer. The resume below is MISSING these keywords. Add as many as possible.
+        const fixPrompt = `You are an ATS resume optimizer. This resume scored ${matchPct}% — it needs 92%+. These keywords are MISSING:
 
-MISSING KEYWORDS (must add these):
+MISSING KEYWORDS:
 ${stillMissing.map(k => '- ' + k).join('\n')}
 
+STRATEGY: Rewrite bullet points to include these missing keywords. Replace irrelevant terms with JD-relevant ones. Rewrite Core Competencies to include missing skills. Every changed sentence must read naturally.
+
 RULES:
-1. Only modify bullet points and Core Competencies. NEVER touch name, contact, dates, company names, job titles, education, project titles, Software Proficiency, AI tools, Programming tools.
-2. NEVER DELETE any existing keywords/skills/tools from the resume. Every original word MUST stay.
-3. ONLY: (a) REPLACE generic/filler words with a missing keyword, or (b) ADD a missing keyword naturally.
-4. The "new" field must be SAME LENGTH or SHORTER than "old". NEVER longer.
-5. The sentence must still make grammatical sense.
-6. Return ONLY valid JSON array. No markdown.
+1. NEVER touch: name, contact, dates, company names, job titles, education, project titles, Software Proficiency, AI tools, Programming tools.
+2. "old" must be EXACT text from the resume. "new" must be SAME LENGTH or SHORTER. NEVER longer.
+3. Return ONLY valid JSON array. No markdown.
 
 RESUME:
 ---
