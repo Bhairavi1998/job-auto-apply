@@ -551,11 +551,13 @@ Return ONLY the JSON array.`;
   };
 
   function atsMatch(keyword, text) {
+    // Exact match (most reliable)
     if (text.includes(keyword)) return true;
+    // Close synonym match (curated list only)
     const syns = synonyms[keyword] || [];
     for (const syn of syns) { if (text.includes(syn)) return true; }
-    const stem = keyword.replace(/(ing|tion|ment|ive|ity|able|ful|ness|er|ed|es|s)$/, '');
-    if (stem.length > 3 && text.includes(stem)) return true;
+    // No stem matching — it's too loose and inflates scores
+    // e.g., "design" stem matches "designer", "designed", "redesign" etc.
     return false;
   }
 
