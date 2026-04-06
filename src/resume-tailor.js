@@ -755,18 +755,250 @@ Return ONLY the JSON array of {"old": "...", "new": "..."} replacements.`;
   return { docxPath, matchPct };
 }
 
+// ── LOCAL MODE: Zero API calls, pure rule-based ────────────────────────────
+
+function generateVariants(word) {
+  const w = word.toLowerCase().trim();
+  const variants = new Set([w]);
+  if (w.endsWith('e')) {
+    variants.add(w + 'd'); variants.add(w.slice(0, -1) + 'ing'); variants.add(w + 'r'); variants.add(w + 's');
+  } else if (w.endsWith('y')) {
+    variants.add(w.slice(0, -1) + 'ies'); variants.add(w.slice(0, -1) + 'ied');
+  } else {
+    variants.add(w + 'ing'); variants.add(w + 'ed'); variants.add(w + 'er'); variants.add(w + 's');
+    variants.add(w + 'ion'); variants.add(w + 'tion'); variants.add(w + 'ive'); variants.add(w + 'ment');
+  }
+  const suffixes = ['ing', 'tion', 'sion', 'ment', 'ive', 'ity', 'able', 'ful', 'ness', 'er', 'or', 'ed', 'es', 's', 'ly'];
+  for (const suf of suffixes) {
+    if (w.endsWith(suf) && w.length > suf.length + 2) {
+      const stem = w.slice(0, -suf.length);
+      variants.add(stem); variants.add(stem + 'ing'); variants.add(stem + 'ed');
+      variants.add(stem + 'er'); variants.add(stem + 's'); variants.add(stem + 'ion');
+      variants.add(stem + 'tion'); variants.add(stem + 'ive'); variants.add(stem + 'e');
+    }
+  }
+  if (w.includes('-')) variants.add(w.replace(/-/g, ' '));
+  if (w.includes(' ')) variants.add(w.replace(/ /g, '-'));
+  return [...variants].filter(v => v.length > 2);
+}
+
+async function tailorResumeLocal(jobDescription, companyName, jobTitle) {
+  console.log(chalk.cyan('\n  ┌─────────────────────────────────────────┐'));
+  console.log(chalk.cyan('  │  LOCAL MODE — Zero API calls            │'));
+  console.log(chalk.cyan('  └─────────────────────────────────────────┘'));
+
+  console.log(chalk.cyan('\n  Reading your resume...'));
+  const resumeText = await getResumeText();
+  const normalizeText = (t) => t.replace(/[\u2010-\u2015\u2212]/g, '-').replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"');
+  const jdLower = normalizeText(jobDescription).toLowerCase();
+  const resumeLower = normalizeText(resumeText).toLowerCase();
+
+  // Extract keywords from JD
+  const extractedPhrases = new Set();
+  const phrasePatterns = [
+    /\b(figma|sketch|adobe xd|jira|miro|invision|zeplin|framer|after effects|blender|unreal engine|unity)\b/gi,
+    /\b(ux design(?:er)?|ui design(?:er)?|product design(?:er)?|interaction design(?:er)?|visual design(?:er)?|motion design)\b/gi,
+    /\b(user[- ]centered design|design thinking|information architecture|design systems?|style guides?)\b/gi,
+    /\b(wireframes?|wireframing|prototyp(?:es?|ing)|rapid prototyping|high[- ]fidelity|mockups?|user flows?)\b/gi,
+    /\b(usability testing|a\/b testing|user research|heuristic evaluation|design critiques?)\b/gi,
+    /\b(responsive design|accessibility|wcag|inclusive design)\b/gi,
+    /\b(agile|scrum|iterative|design sprints?|cross[- ]functional|end[- ]to[- ]end)\b/gi,
+    /\b(data[- ]driven|qualitative|quantitative|analytics|experimentation)\b/gi,
+    /\b(collaborat(?:e|ion|ive)|communicat(?:e|ion)|present(?:ation)?s?|stakeholder|mentor(?:ship|ing)?)\b/gi,
+    /\b(problem[- ]solving|attention to detail|leadership|strategic thinking)\b/gi,
+    /\b(e[- ]?commerce|marketplace|customer (?:experience|journey)|conversion|brand|enterprise)\b/gi,
+    /\b(product lifecycle|shipped? (?:features?|products?)|deploy(?:ment)?|launch)\b/gi,
+    /\b(html|css|react|swift|python|javascript|api|ai|machine learning)\b/gi,
+    /\b(interaction models?|technical constraints?|business (?:goals|objectives))\b/gi,
+    /\b(design documentation|production[- ]ready|component[- ]based|content hierarchy)\b/gi,
+    /\b(human[- ]centered|human[- ]computer interaction)\b/gi,
+    /\b(design process|design principles?|design patterns?)\b/gi,
+    /\b(service design|conceptual design|systems thinking)\b/gi,
+    /\b(interviews?|surveys?|diary stud(?:y|ies)|card sorting|affinity (?:map(?:ping)?|diagram(?:ming)?))\b/gi,
+    /\b(thematic analysis|research synthesis|research plan(?:s|ning)?|research report(?:s|ing)?)\b/gi,
+    /\b(participant recruitment|moderat(?:e|ing|ion)|ethnograph(?:y|ic))\b/gi,
+    /\b(competitive analysis|benchmark(?:ing)?|contextual inquiry)\b/gi,
+    /\b(persona(?:s)?|journey map(?:s|ping)?|empathy map(?:s|ping)?|storyboard(?:s|ing)?)\b/gi,
+    /\b(cognitive walkthrough|tree testing|first[- ]click testing)\b/gi,
+    /\b(sus|system usability scale|ueq|task completion|success rate)\b/gi,
+    /\b(mixed[- ]methods|triangulat(?:e|ion))\b/gi,
+    /\b(internal documentation|documentation|research ops)\b/gi,
+    /\b(psychology|cognitive science|behavioral science)\b/gi,
+    /\b(roadmap(?:s)?|okr(?:s)?|kpi(?:s)?|metrics|roi)\b/gi,
+    /\b(prioriti(?:ze|zation)|backlog|sprint(?:s)?|retrospective(?:s)?)\b/gi,
+  ];
+
+  for (const pattern of phrasePatterns) {
+    let m;
+    while ((m = pattern.exec(jdLower)) !== null) {
+      extractedPhrases.add(m[0].toLowerCase().trim());
+    }
+  }
+  if (jobTitle) extractedPhrases.add(jobTitle.toLowerCase());
+
+  const junk = new Set(['the','and','for','with','that','this','from','into','also','will','have','been',
+    'across','where','their','about','your','when','what','which','they','than','each',
+    'between','through','during','before','after','within','using','based','related']);
+
+  const jdKeywords = [...extractedPhrases].filter(k => {
+    if (k.length < 3 || k.includes(',')) return false;
+    const words = k.split(/\s+/);
+    return !(words.every(w => junk.has(w)) || (words.length === 1 && junk.has(words[0])));
+  });
+
+  console.log(chalk.cyan('  Extracted ' + jdKeywords.length + ' keywords from JD'));
+
+  // Word-boundary matching
+  function wordBound(term, txt) {
+    const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('\\b' + escaped + '\\b', 'i').test(txt);
+  }
+
+  const synonymTable = {
+    'prototyping': ['prototype', 'prototypes', 'prototyped'],
+    'prototype': ['prototyping', 'prototypes'],
+    'wireframing': ['wireframes', 'wireframe'],
+    'wireframes': ['wireframing', 'wireframe'],
+    'collaborate': ['collaboration', 'collaborative', 'collaborating', 'collaborated'],
+    'collaboration': ['collaborate', 'collaborative', 'collaborating', 'collaborated'],
+    'collaborative': ['collaborate', 'collaboration'],
+    'communicate': ['communication', 'communicating'],
+    'communication': ['communicate', 'communicating'],
+    'iterate': ['iterative', 'iterating', 'iteration'],
+    'iterative': ['iterate', 'iterating'],
+    'user-centered': ['user centered', 'human-centered', 'human centered'],
+    'human-centered': ['human centered', 'user-centered', 'user centered'],
+    'usability testing': ['usability test', 'user testing'],
+    'user research': ['user researcher', 'ux research'],
+    'design systems': ['design system', 'component library'],
+    'cross-functional': ['cross functional', 'multidisciplinary'],
+    'end-to-end': ['end to end', 'full lifecycle'],
+    'stakeholder': ['stakeholders'],
+    'accessibility': ['accessible', 'wcag', 'inclusive'],
+    'persona': ['personas'],
+    'personas': ['persona'],
+    'interviews': ['interview', 'interviewing'],
+    'interview': ['interviews'],
+    'surveys': ['survey'],
+    'survey': ['surveys'],
+    'documentation': ['documenting', 'documented'],
+    'analytics': ['analytical', 'analysis'],
+    'analysis': ['analytics', 'analyze'],
+    'human-computer interaction': ['hci', 'human computer interaction'],
+  };
+
+  function localMatch(keyword, text) {
+    if (wordBound(keyword, text)) return true;
+    const syns = synonymTable[keyword] || [];
+    for (const syn of syns) { if (wordBound(syn, text)) return true; }
+    return false;
+  }
+
+  // Swap word forms in resume to match JD's exact wording
+  let tailored = resumeText;
+  let swapCount = 0;
+  for (const jdKw of jdKeywords) {
+    if (localMatch(jdKw, tailored.toLowerCase())) continue;
+    const jdVariants = generateVariants(jdKw);
+    for (const variant of jdVariants) {
+      if (wordBound(variant, resumeLower) && variant !== jdKw) {
+        const regex = new RegExp('\\b' + variant.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'gi');
+        const match = tailored.match(regex);
+        if (match && match[0] && Math.abs(match[0].length - jdKw.length) <= 5) {
+          let replacement = jdKw;
+          if (match[0][0] === match[0][0].toUpperCase()) {
+            replacement = replacement.charAt(0).toUpperCase() + replacement.slice(1);
+          }
+          tailored = tailored.replace(match[0], replacement);
+          swapCount++;
+          break;
+        }
+      }
+    }
+  }
+  console.log(chalk.cyan('  Swapped ' + swapCount + ' word forms to match JD'));
+
+  // Rewrite Core Competencies with JD keywords
+  const ccMatch = tailored.match(/Core Competencies[^\n]*/);
+  if (ccMatch) {
+    const tools = new Set(['figma','sketch','adobe','jira','miro','blender','unity','react','python',
+      'html','css','javascript','swift','after effects','unreal engine']);
+    const ccKeywords = jdKeywords.filter(k => k.length >= 4 && !tools.has(k));
+    if (ccKeywords.length > 0) {
+      const formatted = ccKeywords.slice(0, 15).map(k =>
+        k.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
+      );
+      tailored = tailored.replace(ccMatch[0], 'Core Competencies – ' + formatted.join(', '));
+      console.log(chalk.cyan('  Rewrote Core Competencies with ' + formatted.length + ' JD keywords'));
+    }
+  }
+
+  // Score: only count keywords in bullet points (not Core Competencies)
+  const bulletText = tailored.toLowerCase().split('\n').filter(l => !l.includes('core competencies')).join('\n');
+  const matched = [], missing = [];
+  for (const kw of jdKeywords) {
+    (localMatch(kw, bulletText) ? matched : missing).push(kw);
+  }
+  const total = matched.length + missing.length;
+  const matchPct = total > 0 ? Math.round((matched.length / total) * 100) : 0;
+
+  // Generate DOCX
+  if (!fs.existsSync(OUTPUT_DIR)) fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+  const safeName = (companyName || 'Company').replace(/[^a-zA-Z0-9]/g, '_') + '_' + (jobTitle || 'Role').replace(/[^a-zA-Z0-9]/g, '_');
+  const docxPath = path.join(OUTPUT_DIR, safeName + '_Resume.docx');
+  const origLines = resumeText.split('\n');
+  console.log(chalk.cyan('  Applying changes to your original resume template...'));
+  await createTailoredDocx(resumeText, tailored, docxPath);
+
+  const finalAllLines = tailored.split('\n');
+  const changes = [];
+  for (let i = 0; i < Math.min(origLines.length, finalAllLines.length); i++) {
+    if (origLines[i].trim() !== finalAllLines[i].trim() && origLines[i].trim().length > 0) {
+      changes.push({ line: i + 1, before: origLines[i].trim(), after: finalAllLines[i].trim() });
+    }
+  }
+
+  console.log(chalk.bold.green('\n  ══════════════════════════════════════════'));
+  console.log(chalk.bold.green('  ✓ RESUME TAILORED (LOCAL MODE)'));
+  console.log(chalk.bold.green('  ══════════════════════════════════════════'));
+  console.log(chalk.white('  Company:    ' + companyName));
+  console.log(chalk.white('  Job Title:  ' + jobTitle));
+  console.log(chalk.white('  ATS Score:  ' + matchPct + '% (' + matched.length + '/' + total + ' keywords in bullets)'));
+  console.log(chalk.white('  Swaps:      ' + swapCount + ' word forms matched to JD'));
+  console.log(chalk.white('  Output:     ' + docxPath));
+  if (missing.length > 0) {
+    console.log(chalk.gray('  Missing:    ' + missing.slice(0, 10).join(', ') + (missing.length > 10 ? '...' : '')));
+  }
+  console.log(chalk.bold.green('  ══════════════════════════════════════════'));
+
+  console.log(chalk.bold.cyan('\n  Changes Made (' + changes.length + '):'));
+  console.log(chalk.white('  ────────────────────────────────────────'));
+  for (const c of changes) {
+    console.log(chalk.red('  - ' + c.before.substring(0, 90) + (c.before.length > 90 ? '...' : '')));
+    console.log(chalk.green('  + ' + c.after.substring(0, 90) + (c.after.length > 90 ? '...' : '')));
+    console.log('');
+  }
+  console.log(chalk.white('  ────────────────────────────────────────\n'));
+
+  return { docxPath, matchPct };
+}
+
 // ── CLI ─────────────────────────────────────────────────────────────────────
 
 async function main() {
   const args = process.argv.slice(2);
   if (args.includes('--help') || args.length === 0) {
-    console.log('\n  Resume Tailor - Customize resume for each job (90%+ ATS match)\n');
+    console.log('\n  Resume Tailor - Customize resume for each job\n');
     console.log('  Usage:');
-    console.log('    node src/resume-tailor.js --interactive');
-    console.log('    node src/resume-tailor.js --jd-file jd.txt --company "Skechers" --title "UX Designer"\n');
+    console.log('    node src/resume-tailor.js --local --jd-file jd.txt --company "Skechers" --title "UX Designer"');
+    console.log('    node src/resume-tailor.js --jd-file jd.txt --company "Skechers" --title "UX Designer"');
+    console.log('    node src/resume-tailor.js --local --interactive');
+    console.log('    node src/resume-tailor.js --interactive\n');
+    console.log('  --local    Local mode (zero API calls, instant, unlimited)\n');
     return;
   }
 
+  const useLocal = args.includes('--local');
   let jobDescription = '', companyName = 'Company', jobTitle = 'Role';
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--jd-file' && args[i + 1]) jobDescription = fs.readFileSync(args[++i], 'utf8');
@@ -791,8 +1023,13 @@ async function main() {
   }
 
   if (!jobDescription.trim()) { console.log(chalk.red('  No JD provided. Use --jd-file or --interactive')); return; }
-  await tailorResume(jobDescription, companyName, jobTitle);
+
+  if (useLocal) {
+    await tailorResumeLocal(jobDescription, companyName, jobTitle);
+  } else {
+    await tailorResume(jobDescription, companyName, jobTitle);
+  }
 }
 
 main().catch(function(err) { console.error(chalk.red('Error: ' + err.message)); process.exit(1); });
-module.exports = { tailorResume };
+module.exports = { tailorResume, tailorResumeLocal };
