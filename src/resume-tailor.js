@@ -588,7 +588,7 @@ Return ONLY the JSON array.`;
 
   // ── Iterative ATS scoring loop — target 92% match ───────────────────────────
   const TARGET_SCORE = 92;
-  const MAX_ROUNDS = 3;
+  const MAX_ROUNDS = 5;
   let enforcedTailored = tailored;
   let matchPct = 0;
   let stillMissing = [];
@@ -611,7 +611,7 @@ STEP 2: For EACH extracted keyword, check if it appears in the resume as an EXAC
 
 STEP 3: Calculate score = (number of matched keywords / total keywords extracted) × 100. Round to nearest integer.
 
-IMPORTANT: Be strict. Only count REAL matches. A 45-65% score is normal for a tailored resume. Scores above 85% should be rare. Do NOT be generous.
+IMPORTANT: Be strict. Only count REAL matches. Do NOT be generous or inflate the score.
 
 RESUME:
 ---
@@ -659,19 +659,67 @@ Return ONLY valid JSON (no markdown, no explanation):
     // Last round — no more injection attempts
     if (round === MAX_ROUNDS) break;
 
-    // Inject AI-identified missing keywords into Core Competencies for next round
+    // Strategy: use LLM to make targeted swaps for missing keywords, then inject remainder into CC
     if (stillMissing.length > 0) {
+      console.log(chalk.yellow(`  ${stillMissing.length} keywords missing → fixing with targeted swaps...`));
+
+      // Ask LLM to swap missing keywords into bullet points
+      try {
+        const fixPrompt = `You are an ATS resume keyword optimizer. The resume below is MISSING these keywords. Add as many as possible.
+
+MISSING KEYWORDS (must add these):
+${stillMissing.map(k => '- ' + k).join('\n')}
+
+RULES:
+1. Only modify bullet points and Core Competencies. NEVER touch name, contact, dates, company names, job titles, education, project titles, Software Proficiency, AI tools, Programming tools.
+2. NEVER DELETE any existing keywords/skills/tools from the resume. Every original word MUST stay.
+3. ONLY: (a) REPLACE generic/filler words with a missing keyword, or (b) ADD a missing keyword naturally.
+4. The "new" field must be SAME LENGTH or SHORTER than "old". NEVER longer.
+5. The sentence must still make grammatical sense.
+6. Return ONLY valid JSON array. No markdown.
+
+RESUME:
+---
+${enforcedTailored}
+---
+
+Return ONLY the JSON array of {"old": "...", "new": "..."} replacements.`;
+
+        const fixResponse = await callLLM(fixPrompt);
+        if (fixResponse) {
+          let fixCleaned = fixResponse.trim();
+          if (fixCleaned.startsWith('\`\`\`')) fixCleaned = fixCleaned.replace(/^\`\`\`[a-z]*\n?/, '').replace(/\n?\`\`\`$/, '');
+          let fixReps = [];
+          try { fixReps = JSON.parse(fixCleaned); } catch (e) {
+            const m = fixResponse.match(/\[[\s\S]*\]/);
+            if (m) try { fixReps = JSON.parse(m[0]); } catch (e2) { /* skip */ }
+          }
+          let fixApplied = 0;
+          for (const rep of fixReps) {
+            if (!rep.old || !rep.new || rep.old === rep.new) continue;
+            if (rep.new.length > rep.old.length) continue;
+            if (enforcedTailored.includes(rep.old)) {
+              enforcedTailored = enforcedTailored.replace(rep.old, rep.new);
+              fixApplied++;
+            }
+          }
+          if (fixApplied > 0) console.log(chalk.yellow(`  Applied ${fixApplied} targeted swaps for missing keywords`));
+        }
+      } catch (e) { /* LLM fix failed, fall through to CC injection */ }
+
+      // Inject any still-missing keywords into Core Competencies
       const ccMatch2 = enforcedTailored.match(/Core Competencies[^\n]*/);
       if (ccMatch2) {
         const ccLine2 = ccMatch2[0];
+        const currentLower2 = enforcedTailored.toLowerCase();
         const toAdd2 = stillMissing
-          .filter(k => k.length <= 30 && !ccLine2.toLowerCase().includes(k.toLowerCase()))
-          .slice(0, 8);
+          .filter(k => k.length <= 30 && !currentLower2.includes(k.toLowerCase()))
+          .slice(0, 10);
         if (toAdd2.length > 0) {
           const formatted2 = toAdd2.map(k => k.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '));
           const newCC2 = ccLine2 + ', ' + formatted2.join(', ');
           enforcedTailored = enforcedTailored.replace(ccLine2, newCC2);
-          console.log(chalk.yellow(`  Injected ${toAdd2.length} more keywords → retrying...`));
+          console.log(chalk.yellow(`  Added ${toAdd2.length} keywords to Core Competencies`));
         }
       }
     }
