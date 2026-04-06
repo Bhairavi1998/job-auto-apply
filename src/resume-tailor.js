@@ -371,7 +371,12 @@ async function tailorResume(jobDescription, companyName, jobTitle) {
     if (words.length === 1 && junk.includes(words[0])) return false;
     return true;
   });
-  const missingKeywords = jdKeywords.filter(k => !resumeLower.includes(k));
+  // Word-boundary check for initial missing keywords (not substring)
+  function wordBoundaryMatch(term, txt) {
+    const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp('\\b' + escaped + '\\b', 'i').test(txt);
+  }
+  const missingKeywords = jdKeywords.filter(k => !wordBoundaryMatch(k, resumeLower));
 
   // Build per-line character counts for the prompt
   const resumeLines = resumeText.split('\n').filter(l => l.trim().length > 0);
@@ -551,13 +556,14 @@ Return ONLY the JSON array.`;
   };
 
   function atsMatch(keyword, text) {
-    // Exact match (most reliable)
-    if (text.includes(keyword)) return true;
-    // Close synonym match (curated list only)
+    // Word-boundary matching — prevents "ui" matching "build", "design" matching "designer"
+    function wordMatch(term, txt) {
+      const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return new RegExp('\\b' + escaped + '\\b', 'i').test(txt);
+    }
+    if (wordMatch(keyword, text)) return true;
     const syns = synonyms[keyword] || [];
-    for (const syn of syns) { if (text.includes(syn)) return true; }
-    // No stem matching — it's too loose and inflates scores
-    // e.g., "design" stem matches "designer", "designed", "redesign" etc.
+    for (const syn of syns) { if (wordMatch(syn, text)) return true; }
     return false;
   }
 
@@ -569,7 +575,7 @@ Return ONLY the JSON array.`;
     const ccMatch = tailored.match(/Core Competencies[^\n]*/);
     if (ccMatch) {
       const ccLine = ccMatch[0];
-      const toAdd = trulyMissing.filter(k => !ccLine.toLowerCase().includes(k)).slice(0, 12);
+      const toAdd = trulyMissing.filter(k => !wordBoundaryMatch(k, ccLine.toLowerCase())).slice(0, 12);
       if (toAdd.length > 0) {
         const formatted = toAdd.map(k => k.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '));
         const newCC = ccLine + ', ' + formatted.join(', ');
@@ -611,12 +617,18 @@ Return ONLY a JSON array of keywords (no markdown, no objects):
       if (cleaned.startsWith('\`\`\`')) cleaned = cleaned.replace(/^\`\`\`[a-z]*\n?/, '').replace(/\n?\`\`\`$/, '');
       const aiKeywords = JSON.parse(cleaned);
 
-      // AI extracts keywords, LOCAL CODE does ALL the matching — no trusting Gemini
+      // AI extracts keywords, LOCAL CODE does ALL the matching with word boundaries
+      const genericWords = new Set(['able','also','and','are','based','been','can','come','create',
+        'each','every','for','from','have','help','how','into','keep','make','more','must','new',
+        'our','out','own','should','some','such','that','the','they','this','use','using','very',
+        'well','what','when','which','will','with','work','working','would','your']);
       const matched = [];
       const missing = [];
       for (const kw of aiKeywords) {
         const kwLower = kw.toLowerCase().trim();
         if (kwLower.length < 2) continue;
+        // Skip generic single words that inflate scores
+        if (kwLower.split(/\s+/).length === 1 && genericWords.has(kwLower)) continue;
         if (atsMatch(kwLower, currentLower)) {
           matched.push(kwLower);
         } else {
@@ -697,7 +709,7 @@ Return ONLY the JSON array of {"old": "...", "new": "..."} replacements.`;
         const ccLine2 = ccMatch2[0];
         const currentLower2 = enforcedTailored.toLowerCase();
         const toAdd2 = stillMissing
-          .filter(k => k.length <= 30 && !currentLower2.includes(k.toLowerCase()))
+          .filter(k => k.length <= 30 && !wordBoundaryMatch(k.toLowerCase(), currentLower2))
           .slice(0, 10);
         if (toAdd2.length > 0) {
           const formatted2 = toAdd2.map(k => k.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '));
