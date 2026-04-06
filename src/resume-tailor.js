@@ -599,9 +599,19 @@ Return ONLY the JSON array.`;
 
     console.log(chalk.cyan(`  Scoring resume with AI (round ${round}/${MAX_ROUNDS})...`));
     try {
-      const scorePrompt = `You are an ATS (Applicant Tracking System) scanner. Score this resume against the job description.
+      const scorePrompt = `You are a STRICT ATS (Applicant Tracking System) keyword scanner. Be harsh and accurate — do NOT inflate the score.
 
-Check every keyword, skill, tool, methodology, and requirement from the JD. For each, check if it appears in the resume (exact match or close synonym).
+STEP 1: Extract every distinct hard skill, soft skill, tool, technology, methodology, certification, and specific requirement from the JD below. List them ALL — do not skip any.
+
+STEP 2: For EACH extracted keyword, check if it appears in the resume as an EXACT match or very close synonym. Generic/vague matches do NOT count. For example:
+- "Python" in JD → "Python" in resume = match
+- "user research" in JD → "user research" in resume = match
+- "user research" in JD → "design" in resume = NOT a match (too generic)
+- "Figma" in JD → resume has no Figma mention = missing
+
+STEP 3: Calculate score = (number of matched keywords / total keywords extracted) × 100. Round to nearest integer.
+
+IMPORTANT: Be strict. Only count REAL matches. A 45-65% score is normal for a tailored resume. Scores above 85% should be rare. Do NOT be generous.
 
 RESUME:
 ---
@@ -615,7 +625,9 @@ ${jobDescription}
 
 Return ONLY valid JSON (no markdown, no explanation):
 {
-  "score": 85,
+  "total_keywords": 25,
+  "matched_count": 15,
+  "score": 60,
   "matched": ["keyword1", "keyword2"],
   "missing": ["keyword3", "keyword4"],
   "verdict": "one line summary"
@@ -625,7 +637,12 @@ Return ONLY valid JSON (no markdown, no explanation):
       let cleaned = scoreResponse.trim();
       if (cleaned.startsWith('\`\`\`')) cleaned = cleaned.replace(/^\`\`\`[a-z]*\n?/, '').replace(/\n?\`\`\`$/, '');
       const scoreData = JSON.parse(cleaned);
-      matchPct = scoreData.score || 0;
+      // Prefer calculating from counts if available (more reliable than LLM's own score)
+      if (scoreData.total_keywords && scoreData.matched_count) {
+        matchPct = Math.round((scoreData.matched_count / scoreData.total_keywords) * 100);
+      } else {
+        matchPct = scoreData.score || 0;
+      }
       stillMissing = scoreData.missing || [];
       atsVerdict = scoreData.verdict || '';
     } catch (e) {
