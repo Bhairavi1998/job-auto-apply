@@ -994,12 +994,36 @@ async function tailorResumeManual() {
       rl.on('line', listener);
     });
 
-    // Trim text to fit max chars at word boundary (no mid-word cuts)
+    // Smart trim: cut at natural break (comma/semicolon/conjunction) so the sentence still reads well
     const trimToFit = (text, max) => {
       if (text.length <= max) return text;
+
+      // 1. Try to cut at the latest natural break point before max
+      //    Natural breaks: commas, semicolons, " and ", " to ", " with ", " through ", " across ", " via "
+      const breakMarkers = [', ', '; ', ' and ', ' or ', ' to ', ' with ', ' through ', ' across ', ' via ', ' by '];
+      let bestCut = -1;
+      for (const marker of breakMarkers) {
+        let idx = text.lastIndexOf(marker, max);
+        // Must leave at least 40 chars of content (not cut off too early)
+        if (idx > 40 && idx <= max && idx > bestCut) {
+          bestCut = idx;
+        }
+      }
+
+      if (bestCut > 0) {
+        let result = text.substring(0, bestCut).trim();
+        // Clean up trailing punctuation and orphan conjunctions
+        result = result.replace(/[,;:]+$/, '');
+        result = result.replace(/\s+(and|or|with|to|through|across|via|by|the|a|an|of|for|in|on)$/i, '');
+        return result.trim();
+      }
+
+      // 2. Fallback: cut at last word boundary
       let cut = text.substring(0, max);
       const lastSpace = cut.lastIndexOf(' ');
       if (lastSpace > max - 20) cut = cut.substring(0, lastSpace);
+      // Remove trailing orphan words
+      cut = cut.replace(/\s+(and|or|with|to|through|across|via|by|the|a|an|of|for|in|on)$/i, '');
       return cut.trim();
     };
 
