@@ -929,12 +929,14 @@ async function tailorResumeManual() {
   // ── Parse resume into sections ─────────────────────────────────────────
   // Find section boundaries by looking for markers
   const markers = [
-    { name: 'Highlights',       start: /^HIGHLIGHTS$/i,              endBefore: /^WORK EXPERIENCE$/i },
-    { name: 'EdPlus',           start: /^EdPlus – Arizona State/i,    endBefore: /^HiMER Lab/i },
-    { name: 'HiMER Lab',        start: /^HiMER Lab – Arizona/i,       endBefore: /^Parallel Learning/i },
-    { name: 'Parallel Learning',start: /^Parallel Learning/i,         endBefore: /^Shree Media/i },
-    { name: 'Shree Media',      start: /^Shree Media/i,               endBefore: /^Digipplus/i },
-    { name: 'Digipplus',        start: /^Digipplus/i,                 endBefore: /^SKILLS$/i },
+    { name: 'Highlights',               start: /^HIGHLIGHTS$/i,               endBefore: /^WORK EXPERIENCE$/i },
+    { name: 'EdPlus',                   start: /^EdPlus – Arizona State/i,    endBefore: /^HiMER Lab/i },
+    { name: 'HiMER Lab',                start: /^HiMER Lab – Arizona/i,       endBefore: /^Parallel Learning/i },
+    { name: 'Parallel Learning',        start: /^Parallel Learning/i,         endBefore: /^Shree Media/i },
+    { name: 'Shree Media',              start: /^Shree Media/i,               endBefore: /^Digipplus/i },
+    { name: 'Digipplus',                start: /^Digipplus/i,                 endBefore: /^SKILLS$/i },
+    { name: 'Next-Gen Vehicle UI/UX',   start: /^Next-Gen Vehicle/i,          endBefore: /^Aetherion/i },
+    { name: 'Aetherion Gaming Website', start: /^Aetherion/i,                 endBefore: /^$/ },
   ];
 
   // Build sections by scanning resumeLines
@@ -946,10 +948,11 @@ async function tailorResumeManual() {
     for (let i = startIdx + 1; i < resumeLines.length; i++) {
       if (marker.endBefore.test(resumeLines[i].trim())) { endIdx = i; break; }
     }
-    // Collect bullet lines in this section (length > 40, skip company/role labels)
+    // Collect bullet lines in this section (length > 40, skip company/role/project titles)
     const bullets = [];
     const skipLine = (t) =>
       /^(Graphic and Motion Assistant|Research Assistant|3D Animator|UI\/UX Intern|Graphic Design Intern)/.test(t) ||
+      /^(Next-Gen Vehicle|Aetherion)/i.test(t) ||
       marker.start.test(t) ||
       t.length < 40;
     for (let i = startIdx; i < endIdx; i++) {
@@ -960,11 +963,17 @@ async function tailorResumeManual() {
     if (bullets.length > 0) sections.push({ name: marker.name, bullets });
   }
 
-  // Core Competencies line
-  const ccIndex = resumeLines.findIndex(l => l.trim().startsWith('Core Competencies'));
-  const ccLine = ccIndex >= 0 ? resumeLines[ccIndex].trim() : null;
+  // Skills lines (one-liners, not bullets)
+  const findSkillLine = (prefix) => {
+    const idx = resumeLines.findIndex(l => l.trim().startsWith(prefix));
+    return idx >= 0 ? resumeLines[idx].trim() : null;
+  };
+  const softProfLine = findSkillLine('Software Proficiency');
+  const aiToolsLine = findSkillLine('AI tools');
+  const progToolsLine = findSkillLine('Programming tools');
+  const ccLine = findSkillLine('Core Competencies');
 
-  console.log(chalk.cyan('  Found ' + sections.length + ' sections + Core Competencies\n'));
+  console.log(chalk.cyan('  Found ' + sections.length + ' sections + Skills lines\n'));
 
   // ── For each section, prompt user to paste new bullets ─────────────────
   const allReplacements = [];
@@ -1052,21 +1061,29 @@ async function tailorResumeManual() {
     console.log(chalk.green('  ✓ ' + section.name + ' — collected ' + savedCount + ' bullets' + (trimmedCount > 0 ? ' (' + trimmedCount + ' auto-trimmed)' : '')));
   }
 
-  // ── Core Competencies prompt ───────────────────────────────────────────
-  if (ccLine) {
-    console.log(chalk.bold.cyan('\n  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
-    console.log(chalk.bold.cyan('  SECTION: Skills — Core Competencies'));
-    console.log(chalk.bold.cyan('  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
-    console.log(chalk.yellow('  Current (' + ccLine.length + ' chars):'));
-    console.log(chalk.gray('      ' + ccLine));
-    console.log(chalk.white('\n  Paste new Core Competencies line (or press Enter to skip):'));
+  // ── Skills section prompts ─────────────────────────────────────────────
+  console.log(chalk.bold.cyan('\n  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
+  console.log(chalk.bold.cyan('  SECTION: SKILLS'));
+  console.log(chalk.bold.cyan('  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
 
-    const newCC = (await prompt(chalk.cyan('  > '))).trim();
-    if (newCC) {
-      let finalCC = newCC;
-      if (!finalCC.startsWith('Core Competencies')) finalCC = 'Core Competencies – ' + finalCC;
-      allReplacements.push({ label: 'Core Competencies', old: ccLine, new: finalCC, maxChars: null });
-      console.log(chalk.green('  ✓ Core Competencies updated (' + finalCC.length + ' chars)'));
+  const skillLines = [
+    { label: 'Software Proficiency', prefix: 'Software Proficiency', current: softProfLine },
+    { label: 'AI tools',             prefix: 'AI tools',             current: aiToolsLine },
+    { label: 'Programming tools',    prefix: 'Programming tools',    current: progToolsLine },
+    { label: 'Core Competencies',    prefix: 'Core Competencies',    current: ccLine },
+  ];
+
+  for (const skill of skillLines) {
+    if (!skill.current) continue;
+    console.log(chalk.yellow('\n  ' + skill.label + ' (current ' + skill.current.length + ' chars):'));
+    console.log(chalk.gray('      ' + skill.current));
+
+    const newLine = (await prompt(chalk.cyan('  New ' + skill.label + ' (Enter to skip): '))).trim();
+    if (newLine) {
+      let finalLine = newLine;
+      if (!finalLine.startsWith(skill.prefix)) finalLine = skill.prefix + ' – ' + finalLine;
+      allReplacements.push({ label: skill.label, old: skill.current, new: finalLine, maxChars: null });
+      console.log(chalk.green('  ✓ ' + skill.label + ' updated (' + finalLine.length + ' chars)'));
     } else {
       console.log(chalk.gray('  → Skipped'));
     }
