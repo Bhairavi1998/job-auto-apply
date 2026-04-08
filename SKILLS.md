@@ -74,6 +74,8 @@ Then enter company name, job title, and paste the job description.
 
 ### Education
 - DO NOT change. Keep exactly as-is.
+- **Education section MUST end on page 1.** It should NEVER overflow to page 2.
+- If any changes push Education to page 2, shorten bullet points earlier in the resume to make room.
 
 ### Projects
 
