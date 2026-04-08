@@ -907,20 +907,172 @@ async function tailorResumeLocal(jobDescription, companyName, jobTitle) {
 
 // ── CLI ─────────────────────────────────────────────────────────────────────
 
+// ── MANUAL MODE: User pastes each tailored bullet, we place them ────────────
+
+async function tailorResumeManual(companyName, jobTitle) {
+  console.log(chalk.cyan('\n  ┌─────────────────────────────────────────┐'));
+  console.log(chalk.cyan('  │  MANUAL MODE — You paste, I place       │'));
+  console.log(chalk.cyan('  └─────────────────────────────────────────┘'));
+
+  console.log(chalk.cyan('\n  Reading your resume...'));
+  const resumeText = await getResumeText();
+  const resumeLines = resumeText.split('\n');
+
+  // Find all bullet-like lines (skip headers, tool lists, and other fixed content)
+  const bulletLines = [];
+  const skipPatterns = [
+    /^HIGHLIGHTS$/i,
+    /^WORK EXPERIENCE$/i,
+    /^SKILLS$/i,
+    /^EDUCATION$/i,
+    /^PROJECTS$/i,
+    /^Software Proficiency/i,
+    /^AI tools/i,
+    /^Programming tools/i,
+    /^Core Competencies/i,
+    /^[A-Z][a-zA-Z]+ – Arizona State University/,  // Company headers
+    /^[A-Z][a-zA-Z\s]+,\s*(Pune|Remote|IN|US)/,    // Company locations
+    /Graphic and Motion Assistant|Research Assistant|3D Animator|UI\/UX Intern|Graphic Design Intern/,
+    /^Arizona State University|^MAHGU|^Savitribai/,  // Education
+    /Next-Gen Vehicle|Aetherion/,                     // Project titles
+  ];
+
+  for (let i = 0; i < resumeLines.length; i++) {
+    const line = resumeLines[i];
+    const trimmed = line.trim();
+    if (trimmed.length < 40) continue;
+    if (skipPatterns.some(p => p.test(trimmed))) continue;
+    if (/^\+?\d+\s*\(|bjangale@|linkedin\.com/.test(trimmed)) continue; // contact info
+    bulletLines.push({ index: i, text: trimmed, maxChars: trimmed.length });
+  }
+
+  // Find Core Competencies separately
+  const ccIndex = resumeLines.findIndex(l => l.trim().startsWith('Core Competencies'));
+  const ccLine = ccIndex >= 0 ? resumeLines[ccIndex].trim() : null;
+
+  console.log(chalk.cyan('\n  Found ' + bulletLines.length + ' bullet points + Core Competencies'));
+  console.log(chalk.gray('  For each bullet:'));
+  console.log(chalk.gray('    • Press Enter to keep it unchanged'));
+  console.log(chalk.gray('    • Paste your new bullet text'));
+  console.log(chalk.gray('    • If too long, you can retry\n'));
+
+  const readline = require('readline');
+  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+  const prompt = (q) => new Promise(r => rl.question(q, r));
+
+  const replacements = [];
+
+  for (let i = 0; i < bulletLines.length; i++) {
+    const bullet = bulletLines[i];
+    console.log(chalk.bold.cyan('\n  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
+    console.log(chalk.bold.cyan('  [' + (i + 1) + '/' + bulletLines.length + '] Original (' + bullet.maxChars + ' chars):'));
+    console.log(chalk.gray('  ' + bullet.text));
+    console.log('');
+
+    let valid = false;
+    while (!valid) {
+      const newText = await prompt(chalk.cyan('  New bullet (max ' + bullet.maxChars + ' chars, Enter to skip): '));
+      const trimmedNew = newText.trim();
+
+      if (trimmedNew === '') {
+        console.log(chalk.gray('  → Skipped (kept original)'));
+        valid = true;
+        break;
+      }
+
+      if (trimmedNew.length > bullet.maxChars) {
+        const over = trimmedNew.length - bullet.maxChars;
+        console.log(chalk.red('  ❌ Too long by ' + over + ' chars (' + trimmedNew.length + '/' + bullet.maxChars + '). Try again.'));
+        continue;
+      }
+
+      replacements.push({ old: bullet.text, new: trimmedNew });
+      console.log(chalk.green('  ✓ Saved (' + trimmedNew.length + '/' + bullet.maxChars + ' chars)'));
+      valid = true;
+    }
+  }
+
+  // Core Competencies
+  if (ccLine) {
+    console.log(chalk.bold.cyan('\n  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
+    console.log(chalk.bold.cyan('  Core Competencies (' + ccLine.length + ' chars):'));
+    console.log(chalk.gray('  ' + ccLine));
+    console.log('');
+
+    let valid = false;
+    while (!valid) {
+      const newCC = await prompt(chalk.cyan('  New Core Competencies (Enter to skip): '));
+      const trimmedCC = newCC.trim();
+
+      if (trimmedCC === '') {
+        console.log(chalk.gray('  → Skipped'));
+        valid = true;
+        break;
+      }
+
+      // Ensure it starts with "Core Competencies – "
+      let finalCC = trimmedCC;
+      if (!finalCC.startsWith('Core Competencies')) {
+        finalCC = 'Core Competencies – ' + finalCC;
+      }
+
+      replacements.push({ old: ccLine, new: finalCC });
+      console.log(chalk.green('  ✓ Saved (' + finalCC.length + ' chars)'));
+      valid = true;
+    }
+  }
+
+  rl.close();
+
+  if (replacements.length === 0) {
+    console.log(chalk.yellow('\n  No changes made. Exiting.'));
+    return null;
+  }
+
+  // Apply replacements to resume text
+  let tailored = resumeText;
+  for (const rep of replacements) {
+    if (tailored.includes(rep.old)) {
+      tailored = tailored.replace(rep.old, rep.new);
+    }
+  }
+
+  // Generate DOCX
+  if (!fs.existsSync(OUTPUT_DIR)) fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+  const safeName = (companyName || 'Company').replace(/[^a-zA-Z0-9]/g, '_') + '_' + (jobTitle || 'Role').replace(/[^a-zA-Z0-9]/g, '_');
+  const docxPath = path.join(OUTPUT_DIR, safeName + '_Resume.docx');
+
+  console.log(chalk.cyan('\n  Applying changes to your resume template...'));
+  await createTailoredDocx(resumeText, tailored, docxPath);
+
+  console.log(chalk.bold.green('\n  ══════════════════════════════════════════'));
+  console.log(chalk.bold.green('  ✓ RESUME GENERATED (MANUAL MODE)'));
+  console.log(chalk.bold.green('  ══════════════════════════════════════════'));
+  console.log(chalk.white('  Company:    ' + companyName));
+  console.log(chalk.white('  Job Title:  ' + jobTitle));
+  console.log(chalk.white('  Changes:    ' + replacements.length + ' bullets replaced'));
+  console.log(chalk.white('  Output:     ' + docxPath));
+  console.log(chalk.bold.green('  ══════════════════════════════════════════\n'));
+
+  return { docxPath };
+}
+
 async function main() {
   const args = process.argv.slice(2);
   if (args.includes('--help') || args.length === 0) {
-    console.log('\n  Resume Tailor - Customize resume for each job (1 API call per resume)\n');
+    console.log('\n  Resume Tailor - Customize resume for each job\n');
     console.log('  Usage:');
-    console.log('    node src/resume-tailor.js --jd-file jd.txt --company "Skechers" --title "UX Designer"');
-    console.log('    node src/resume-tailor.js --interactive');
-    console.log('    node src/resume-tailor.js --local --jd-file jd.txt --company "Skechers" --title "UX Designer"\n');
-    console.log('  Default uses 1 API call (Gemini/Groq) for bullet rewrites + local scoring');
-    console.log('  --local    Zero API calls (instant, but lower ATS score ~57%)\n');
+    console.log('    node src/resume-tailor.js --manual --company "Delta" --title "UX Researcher"');
+    console.log('    node src/resume-tailor.js --jd-file jd.txt --company "Delta" --title "UX Designer"');
+    console.log('    node src/resume-tailor.js --local --jd-file jd.txt --company "Delta" --title "UX Designer"\n');
+    console.log('  --manual   You paste each tailored bullet interactively (zero API, perfect control)');
+    console.log('  --local    Rule-based matching (zero API, auto but ~57% score)');
+    console.log('  (default)  1 API call per resume (Gemini/Groq) for deeper rewrites\n');
     return;
   }
 
-  // Default to API mode (1 call, needed for 92%). Use --local for zero API.
+  // Mode flags
+  const useManual = args.includes('--manual');
   const useLocal = args.includes('--local');
   let jobDescription = '', companyName = 'Company', jobTitle = 'Role';
   for (let i = 0; i < args.length; i++) {
@@ -945,7 +1097,13 @@ async function main() {
     }
   }
 
-  if (!jobDescription.trim()) { console.log(chalk.red('  No JD provided. Use --jd-file or --interactive')); return; }
+  // Manual mode doesn't need a JD — you provide the tailored bullets directly
+  if (useManual) {
+    await tailorResumeManual(companyName, jobTitle);
+    return;
+  }
+
+  if (!jobDescription.trim()) { console.log(chalk.red('  No JD provided. Use --jd-file, --interactive, or --manual')); return; }
 
   if (useLocal) {
     await tailorResumeLocal(jobDescription, companyName, jobTitle);
@@ -955,4 +1113,4 @@ async function main() {
 }
 
 main().catch(function(err) { console.error(chalk.red('Error: ' + err.message)); process.exit(1); });
-module.exports = { tailorResume, tailorResumeLocal };
+module.exports = { tailorResume, tailorResumeLocal, tailorResumeManual };
