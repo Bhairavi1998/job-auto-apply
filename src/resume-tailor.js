@@ -911,7 +911,7 @@ async function tailorResumeLocal(jobDescription, companyName, jobTitle) {
 
 async function tailorResumeManual() {
   console.log(chalk.cyan('\n  ┌─────────────────────────────────────────┐'));
-  console.log(chalk.cyan('  │  MANUAL MODE — Paste all bullets at once│'));
+  console.log(chalk.cyan('  │  MANUAL MODE — Section by section       │'));
   console.log(chalk.cyan('  └─────────────────────────────────────────┘\n'));
 
   const readline = require('readline');
@@ -926,163 +926,132 @@ async function tailorResumeManual() {
   const resumeText = await getResumeText();
   const resumeLines = resumeText.split('\n');
 
-  // Find all bullet-like lines
-  const bulletLines = [];
-  const skipPatterns = [
-    /^HIGHLIGHTS$/i, /^WORK EXPERIENCE$/i, /^SKILLS$/i, /^EDUCATION$/i, /^PROJECTS$/i,
-    /^Software Proficiency/i, /^AI tools/i, /^Programming tools/i, /^Core Competencies/i,
-    /^[A-Z][a-zA-Z]+ – Arizona State University/,
-    /^[A-Z][a-zA-Z\s]+,\s*(Pune|Remote|IN|US)/,
-    /Graphic and Motion Assistant|Research Assistant|3D Animator|UI\/UX Intern|Graphic Design Intern/,
-    /^Arizona State University|^MAHGU|^Savitribai/,
-    /Next-Gen Vehicle|Aetherion/,
+  // ── Parse resume into sections ─────────────────────────────────────────
+  // Find section boundaries by looking for markers
+  const markers = [
+    { name: 'Highlights',       start: /^HIGHLIGHTS$/i,              endBefore: /^WORK EXPERIENCE$/i },
+    { name: 'EdPlus',           start: /^EdPlus – Arizona State/i,    endBefore: /^HiMER Lab/i },
+    { name: 'HiMER Lab',        start: /^HiMER Lab – Arizona/i,       endBefore: /^Parallel Learning/i },
+    { name: 'Parallel Learning',start: /^Parallel Learning/i,         endBefore: /^Shree Media/i },
+    { name: 'Shree Media',      start: /^Shree Media/i,               endBefore: /^Digipplus/i },
+    { name: 'Digipplus',        start: /^Digipplus/i,                 endBefore: /^SKILLS$/i },
   ];
 
-  for (let i = 0; i < resumeLines.length; i++) {
-    const trimmed = resumeLines[i].trim();
-    if (trimmed.length < 40) continue;
-    if (skipPatterns.some(p => p.test(trimmed))) continue;
-    if (/^\+?\d+\s*\(|bjangale@|linkedin\.com/.test(trimmed)) continue;
-    bulletLines.push({ index: i, text: trimmed, maxChars: trimmed.length });
+  // Build sections by scanning resumeLines
+  const sections = [];
+  for (const marker of markers) {
+    const startIdx = resumeLines.findIndex(l => marker.start.test(l.trim()));
+    if (startIdx < 0) continue;
+    let endIdx = resumeLines.length;
+    for (let i = startIdx + 1; i < resumeLines.length; i++) {
+      if (marker.endBefore.test(resumeLines[i].trim())) { endIdx = i; break; }
+    }
+    // Collect bullet lines in this section (length > 40, skip company/role labels)
+    const bullets = [];
+    const skipLine = (t) =>
+      /^(Graphic and Motion Assistant|Research Assistant|3D Animator|UI\/UX Intern|Graphic Design Intern)/.test(t) ||
+      marker.start.test(t) ||
+      t.length < 40;
+    for (let i = startIdx; i < endIdx; i++) {
+      const t = resumeLines[i].trim();
+      if (skipLine(t)) continue;
+      bullets.push({ index: i, text: t, maxChars: t.length });
+    }
+    if (bullets.length > 0) sections.push({ name: marker.name, bullets });
   }
 
+  // Core Competencies line
   const ccIndex = resumeLines.findIndex(l => l.trim().startsWith('Core Competencies'));
   const ccLine = ccIndex >= 0 ? resumeLines[ccIndex].trim() : null;
 
-  // Display current bullets with numbers and char limits
-  console.log(chalk.bold.cyan('\n  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
-  console.log(chalk.bold.cyan('  YOUR CURRENT BULLETS (' + bulletLines.length + ' total):'));
-  console.log(chalk.bold.cyan('  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
-  for (let i = 0; i < bulletLines.length; i++) {
-    const b = bulletLines[i];
-    console.log(chalk.yellow('  [' + (i + 1) + '] (max ' + b.maxChars + ' chars)'));
-    console.log(chalk.gray('      ' + b.text));
-  }
-  if (ccLine) {
-    console.log(chalk.yellow('  [CC] Core Competencies (current ' + ccLine.length + ' chars)'));
-    console.log(chalk.gray('      ' + ccLine));
-  }
+  console.log(chalk.cyan('  Found ' + sections.length + ' sections + Core Competencies\n'));
 
-  console.log(chalk.bold.cyan('\n  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
-  console.log(chalk.bold.cyan('  PASTE YOUR NEW BULLETS BELOW'));
-  console.log(chalk.bold.cyan('  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
-  console.log(chalk.white('  TWO FORMATS SUPPORTED:'));
-  console.log('');
-  console.log(chalk.bold.white('  Option A — Positional (simplest):'));
-  console.log(chalk.gray('    Just paste ' + bulletLines.length + ' bullets in order, one per line.'));
-  console.log(chalk.gray('    Blank line to skip a bullet. Core Competencies at the end.'));
-  console.log('');
-  console.log(chalk.bold.white('  Option B — Numbered (skip any):'));
-  console.log(chalk.gray('    1: Conducted user interviews and usability tests'));
-  console.log(chalk.gray('    3: Synthesized research findings into recommendations'));
-  console.log(chalk.gray('    CC: Core Competencies – User Research, Usability Testing'));
-  console.log('');
-  console.log(chalk.bold.yellow('  Type END on its own line when done.\n'));
+  // ── For each section, prompt user to paste new bullets ─────────────────
+  const allReplacements = [];
+  const allErrors = [];
 
-  // Collect all pasted lines until "END"
-  const pastedLines = [];
-  await new Promise(resolve => {
-    rl.on('line', (line) => {
-      if (line.trim().toUpperCase() === 'END') {
-        resolve();
-      } else {
-        pastedLines.push(line);
-      }
-    });
-  });
-  rl.close();
-
-  // Parse: accept BOTH formats
-  //   (a) Numbered: "1: text", "1. text", "1) text", "CC: text"
-  //   (b) Positional: just paste lines in order, blank line = skip that bullet
-  const replacements = [];
-  const errors = [];
-
-  // Detect format: if ANY line has numbered format, use numbered mode
-  const numberedRegex = /^\s*(\d+|cc)\s*[:.)\-]\s*(.+)$/i;
-  const hasNumbered = pastedLines.some(l => numberedRegex.test(l));
-
-  if (hasNumbered) {
-    // Numbered mode — parse explicit bullet numbers
-    console.log(chalk.gray('\n  Detected numbered format (1:, 2:, CC:)'));
-    for (const line of pastedLines) {
-      const match = line.match(numberedRegex);
-      if (!match) continue;
-      const id = match[1].toUpperCase();
-      const newText = match[2].trim();
-      if (!newText) continue;
-
-      if (id === 'CC') {
-        if (!ccLine) { errors.push('Core Competencies not found in resume'); continue; }
-        let finalCC = newText;
-        if (!finalCC.startsWith('Core Competencies')) finalCC = 'Core Competencies – ' + finalCC;
-        replacements.push({ label: 'CC', old: ccLine, new: finalCC, maxChars: null });
-      } else {
-        const num = parseInt(id, 10);
-        if (num < 1 || num > bulletLines.length) {
-          errors.push('Bullet #' + num + ' does not exist (valid: 1-' + bulletLines.length + ')');
-          continue;
-        }
-        const bullet = bulletLines[num - 1];
-        if (newText.length > bullet.maxChars) {
-          errors.push('Bullet #' + num + ' too long by ' + (newText.length - bullet.maxChars) + ' chars (' + newText.length + '/' + bullet.maxChars + ')');
-          continue;
-        }
-        replacements.push({ label: '#' + num, old: bullet.text, new: newText, maxChars: bullet.maxChars });
-      }
+  for (const section of sections) {
+    console.log(chalk.bold.cyan('\n  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
+    console.log(chalk.bold.cyan('  SECTION: ' + section.name + ' (' + section.bullets.length + ' bullets)'));
+    console.log(chalk.bold.cyan('  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
+    for (let i = 0; i < section.bullets.length; i++) {
+      const b = section.bullets[i];
+      console.log(chalk.yellow('  [' + (i + 1) + '] (max ' + b.maxChars + ' chars)'));
+      console.log(chalk.gray('      ' + b.text));
     }
-  } else {
-    // Positional mode — one line per bullet, in order. Blank line = skip.
-    console.log(chalk.gray('\n  Detected positional format (one line per bullet, in order)'));
+    console.log(chalk.white('\n  Paste new bullets for ' + section.name + ' below (one per line, in order).'));
+    console.log(chalk.white('  Blank line to skip a bullet. Type DONE on its own line when finished this section.\n'));
+
+    const pastedLines = [];
+    await new Promise(resolve => {
+      const listener = (line) => {
+        if (line.trim().toUpperCase() === 'DONE' || line.trim().toUpperCase() === 'END') {
+          rl.removeListener('line', listener);
+          resolve();
+        } else {
+          pastedLines.push(line);
+        }
+      };
+      rl.on('line', listener);
+    });
+
+    // Match pasted lines positionally to this section's bullets
     let bulletIdx = 0;
     for (const line of pastedLines) {
-      if (bulletIdx >= bulletLines.length) {
-        // Remaining lines might be Core Competencies
-        const trimmed = line.trim();
-        if (trimmed && ccLine && (trimmed.toLowerCase().startsWith('core competencies') || bulletIdx === bulletLines.length)) {
-          let finalCC = trimmed;
-          if (!finalCC.startsWith('Core Competencies')) finalCC = 'Core Competencies – ' + finalCC;
-          replacements.push({ label: 'CC', old: ccLine, new: finalCC, maxChars: null });
-          break;
-        }
-        break;
-      }
+      if (bulletIdx >= section.bullets.length) break;
       const trimmed = line.trim();
-      // Blank line or single dash = skip this bullet
       if (trimmed === '' || trimmed === '-' || trimmed === '.') {
         bulletIdx++;
         continue;
       }
-      const bullet = bulletLines[bulletIdx];
+      const bullet = section.bullets[bulletIdx];
       if (trimmed.length > bullet.maxChars) {
-        errors.push('Bullet #' + (bulletIdx + 1) + ' too long by ' + (trimmed.length - bullet.maxChars) + ' chars (' + trimmed.length + '/' + bullet.maxChars + ')');
+        allErrors.push(section.name + ' bullet #' + (bulletIdx + 1) + ' too long by ' + (trimmed.length - bullet.maxChars) + ' chars (' + trimmed.length + '/' + bullet.maxChars + ')');
       } else {
-        replacements.push({ label: '#' + (bulletIdx + 1), old: bullet.text, new: trimmed, maxChars: bullet.maxChars });
+        allReplacements.push({ label: section.name + ' #' + (bulletIdx + 1), old: bullet.text, new: trimmed, maxChars: bullet.maxChars });
       }
       bulletIdx++;
     }
+    console.log(chalk.green('  ✓ ' + section.name + ' — collected ' + pastedLines.filter(l => l.trim()).length + ' new bullets'));
   }
+
+  // ── Core Competencies prompt ───────────────────────────────────────────
+  if (ccLine) {
+    console.log(chalk.bold.cyan('\n  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
+    console.log(chalk.bold.cyan('  SECTION: Skills — Core Competencies'));
+    console.log(chalk.bold.cyan('  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
+    console.log(chalk.yellow('  Current (' + ccLine.length + ' chars):'));
+    console.log(chalk.gray('      ' + ccLine));
+    console.log(chalk.white('\n  Paste new Core Competencies line (or press Enter to skip):'));
+
+    const newCC = (await prompt(chalk.cyan('  > '))).trim();
+    if (newCC) {
+      let finalCC = newCC;
+      if (!finalCC.startsWith('Core Competencies')) finalCC = 'Core Competencies – ' + finalCC;
+      allReplacements.push({ label: 'Core Competencies', old: ccLine, new: finalCC, maxChars: null });
+      console.log(chalk.green('  ✓ Core Competencies updated (' + finalCC.length + ' chars)'));
+    } else {
+      console.log(chalk.gray('  → Skipped'));
+    }
+  }
+
+  rl.close();
 
   // Report errors
-  if (errors.length > 0) {
+  if (allErrors.length > 0) {
     console.log(chalk.red('\n  ❌ Errors found:'));
-    for (const err of errors) console.log(chalk.red('    • ' + err));
-    console.log(chalk.yellow('\n  Fix the errors above and run again.\n'));
-    return null;
+    for (const err of allErrors) console.log(chalk.red('    • ' + err));
+    console.log(chalk.yellow('\n  Some bullets were too long and were skipped.'));
   }
 
-  if (replacements.length === 0) {
-    console.log(chalk.yellow('\n  No valid replacements found.'));
-    console.log(chalk.gray('  You pasted ' + pastedLines.length + ' lines but none matched.'));
-    console.log(chalk.gray('  Try one of these formats:'));
-    console.log(chalk.gray('    Numbered:   "1: new bullet text" on each line'));
-    console.log(chalk.gray('    Positional: just paste bullets in order, one per line, blank to skip\n'));
+  if (allReplacements.length === 0) {
+    console.log(chalk.yellow('\n  No changes made. Exiting.\n'));
     return null;
   }
 
   // Apply replacements
   let tailored = resumeText;
-  for (const rep of replacements) {
+  for (const rep of allReplacements) {
     if (tailored.includes(rep.old)) {
       tailored = tailored.replace(rep.old, rep.new);
     }
@@ -1093,7 +1062,7 @@ async function tailorResumeManual() {
   const safeName = companyName.replace(/[^a-zA-Z0-9]/g, '_') + '_' + jobTitle.replace(/[^a-zA-Z0-9]/g, '_');
   const docxPath = path.join(OUTPUT_DIR, safeName + '_Resume.docx');
 
-  console.log(chalk.cyan('\n  Applying ' + replacements.length + ' changes to your resume template...'));
+  console.log(chalk.cyan('\n  Applying ' + allReplacements.length + ' changes to your resume template...'));
   await createTailoredDocx(resumeText, tailored, docxPath);
 
   console.log(chalk.bold.green('\n  ══════════════════════════════════════════'));
@@ -1101,10 +1070,7 @@ async function tailorResumeManual() {
   console.log(chalk.bold.green('  ══════════════════════════════════════════'));
   console.log(chalk.white('  Company:    ' + companyName));
   console.log(chalk.white('  Job Title:  ' + jobTitle));
-  console.log(chalk.white('  Changes:    ' + replacements.length));
-  for (const r of replacements) {
-    console.log(chalk.green('    ' + r.label + ' ✓ (' + r.new.length + (r.maxChars ? '/' + r.maxChars : '') + ' chars)'));
-  }
+  console.log(chalk.white('  Changes:    ' + allReplacements.length));
   console.log(chalk.white('  Output:     ' + docxPath));
   console.log(chalk.bold.green('  ══════════════════════════════════════════\n'));
 
