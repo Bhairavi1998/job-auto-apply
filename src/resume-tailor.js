@@ -966,13 +966,18 @@ async function tailorResumeManual() {
   console.log(chalk.bold.cyan('\n  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
   console.log(chalk.bold.cyan('  PASTE YOUR NEW BULLETS BELOW'));
   console.log(chalk.bold.cyan('  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
-  console.log(chalk.white('  Format: "1: new bullet text" (one per line)'));
-  console.log(chalk.white('  Example:'));
-  console.log(chalk.gray('    1: Conducted user interviews, surveys, and card sorting'));
-  console.log(chalk.gray('    3: Synthesized research findings into design recommendations'));
-  console.log(chalk.gray('    CC: Core Competencies – User Research, Usability Testing, ...'));
-  console.log(chalk.white('  Skip any bullets you don\'t want to change.'));
-  console.log(chalk.bold.white('  Type END on its own line when done.\n'));
+  console.log(chalk.white('  TWO FORMATS SUPPORTED:'));
+  console.log('');
+  console.log(chalk.bold.white('  Option A — Positional (simplest):'));
+  console.log(chalk.gray('    Just paste ' + bulletLines.length + ' bullets in order, one per line.'));
+  console.log(chalk.gray('    Blank line to skip a bullet. Core Competencies at the end.'));
+  console.log('');
+  console.log(chalk.bold.white('  Option B — Numbered (skip any):'));
+  console.log(chalk.gray('    1: Conducted user interviews and usability tests'));
+  console.log(chalk.gray('    3: Synthesized research findings into recommendations'));
+  console.log(chalk.gray('    CC: Core Competencies – User Research, Usability Testing'));
+  console.log('');
+  console.log(chalk.bold.yellow('  Type END on its own line when done.\n'));
 
   // Collect all pasted lines until "END"
   const pastedLines = [];
@@ -987,34 +992,74 @@ async function tailorResumeManual() {
   });
   rl.close();
 
-  // Parse each line: "N: text" or "CC: text"
+  // Parse: accept BOTH formats
+  //   (a) Numbered: "1: text", "1. text", "1) text", "CC: text"
+  //   (b) Positional: just paste lines in order, blank line = skip that bullet
   const replacements = [];
   const errors = [];
-  for (const line of pastedLines) {
-    const match = line.match(/^\s*(\d+|CC)\s*[:.)\-]\s*(.+)$/i);
-    if (!match) continue;
 
-    const id = match[1].toUpperCase();
-    const newText = match[2].trim();
-    if (!newText) continue;
+  // Detect format: if ANY line has numbered format, use numbered mode
+  const numberedRegex = /^\s*(\d+|cc)\s*[:.)\-]\s*(.+)$/i;
+  const hasNumbered = pastedLines.some(l => numberedRegex.test(l));
 
-    if (id === 'CC') {
-      if (!ccLine) { errors.push('Core Competencies not found in resume'); continue; }
-      let finalCC = newText;
-      if (!finalCC.startsWith('Core Competencies')) finalCC = 'Core Competencies – ' + finalCC;
-      replacements.push({ label: 'CC', old: ccLine, new: finalCC, maxChars: null });
-    } else {
-      const num = parseInt(id, 10);
-      if (num < 1 || num > bulletLines.length) {
-        errors.push('Bullet #' + num + ' does not exist (valid: 1-' + bulletLines.length + ')');
+  if (hasNumbered) {
+    // Numbered mode — parse explicit bullet numbers
+    console.log(chalk.gray('\n  Detected numbered format (1:, 2:, CC:)'));
+    for (const line of pastedLines) {
+      const match = line.match(numberedRegex);
+      if (!match) continue;
+      const id = match[1].toUpperCase();
+      const newText = match[2].trim();
+      if (!newText) continue;
+
+      if (id === 'CC') {
+        if (!ccLine) { errors.push('Core Competencies not found in resume'); continue; }
+        let finalCC = newText;
+        if (!finalCC.startsWith('Core Competencies')) finalCC = 'Core Competencies – ' + finalCC;
+        replacements.push({ label: 'CC', old: ccLine, new: finalCC, maxChars: null });
+      } else {
+        const num = parseInt(id, 10);
+        if (num < 1 || num > bulletLines.length) {
+          errors.push('Bullet #' + num + ' does not exist (valid: 1-' + bulletLines.length + ')');
+          continue;
+        }
+        const bullet = bulletLines[num - 1];
+        if (newText.length > bullet.maxChars) {
+          errors.push('Bullet #' + num + ' too long by ' + (newText.length - bullet.maxChars) + ' chars (' + newText.length + '/' + bullet.maxChars + ')');
+          continue;
+        }
+        replacements.push({ label: '#' + num, old: bullet.text, new: newText, maxChars: bullet.maxChars });
+      }
+    }
+  } else {
+    // Positional mode — one line per bullet, in order. Blank line = skip.
+    console.log(chalk.gray('\n  Detected positional format (one line per bullet, in order)'));
+    let bulletIdx = 0;
+    for (const line of pastedLines) {
+      if (bulletIdx >= bulletLines.length) {
+        // Remaining lines might be Core Competencies
+        const trimmed = line.trim();
+        if (trimmed && ccLine && (trimmed.toLowerCase().startsWith('core competencies') || bulletIdx === bulletLines.length)) {
+          let finalCC = trimmed;
+          if (!finalCC.startsWith('Core Competencies')) finalCC = 'Core Competencies – ' + finalCC;
+          replacements.push({ label: 'CC', old: ccLine, new: finalCC, maxChars: null });
+          break;
+        }
+        break;
+      }
+      const trimmed = line.trim();
+      // Blank line or single dash = skip this bullet
+      if (trimmed === '' || trimmed === '-' || trimmed === '.') {
+        bulletIdx++;
         continue;
       }
-      const bullet = bulletLines[num - 1];
-      if (newText.length > bullet.maxChars) {
-        errors.push('Bullet #' + num + ' too long by ' + (newText.length - bullet.maxChars) + ' chars (' + newText.length + '/' + bullet.maxChars + ')');
-        continue;
+      const bullet = bulletLines[bulletIdx];
+      if (trimmed.length > bullet.maxChars) {
+        errors.push('Bullet #' + (bulletIdx + 1) + ' too long by ' + (trimmed.length - bullet.maxChars) + ' chars (' + trimmed.length + '/' + bullet.maxChars + ')');
+      } else {
+        replacements.push({ label: '#' + (bulletIdx + 1), old: bullet.text, new: trimmed, maxChars: bullet.maxChars });
       }
-      replacements.push({ label: '#' + num, old: bullet.text, new: newText, maxChars: bullet.maxChars });
+      bulletIdx++;
     }
   }
 
@@ -1027,7 +1072,11 @@ async function tailorResumeManual() {
   }
 
   if (replacements.length === 0) {
-    console.log(chalk.yellow('\n  No valid replacements found. Make sure lines start with "1:", "2:", etc.\n'));
+    console.log(chalk.yellow('\n  No valid replacements found.'));
+    console.log(chalk.gray('  You pasted ' + pastedLines.length + ' lines but none matched.'));
+    console.log(chalk.gray('  Try one of these formats:'));
+    console.log(chalk.gray('    Numbered:   "1: new bullet text" on each line'));
+    console.log(chalk.gray('    Positional: just paste bullets in order, one per line, blank to skip\n'));
     return null;
   }
 
