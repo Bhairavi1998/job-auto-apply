@@ -968,7 +968,6 @@ async function tailorResumeManual() {
 
   // ── For each section, prompt user to paste new bullets ─────────────────
   const allReplacements = [];
-  const allErrors = [];
 
   for (const section of sections) {
     console.log(chalk.bold.cyan('\n  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
@@ -995,8 +994,18 @@ async function tailorResumeManual() {
       rl.on('line', listener);
     });
 
+    // Trim text to fit max chars at word boundary (no mid-word cuts)
+    const trimToFit = (text, max) => {
+      if (text.length <= max) return text;
+      let cut = text.substring(0, max);
+      const lastSpace = cut.lastIndexOf(' ');
+      if (lastSpace > max - 20) cut = cut.substring(0, lastSpace);
+      return cut.trim();
+    };
+
     // Match pasted lines positionally to this section's bullets
     let bulletIdx = 0;
+    let trimmedCount = 0;
     for (const line of pastedLines) {
       if (bulletIdx >= section.bullets.length) break;
       const trimmed = line.trim();
@@ -1005,14 +1014,18 @@ async function tailorResumeManual() {
         continue;
       }
       const bullet = section.bullets[bulletIdx];
-      if (trimmed.length > bullet.maxChars) {
-        allErrors.push(section.name + ' bullet #' + (bulletIdx + 1) + ' too long by ' + (trimmed.length - bullet.maxChars) + ' chars (' + trimmed.length + '/' + bullet.maxChars + ')');
-      } else {
-        allReplacements.push({ label: section.name + ' #' + (bulletIdx + 1), old: bullet.text, new: trimmed, maxChars: bullet.maxChars });
+      let finalText = trimmed;
+      if (finalText.length > bullet.maxChars) {
+        const originalLen = finalText.length;
+        finalText = trimToFit(finalText, bullet.maxChars);
+        console.log(chalk.yellow('    ⚠ Bullet #' + (bulletIdx + 1) + ' trimmed: ' + originalLen + ' → ' + finalText.length + ' chars'));
+        trimmedCount++;
       }
+      allReplacements.push({ label: section.name + ' #' + (bulletIdx + 1), old: bullet.text, new: finalText, maxChars: bullet.maxChars });
       bulletIdx++;
     }
-    console.log(chalk.green('  ✓ ' + section.name + ' — collected ' + pastedLines.filter(l => l.trim()).length + ' new bullets'));
+    const savedCount = pastedLines.filter(l => l.trim()).length;
+    console.log(chalk.green('  ✓ ' + section.name + ' — collected ' + savedCount + ' bullets' + (trimmedCount > 0 ? ' (' + trimmedCount + ' auto-trimmed)' : '')));
   }
 
   // ── Core Competencies prompt ───────────────────────────────────────────
@@ -1036,13 +1049,6 @@ async function tailorResumeManual() {
   }
 
   rl.close();
-
-  // Report errors
-  if (allErrors.length > 0) {
-    console.log(chalk.red('\n  ❌ Errors found:'));
-    for (const err of allErrors) console.log(chalk.red('    • ' + err));
-    console.log(chalk.yellow('\n  Some bullets were too long and were skipped.'));
-  }
 
   if (allReplacements.length === 0) {
     console.log(chalk.yellow('\n  No changes made. Exiting.\n'));
