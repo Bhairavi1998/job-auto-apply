@@ -909,127 +909,129 @@ async function tailorResumeLocal(jobDescription, companyName, jobTitle) {
 
 // ── MANUAL MODE: User pastes each tailored bullet, we place them ────────────
 
-async function tailorResumeManual(companyName, jobTitle) {
+async function tailorResumeManual() {
   console.log(chalk.cyan('\n  ┌─────────────────────────────────────────┐'));
-  console.log(chalk.cyan('  │  MANUAL MODE — You paste, I place       │'));
-  console.log(chalk.cyan('  └─────────────────────────────────────────┘'));
-
-  console.log(chalk.cyan('\n  Reading your resume...'));
-  const resumeText = await getResumeText();
-  const resumeLines = resumeText.split('\n');
-
-  // Find all bullet-like lines (skip headers, tool lists, and other fixed content)
-  const bulletLines = [];
-  const skipPatterns = [
-    /^HIGHLIGHTS$/i,
-    /^WORK EXPERIENCE$/i,
-    /^SKILLS$/i,
-    /^EDUCATION$/i,
-    /^PROJECTS$/i,
-    /^Software Proficiency/i,
-    /^AI tools/i,
-    /^Programming tools/i,
-    /^Core Competencies/i,
-    /^[A-Z][a-zA-Z]+ – Arizona State University/,  // Company headers
-    /^[A-Z][a-zA-Z\s]+,\s*(Pune|Remote|IN|US)/,    // Company locations
-    /Graphic and Motion Assistant|Research Assistant|3D Animator|UI\/UX Intern|Graphic Design Intern/,
-    /^Arizona State University|^MAHGU|^Savitribai/,  // Education
-    /Next-Gen Vehicle|Aetherion/,                     // Project titles
-  ];
-
-  for (let i = 0; i < resumeLines.length; i++) {
-    const line = resumeLines[i];
-    const trimmed = line.trim();
-    if (trimmed.length < 40) continue;
-    if (skipPatterns.some(p => p.test(trimmed))) continue;
-    if (/^\+?\d+\s*\(|bjangale@|linkedin\.com/.test(trimmed)) continue; // contact info
-    bulletLines.push({ index: i, text: trimmed, maxChars: trimmed.length });
-  }
-
-  // Find Core Competencies separately
-  const ccIndex = resumeLines.findIndex(l => l.trim().startsWith('Core Competencies'));
-  const ccLine = ccIndex >= 0 ? resumeLines[ccIndex].trim() : null;
-
-  console.log(chalk.cyan('\n  Found ' + bulletLines.length + ' bullet points + Core Competencies'));
-  console.log(chalk.gray('  For each bullet:'));
-  console.log(chalk.gray('    • Press Enter to keep it unchanged'));
-  console.log(chalk.gray('    • Paste your new bullet text'));
-  console.log(chalk.gray('    • If too long, you can retry\n'));
+  console.log(chalk.cyan('  │  MANUAL MODE — Paste all bullets at once│'));
+  console.log(chalk.cyan('  └─────────────────────────────────────────┘\n'));
 
   const readline = require('readline');
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
   const prompt = (q) => new Promise(r => rl.question(q, r));
 
-  const replacements = [];
+  // Ask for company and job title
+  const companyName = (await prompt(chalk.cyan('  Company name: '))).trim() || 'Company';
+  const jobTitle = (await prompt(chalk.cyan('  Job title: '))).trim() || 'Role';
 
+  console.log(chalk.cyan('\n  Reading your resume...'));
+  const resumeText = await getResumeText();
+  const resumeLines = resumeText.split('\n');
+
+  // Find all bullet-like lines
+  const bulletLines = [];
+  const skipPatterns = [
+    /^HIGHLIGHTS$/i, /^WORK EXPERIENCE$/i, /^SKILLS$/i, /^EDUCATION$/i, /^PROJECTS$/i,
+    /^Software Proficiency/i, /^AI tools/i, /^Programming tools/i, /^Core Competencies/i,
+    /^[A-Z][a-zA-Z]+ – Arizona State University/,
+    /^[A-Z][a-zA-Z\s]+,\s*(Pune|Remote|IN|US)/,
+    /Graphic and Motion Assistant|Research Assistant|3D Animator|UI\/UX Intern|Graphic Design Intern/,
+    /^Arizona State University|^MAHGU|^Savitribai/,
+    /Next-Gen Vehicle|Aetherion/,
+  ];
+
+  for (let i = 0; i < resumeLines.length; i++) {
+    const trimmed = resumeLines[i].trim();
+    if (trimmed.length < 40) continue;
+    if (skipPatterns.some(p => p.test(trimmed))) continue;
+    if (/^\+?\d+\s*\(|bjangale@|linkedin\.com/.test(trimmed)) continue;
+    bulletLines.push({ index: i, text: trimmed, maxChars: trimmed.length });
+  }
+
+  const ccIndex = resumeLines.findIndex(l => l.trim().startsWith('Core Competencies'));
+  const ccLine = ccIndex >= 0 ? resumeLines[ccIndex].trim() : null;
+
+  // Display current bullets with numbers and char limits
+  console.log(chalk.bold.cyan('\n  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
+  console.log(chalk.bold.cyan('  YOUR CURRENT BULLETS (' + bulletLines.length + ' total):'));
+  console.log(chalk.bold.cyan('  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
   for (let i = 0; i < bulletLines.length; i++) {
-    const bullet = bulletLines[i];
-    console.log(chalk.bold.cyan('\n  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
-    console.log(chalk.bold.cyan('  [' + (i + 1) + '/' + bulletLines.length + '] Original (' + bullet.maxChars + ' chars):'));
-    console.log(chalk.gray('  ' + bullet.text));
-    console.log('');
-
-    let valid = false;
-    while (!valid) {
-      const newText = await prompt(chalk.cyan('  New bullet (max ' + bullet.maxChars + ' chars, Enter to skip): '));
-      const trimmedNew = newText.trim();
-
-      if (trimmedNew === '') {
-        console.log(chalk.gray('  → Skipped (kept original)'));
-        valid = true;
-        break;
-      }
-
-      if (trimmedNew.length > bullet.maxChars) {
-        const over = trimmedNew.length - bullet.maxChars;
-        console.log(chalk.red('  ❌ Too long by ' + over + ' chars (' + trimmedNew.length + '/' + bullet.maxChars + '). Try again.'));
-        continue;
-      }
-
-      replacements.push({ old: bullet.text, new: trimmedNew });
-      console.log(chalk.green('  ✓ Saved (' + trimmedNew.length + '/' + bullet.maxChars + ' chars)'));
-      valid = true;
-    }
+    const b = bulletLines[i];
+    console.log(chalk.yellow('  [' + (i + 1) + '] (max ' + b.maxChars + ' chars)'));
+    console.log(chalk.gray('      ' + b.text));
   }
-
-  // Core Competencies
   if (ccLine) {
-    console.log(chalk.bold.cyan('\n  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
-    console.log(chalk.bold.cyan('  Core Competencies (' + ccLine.length + ' chars):'));
-    console.log(chalk.gray('  ' + ccLine));
-    console.log('');
-
-    let valid = false;
-    while (!valid) {
-      const newCC = await prompt(chalk.cyan('  New Core Competencies (Enter to skip): '));
-      const trimmedCC = newCC.trim();
-
-      if (trimmedCC === '') {
-        console.log(chalk.gray('  → Skipped'));
-        valid = true;
-        break;
-      }
-
-      // Ensure it starts with "Core Competencies – "
-      let finalCC = trimmedCC;
-      if (!finalCC.startsWith('Core Competencies')) {
-        finalCC = 'Core Competencies – ' + finalCC;
-      }
-
-      replacements.push({ old: ccLine, new: finalCC });
-      console.log(chalk.green('  ✓ Saved (' + finalCC.length + ' chars)'));
-      valid = true;
-    }
+    console.log(chalk.yellow('  [CC] Core Competencies (current ' + ccLine.length + ' chars)'));
+    console.log(chalk.gray('      ' + ccLine));
   }
 
+  console.log(chalk.bold.cyan('\n  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
+  console.log(chalk.bold.cyan('  PASTE YOUR NEW BULLETS BELOW'));
+  console.log(chalk.bold.cyan('  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
+  console.log(chalk.white('  Format: "1: new bullet text" (one per line)'));
+  console.log(chalk.white('  Example:'));
+  console.log(chalk.gray('    1: Conducted user interviews, surveys, and card sorting'));
+  console.log(chalk.gray('    3: Synthesized research findings into design recommendations'));
+  console.log(chalk.gray('    CC: Core Competencies – User Research, Usability Testing, ...'));
+  console.log(chalk.white('  Skip any bullets you don\'t want to change.'));
+  console.log(chalk.bold.white('  Type END on its own line when done.\n'));
+
+  // Collect all pasted lines until "END"
+  const pastedLines = [];
+  await new Promise(resolve => {
+    rl.on('line', (line) => {
+      if (line.trim().toUpperCase() === 'END') {
+        resolve();
+      } else {
+        pastedLines.push(line);
+      }
+    });
+  });
   rl.close();
 
-  if (replacements.length === 0) {
-    console.log(chalk.yellow('\n  No changes made. Exiting.'));
+  // Parse each line: "N: text" or "CC: text"
+  const replacements = [];
+  const errors = [];
+  for (const line of pastedLines) {
+    const match = line.match(/^\s*(\d+|CC)\s*[:.)\-]\s*(.+)$/i);
+    if (!match) continue;
+
+    const id = match[1].toUpperCase();
+    const newText = match[2].trim();
+    if (!newText) continue;
+
+    if (id === 'CC') {
+      if (!ccLine) { errors.push('Core Competencies not found in resume'); continue; }
+      let finalCC = newText;
+      if (!finalCC.startsWith('Core Competencies')) finalCC = 'Core Competencies – ' + finalCC;
+      replacements.push({ label: 'CC', old: ccLine, new: finalCC, maxChars: null });
+    } else {
+      const num = parseInt(id, 10);
+      if (num < 1 || num > bulletLines.length) {
+        errors.push('Bullet #' + num + ' does not exist (valid: 1-' + bulletLines.length + ')');
+        continue;
+      }
+      const bullet = bulletLines[num - 1];
+      if (newText.length > bullet.maxChars) {
+        errors.push('Bullet #' + num + ' too long by ' + (newText.length - bullet.maxChars) + ' chars (' + newText.length + '/' + bullet.maxChars + ')');
+        continue;
+      }
+      replacements.push({ label: '#' + num, old: bullet.text, new: newText, maxChars: bullet.maxChars });
+    }
+  }
+
+  // Report errors
+  if (errors.length > 0) {
+    console.log(chalk.red('\n  ❌ Errors found:'));
+    for (const err of errors) console.log(chalk.red('    • ' + err));
+    console.log(chalk.yellow('\n  Fix the errors above and run again.\n'));
     return null;
   }
 
-  // Apply replacements to resume text
+  if (replacements.length === 0) {
+    console.log(chalk.yellow('\n  No valid replacements found. Make sure lines start with "1:", "2:", etc.\n'));
+    return null;
+  }
+
+  // Apply replacements
   let tailored = resumeText;
   for (const rep of replacements) {
     if (tailored.includes(rep.old)) {
@@ -1039,10 +1041,10 @@ async function tailorResumeManual(companyName, jobTitle) {
 
   // Generate DOCX
   if (!fs.existsSync(OUTPUT_DIR)) fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-  const safeName = (companyName || 'Company').replace(/[^a-zA-Z0-9]/g, '_') + '_' + (jobTitle || 'Role').replace(/[^a-zA-Z0-9]/g, '_');
+  const safeName = companyName.replace(/[^a-zA-Z0-9]/g, '_') + '_' + jobTitle.replace(/[^a-zA-Z0-9]/g, '_');
   const docxPath = path.join(OUTPUT_DIR, safeName + '_Resume.docx');
 
-  console.log(chalk.cyan('\n  Applying changes to your resume template...'));
+  console.log(chalk.cyan('\n  Applying ' + replacements.length + ' changes to your resume template...'));
   await createTailoredDocx(resumeText, tailored, docxPath);
 
   console.log(chalk.bold.green('\n  ══════════════════════════════════════════'));
@@ -1050,7 +1052,10 @@ async function tailorResumeManual(companyName, jobTitle) {
   console.log(chalk.bold.green('  ══════════════════════════════════════════'));
   console.log(chalk.white('  Company:    ' + companyName));
   console.log(chalk.white('  Job Title:  ' + jobTitle));
-  console.log(chalk.white('  Changes:    ' + replacements.length + ' bullets replaced'));
+  console.log(chalk.white('  Changes:    ' + replacements.length));
+  for (const r of replacements) {
+    console.log(chalk.green('    ' + r.label + ' ✓ (' + r.new.length + (r.maxChars ? '/' + r.maxChars : '') + ' chars)'));
+  }
   console.log(chalk.white('  Output:     ' + docxPath));
   console.log(chalk.bold.green('  ══════════════════════════════════════════\n'));
 
@@ -1097,9 +1102,9 @@ async function main() {
     }
   }
 
-  // Manual mode doesn't need a JD — you provide the tailored bullets directly
+  // Manual mode handles its own prompts for company/title
   if (useManual) {
-    await tailorResumeManual(companyName, jobTitle);
+    await tailorResumeManual();
     return;
   }
 
