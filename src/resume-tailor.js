@@ -936,7 +936,7 @@ async function tailorResumeManual() {
     { name: 'Shree Media',              start: /^Shree Media/i,               endBefore: /^Digipplus/i },
     { name: 'Digipplus',                start: /^Digipplus/i,                 endBefore: /^SKILLS$/i },
     { name: 'Next-Gen Vehicle UI/UX',   start: /^Next-Gen Vehicle/i,          endBefore: /^Aetherion/i },
-    { name: 'Aetherion Gaming Website', start: /^Aetherion/i,                 endBefore: /^$/ },
+    { name: 'Aetherion Gaming Website', start: /^Aetherion/i,                 endBefore: /^\uFFFF$/ },
   ];
 
   // Build sections by scanning resumeLines
