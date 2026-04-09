@@ -180,6 +180,63 @@ function replaceParagraphText(pXml, newText) {
   return result;
 }
 
+// ── Replace content in a mixed-format paragraph, preserving bold label ───────
+// For lines like "**Software Proficiency** – Figma, Sketch, ..."
+// Keeps the bold run untouched, replaces text only in non-bold runs
+
+function replaceNonBoldContent(pXml, newContent) {
+  // Find all non-bold text tags by scanning runs
+  const nonBoldTextTags = [];
+  const runRegex = /<w:r[ >][\s\S]*?<\/w:r>/g;
+  let runMatch;
+  while ((runMatch = runRegex.exec(pXml)) !== null) {
+    const runXml = runMatch[0];
+    const runStart = runMatch.index;
+    const isBold = /<w:b\/>/.test(runXml) || /<w:b w:val="true"/.test(runXml);
+    if (isBold) continue;
+    // Find text tags inside this non-bold run
+    const tRegex = /(<w:t[^>]*>)([^<]*)(<\/w:t>)/g;
+    let tMatch;
+    while ((tMatch = tRegex.exec(runXml)) !== null) {
+      nonBoldTextTags.push({
+        full: tMatch[0],
+        open: tMatch[1],
+        text: tMatch[2],
+        close: tMatch[3],
+        index: runStart + tMatch.index,
+      });
+    }
+  }
+
+  if (nonBoldTextTags.length === 0) return pXml; // No non-bold runs, can't replace
+
+  const escaped = newContent.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  // Put all new content in the first non-bold text tag, empty the rest
+  let result = pXml;
+  for (let i = nonBoldTextTags.length - 1; i >= 0; i--) {
+    const tag = nonBoldTextTags[i];
+    const replacement = i === 0 ? tag.open + escaped + tag.close : tag.open + tag.close;
+    result = result.substring(0, tag.index) + replacement + result.substring(tag.index + tag.full.length);
+  }
+  return result;
+}
+
+// Extract bold label text from a mixed-format paragraph (e.g. "Software Proficiency")
+function getBoldLabel(pXml) {
+  const runRegex = /<w:r[ >][\s\S]*?<\/w:r>/g;
+  let m;
+  while ((m = runRegex.exec(pXml)) !== null) {
+    const runXml = m[0];
+    const isBold = /<w:b\/>/.test(runXml) || /<w:b w:val="true"/.test(runXml);
+    if (!isBold) continue;
+    const texts = runXml.match(/<w:t[^>]*>([^<]*)<\/w:t>/g) || [];
+    const label = texts.map(t => t.replace(/<[^>]+>/g, '')).join('');
+    if (label.trim()) return label.trim();
+  }
+  return null;
+}
+
 // ── Create tailored DOCX by replacing text in original template ─────────────
 
 async function createTailoredDocx(originalText, tailoredText, outputPath) {
@@ -224,19 +281,18 @@ async function createTailoredDocx(originalText, tailoredText, outputPath) {
           replacementMap.delete(origLine);
           break;
         }
-        // Check if this paragraph has mixed formatting — if so, SKIP to preserve template
+        let newPxml;
         if (hasMixedFormatting(para.xml)) {
-          skippedMixed++;
-          replacementMap.delete(origLine);
-          break;
+          // Mixed format (bold label + content) — preserve the bold label, replace only the content
+          const boldLabel = getBoldLabel(para.xml);
+          let contentOnly = newLine;
+          if (boldLabel && newLine.startsWith(boldLabel)) {
+            contentOnly = newLine.substring(boldLabel.length); // Strip duplicate label from user's paste
+          }
+          newPxml = replaceNonBoldContent(para.xml, contentOnly);
+        } else {
+          newPxml = replaceParagraphText(para.xml, newLine);
         }
-        // SAFETY: if new text is drastically shorter than original, skip (likely truncated)
-        if (newLine.trim().length < normClean.length * 0.5) {
-          skippedMixed++;
-          replacementMap.delete(origLine);
-          break;
-        }
-        const newPxml = replaceParagraphText(para.xml, newLine);
         xml = xml.substring(0, para.start) + newPxml + xml.substring(para.end);
         replacementMap.delete(origLine);
         applied++;
@@ -260,18 +316,17 @@ async function createTailoredDocx(originalText, tailoredText, outputPath) {
             replacementMap.delete(origLine);
             break;
           }
+          let newPxml;
           if (hasMixedFormatting(para.xml)) {
-            skippedMixed++;
-            replacementMap.delete(origLine);
-            break;
+            const boldLabel = getBoldLabel(para.xml);
+            let contentOnly = newLine;
+            if (boldLabel && newLine.startsWith(boldLabel)) {
+              contentOnly = newLine.substring(boldLabel.length);
+            }
+            newPxml = replaceNonBoldContent(para.xml, contentOnly);
+          } else {
+            newPxml = replaceParagraphText(para.xml, newLine);
           }
-          // SAFETY: skip if new text is drastically shorter
-          if (newLine.trim().length < normFuzzyClean.length * 0.5) {
-            skippedMixed++;
-            replacementMap.delete(origLine);
-            break;
-          }
-          const newPxml = replaceParagraphText(para.xml, newLine);
           xml = xml.substring(0, para.start) + newPxml + xml.substring(para.end);
           replacementMap.delete(origLine);
           applied++;
@@ -1029,10 +1084,10 @@ async function tailorResumeManual() {
   console.log(chalk.bold.cyan('  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
 
   const skillLines = [
-    { label: 'Software Proficiency', prefix: 'Software Proficiency', current: softProfLine },
-    { label: 'AI tools',             prefix: 'AI tools',             current: aiToolsLine },
-    { label: 'Programming tools',    prefix: 'Programming tools',    current: progToolsLine },
-    { label: 'Core Competencies',    prefix: 'Core Competencies',    current: ccLine },
+    { label: 'Software Proficiency', current: softProfLine },
+    { label: 'AI tools',             current: aiToolsLine },
+    { label: 'Programming tools',    current: progToolsLine },
+    { label: 'Core Competencies',    current: ccLine },
   ];
 
   for (const skill of skillLines) {
@@ -1042,10 +1097,9 @@ async function tailorResumeManual() {
 
     const newLine = (await prompt(chalk.cyan('  New ' + skill.label + ' (Enter to skip): '))).trim();
     if (newLine) {
-      let finalLine = newLine;
-      if (!finalLine.startsWith(skill.prefix)) finalLine = skill.prefix + ' – ' + finalLine;
-      allReplacements.push({ label: skill.label, old: skill.current, new: finalLine, maxChars: null });
-      console.log(chalk.green('  ✓ ' + skill.label + ' updated (' + finalLine.length + ' chars)'));
+      // Use the paste EXACTLY as provided — no prefix modification
+      allReplacements.push({ label: skill.label, old: skill.current, new: newLine, maxChars: null });
+      console.log(chalk.green('  ✓ ' + skill.label + ' updated (' + newLine.length + ' chars)'));
     } else {
       console.log(chalk.gray('  → Skipped'));
     }
@@ -1060,11 +1114,19 @@ async function tailorResumeManual() {
 
   // Apply replacements
   let tailored = resumeText;
+  let appliedCount = 0;
+  let notFoundCount = 0;
   for (const rep of allReplacements) {
     if (tailored.includes(rep.old)) {
       tailored = tailored.replace(rep.old, rep.new);
+      appliedCount++;
+    } else {
+      notFoundCount++;
+      console.log(chalk.red('  ✗ Could not find in resume: ' + rep.label));
+      console.log(chalk.gray('    Looking for: "' + rep.old.substring(0, 80) + '..."'));
     }
   }
+  console.log(chalk.cyan('  Applied ' + appliedCount + '/' + allReplacements.length + ' replacements'));
 
   // Generate DOCX
   if (!fs.existsSync(OUTPUT_DIR)) fs.mkdirSync(OUTPUT_DIR, { recursive: true });
