@@ -1003,42 +1003,8 @@ async function tailorResumeManual() {
       rl.on('line', listener);
     });
 
-    // Smart trim: cut at natural break (comma/semicolon/conjunction) so the sentence still reads well
-    const trimToFit = (text, max) => {
-      if (text.length <= max) return text;
-
-      // 1. Try to cut at the latest natural break point before max
-      //    Natural breaks: commas, semicolons, " and ", " to ", " with ", " through ", " across ", " via "
-      const breakMarkers = [', ', '; ', ' and ', ' or ', ' to ', ' with ', ' through ', ' across ', ' via ', ' by '];
-      let bestCut = -1;
-      for (const marker of breakMarkers) {
-        let idx = text.lastIndexOf(marker, max);
-        // Must leave at least 40 chars of content (not cut off too early)
-        if (idx > 40 && idx <= max && idx > bestCut) {
-          bestCut = idx;
-        }
-      }
-
-      if (bestCut > 0) {
-        let result = text.substring(0, bestCut).trim();
-        // Clean up trailing punctuation and orphan conjunctions
-        result = result.replace(/[,;:]+$/, '');
-        result = result.replace(/\s+(and|or|with|to|through|across|via|by|the|a|an|of|for|in|on)$/i, '');
-        return result.trim();
-      }
-
-      // 2. Fallback: cut at last word boundary
-      let cut = text.substring(0, max);
-      const lastSpace = cut.lastIndexOf(' ');
-      if (lastSpace > max - 20) cut = cut.substring(0, lastSpace);
-      // Remove trailing orphan words
-      cut = cut.replace(/\s+(and|or|with|to|through|across|via|by|the|a|an|of|for|in|on)$/i, '');
-      return cut.trim();
-    };
-
-    // Match pasted lines positionally to this section's bullets
+    // Match pasted lines positionally to this section's bullets (NO trimming — use as-is)
     let bulletIdx = 0;
-    let trimmedCount = 0;
     for (const line of pastedLines) {
       if (bulletIdx >= section.bullets.length) break;
       const trimmed = line.trim();
@@ -1047,18 +1013,14 @@ async function tailorResumeManual() {
         continue;
       }
       const bullet = section.bullets[bulletIdx];
-      let finalText = trimmed;
-      if (finalText.length > bullet.maxChars) {
-        const originalLen = finalText.length;
-        finalText = trimToFit(finalText, bullet.maxChars);
-        console.log(chalk.yellow('    ⚠ Bullet #' + (bulletIdx + 1) + ' trimmed: ' + originalLen + ' → ' + finalText.length + ' chars'));
-        trimmedCount++;
+      allReplacements.push({ label: section.name + ' #' + (bulletIdx + 1), old: bullet.text, new: trimmed, maxChars: bullet.maxChars });
+      if (trimmed.length > bullet.maxChars) {
+        console.log(chalk.yellow('    ⚠ Bullet #' + (bulletIdx + 1) + ' is ' + trimmed.length + ' chars (original max: ' + bullet.maxChars + ') — may wrap to next line'));
       }
-      allReplacements.push({ label: section.name + ' #' + (bulletIdx + 1), old: bullet.text, new: finalText, maxChars: bullet.maxChars });
       bulletIdx++;
     }
     const savedCount = pastedLines.filter(l => l.trim()).length;
-    console.log(chalk.green('  ✓ ' + section.name + ' — collected ' + savedCount + ' bullets' + (trimmedCount > 0 ? ' (' + trimmedCount + ' auto-trimmed)' : '')));
+    console.log(chalk.green('  ✓ ' + section.name + ' — collected ' + savedCount + ' bullets (as-is, no changes)'));
   }
 
   // ── Skills section prompts ─────────────────────────────────────────────
