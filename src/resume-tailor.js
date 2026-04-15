@@ -966,100 +966,114 @@ async function tailorResumeLocal(jobDescription, companyName, jobTitle) {
 
 async function tailorResumeManual() {
   console.log(chalk.cyan('\n  ┌─────────────────────────────────────────┐'));
-  console.log(chalk.cyan('  │  MANUAL MODE — Section by section       │'));
+  console.log(chalk.cyan('  │  MANUAL MODE — Paste entire resume once │'));
   console.log(chalk.cyan('  └─────────────────────────────────────────┘\n'));
 
   const readline = require('readline');
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
   const prompt = (q) => new Promise(r => rl.question(q, r));
 
-  // Ask for company and job title
   const companyName = (await prompt(chalk.cyan('  Company name: '))).trim() || 'Company';
   const jobTitle = (await prompt(chalk.cyan('  Job title: '))).trim() || 'Role';
 
-  console.log(chalk.cyan('\n  Reading your resume...'));
+  console.log(chalk.cyan('\n  Reading your resume template...'));
   const resumeText = await getResumeText();
-  const resumeLines = resumeText.split('\n');
 
-  // ── Parse resume into sections ─────────────────────────────────────────
-  // Find section boundaries by looking for markers
+  // ── Section markers — used to parse BOTH the original resume AND user's paste ───
   const markers = [
-    { name: 'Highlights',               start: /^HIGHLIGHTS$/i,               endBefore: /^WORK EXPERIENCE$/i },
-    { name: 'EdPlus',                   start: /^EdPlus – Arizona State/i,    endBefore: /^HiMER Lab/i },
-    { name: 'HiMER Lab',                start: /^HiMER Lab – Arizona/i,       endBefore: /^Parallel Learning/i },
-    { name: 'Parallel Learning',        start: /^Parallel Learning/i,         endBefore: /^Shree Media/i },
-    { name: 'Shree Media',              start: /^Shree Media/i,               endBefore: /^Digipplus/i },
-    { name: 'Digipplus',                start: /^Digipplus/i,                 endBefore: /^SKILLS$/i },
-    { name: 'Next-Gen Vehicle UI/UX',   start: /^Next-Gen Vehicle/i,          endBefore: /^Aetherion/i },
-    { name: 'Aetherion Gaming Website', start: /^Aetherion/i,                 endBefore: /^\uFFFF$/ },
+    { name: 'Highlights',               start: /^HIGHLIGHTS$/i,            endBefore: /^WORK EXPERIENCE$|^EdPlus/i },
+    { name: 'EdPlus',                   start: /^EdPlus\b/i,               endBefore: /^HiMER\b/i },
+    { name: 'HiMER Lab',                start: /^HiMER\b/i,                endBefore: /^Parallel\b/i },
+    { name: 'Parallel Learning',        start: /^Parallel\b/i,             endBefore: /^Shree\b/i },
+    { name: 'Shree Media',              start: /^Shree\b/i,                endBefore: /^Digipplus\b/i },
+    { name: 'Digipplus',                start: /^Digipplus\b/i,            endBefore: /^SKILLS$|^Software Proficiency/i },
+    { name: 'Next-Gen Vehicle UI/UX',   start: /^Next.?Gen Vehicle/i,      endBefore: /^Aetherion/i },
+    { name: 'Aetherion Gaming Website', start: /^Aetherion/i,              endBefore: /^\uFFFF$/ },
   ];
 
-  // Build sections by scanning resumeLines
-  const sections = [];
-  for (const marker of markers) {
-    const startIdx = resumeLines.findIndex(l => marker.start.test(l.trim()));
-    if (startIdx < 0) continue;
-    let endIdx = resumeLines.length;
-    for (let i = startIdx + 1; i < resumeLines.length; i++) {
-      if (marker.endBefore.test(resumeLines[i].trim())) { endIdx = i; break; }
-    }
-    // Collect bullet lines in this section (length > 40, skip company/role/project titles)
-    const bullets = [];
-    const skipLine = (t) =>
-      /^(Graphic and Motion Assistant|Research Assistant|3D Animator|UI\/UX Intern|Graphic Design Intern)/.test(t) ||
-      /^(Next-Gen Vehicle|Aetherion)/i.test(t) ||
-      marker.start.test(t) ||
-      t.length < 40;
-    for (let i = startIdx; i < endIdx; i++) {
-      const t = resumeLines[i].trim();
-      if (skipLine(t)) continue;
-      bullets.push({ index: i, text: t, maxChars: t.length });
-    }
-    if (bullets.length > 0) sections.push({ name: marker.name, bullets });
+  // Skip these patterns when collecting bullets (job role titles, project labels, locations)
+  const nonBulletPatterns = [
+    /^(Graphic and Motion Assistant|Research Assistant|3D Animator|UI\/UX Intern|Graphic Design Intern)\b/i,
+    /^(Next.?Gen Vehicle|Aetherion)/i,
+    /^(EdPlus|HiMER|Parallel|Shree|Digipplus)\b/i,
+    /^(HIGHLIGHTS|WORK EXPERIENCE|SKILLS|EDUCATION|PROJECTS)$/i,
+    /^Arizona State University|^MAHGU|^Savitribai/i,
+    /^[A-Z][a-zA-Z\s]+,\s*(Pune|Remote|IN|US)/,
+    /\|\s*GPA[:\s]/i,
+    /linkedin\.com|bjangale@|^\+?\d+\s*\(/i,
+  ];
+
+  function isBulletLine(text) {
+    const t = text.trim();
+    if (t.length < 30) return false;
+    for (const p of nonBulletPatterns) if (p.test(t)) return false;
+    return true;
   }
 
-  // Skills lines (one-liners, not bullets)
-  const findSkillLine = (prefix) => {
-    const idx = resumeLines.findIndex(l => l.trim().startsWith(prefix));
-    return idx >= 0 ? resumeLines[idx].trim() : null;
-  };
-  const softProfLine = findSkillLine('Software Proficiency');
-  const aiToolsLine = findSkillLine('AI tools');
-  const progToolsLine = findSkillLine('Programming tools');
-  const ccLine = findSkillLine('Core Competencies');
+  // Parse any resume-shaped text (original or pasted) into {section name → [bullets]}
+  function parseSections(text) {
+    const lines = text.split('\n').map(l => l.replace(/^[•\-*▪●○■◆]+\s*/, '').replace(/^\d+[.)]\s+/, ''));
+    const result = {};
+    for (const marker of markers) {
+      const startIdx = lines.findIndex(l => marker.start.test(l.trim()));
+      if (startIdx < 0) continue;
+      let endIdx = lines.length;
+      for (let i = startIdx + 1; i < lines.length; i++) {
+        if (marker.endBefore.test(lines[i].trim())) { endIdx = i; break; }
+      }
+      const bullets = [];
+      for (let i = startIdx; i < endIdx; i++) {
+        const t = lines[i].trim();
+        if (isBulletLine(t)) bullets.push(t);
+      }
+      if (bullets.length > 0) result[marker.name] = bullets;
+    }
+    return result;
+  }
 
-  console.log(chalk.cyan('  Found ' + sections.length + ' sections + Skills lines\n'));
+  // Find skill lines by prefix in any text
+  function findSkill(text, prefix) {
+    const lines = text.split('\n');
+    for (const line of lines) {
+      const t = line.trim();
+      if (t.toLowerCase().startsWith(prefix.toLowerCase())) return t;
+    }
+    return null;
+  }
 
-  // ── Single paste of entire tailored resume ─────────────────────────────
-  const allReplacements = [];
+  // Parse the ORIGINAL resume
+  const origSections = parseSections(resumeText);
+  const origSoftProf = findSkill(resumeText, 'Software Proficiency');
+  const origAiTools  = findSkill(resumeText, 'AI tools');
+  const origProgTools = findSkill(resumeText, 'Programming tools');
+  const origCore = findSkill(resumeText, 'Core Competencies');
 
-  console.log(chalk.bold.cyan('\n  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
+  const sectionCount = Object.keys(origSections).length;
+  const totalBullets = Object.values(origSections).reduce((s, b) => s + b.length, 0);
+  console.log(chalk.cyan('  Template has ' + sectionCount + ' sections, ' + totalBullets + ' bullets\n'));
+
+  // ── Show the user how to paste ────────────────────────────────────────
+  console.log(chalk.bold.cyan('  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
   console.log(chalk.bold.cyan('  PASTE YOUR ENTIRE TAILORED RESUME BELOW'));
   console.log(chalk.bold.cyan('  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
-  console.log(chalk.white('  Use section headers to tell me where each bullet goes.'));
-  console.log(chalk.white('  Recognized headers (case-insensitive):'));
+  console.log(chalk.white('  Paste it in the SAME STRUCTURE as your original resume —'));
+  console.log(chalk.white('  include the company/project names as they appear below.'));
+  console.log(chalk.white('  The script auto-detects each section by company name.'));
+  console.log(chalk.white('\n  Include all or just some of these section markers:'));
   console.log(chalk.gray('    HIGHLIGHTS'));
-  console.log(chalk.gray('    EDPLUS         (or "EdPlus")'));
-  console.log(chalk.gray('    HIMER          (or "HiMER Lab")'));
-  console.log(chalk.gray('    PARALLEL       (or "Parallel Learning")'));
-  console.log(chalk.gray('    SHREE          (or "Shree Media")'));
-  console.log(chalk.gray('    DIGIPPLUS'));
-  console.log(chalk.gray('    NEXT-GEN       (or "Next-Gen Vehicle")'));
-  console.log(chalk.gray('    AETHERION'));
-  console.log(chalk.gray('    SOFTWARE       (Software Proficiency line)'));
-  console.log(chalk.gray('    AI TOOLS       (AI tools line)'));
-  console.log(chalk.gray('    PROGRAMMING    (Programming tools line)'));
-  console.log(chalk.gray('    CORE           (Core Competencies line)'));
-  console.log(chalk.white('\n  Example:'));
-  console.log(chalk.gray('    HIGHLIGHTS'));
-  console.log(chalk.gray('    3+ years in UX research...'));
-  console.log(chalk.gray('    Experience conducting interviews...'));
-  console.log(chalk.gray('    EDPLUS'));
-  console.log(chalk.gray('    Conducted user interviews and usability tests'));
-  console.log(chalk.gray('    Synthesized research findings into design decisions'));
-  console.log(chalk.gray('    Built responsive interfaces in React'));
-  console.log(chalk.gray('    CORE'));
-  console.log(chalk.gray('    Core Competencies – User Research, Usability Testing, ...'));
+  console.log(chalk.gray('    EdPlus – Arizona State University'));
+  console.log(chalk.gray('    HiMER Lab – Arizona State University'));
+  console.log(chalk.gray('    Parallel Learning, Pune, IN'));
+  console.log(chalk.gray('    Shree Media, Pune, IN'));
+  console.log(chalk.gray('    Digipplus, Remote, IN'));
+  console.log(chalk.gray('    Next-Gen Vehicle UI/UX'));
+  console.log(chalk.gray('    Aetherion Gaming Website'));
+  console.log(chalk.gray('    Software Proficiency – ...'));
+  console.log(chalk.gray('    AI tools – ...'));
+  console.log(chalk.gray('    Programming tools – ...'));
+  console.log(chalk.gray('    Core Competencies – ...'));
+  console.log(chalk.white('\n  Bullets under each section go in order. Skip any section'));
+  console.log(chalk.white('  you don\'t want to change (the original stays).'));
   console.log(chalk.bold.yellow('\n  Type END on its own line when finished.\n'));
 
   const pastedLines = [];
@@ -1076,108 +1090,59 @@ async function tailorResumeManual() {
   });
   rl.close();
 
-  // ── Map section header phrases to internal section names (EXACT match only) ───
-  const headerExact = {
-    'highlights':                            'Highlights',
-    'edplus':                                'EdPlus',
-    'edplus – arizona state university':     'EdPlus',
-    'edplus - arizona state university':     'EdPlus',
-    'himer':                                 'HiMER Lab',
-    'himer lab':                             'HiMER Lab',
-    'himer lab – arizona state university':  'HiMER Lab',
-    'himer lab - arizona state university':  'HiMER Lab',
-    'parallel':                              'Parallel Learning',
-    'parallel learning':                     'Parallel Learning',
-    'shree':                                 'Shree Media',
-    'shree media':                           'Shree Media',
-    'digipplus':                             'Digipplus',
-    'next-gen':                              'Next-Gen Vehicle UI/UX',
-    'nextgen':                               'Next-Gen Vehicle UI/UX',
-    'next-gen vehicle':                      'Next-Gen Vehicle UI/UX',
-    'next-gen vehicle ui/ux':                'Next-Gen Vehicle UI/UX',
-    'aetherion':                             'Aetherion Gaming Website',
-    'aetherion gaming website':              'Aetherion Gaming Website',
-    'software':                              '__SOFTWARE__',
-    'software proficiency':                  '__SOFTWARE__',
-    'ai tools':                              '__AITOOLS__',
-    'programming':                           '__PROGRAMMING__',
-    'programming tools':                     '__PROGRAMMING__',
-    'core':                                  '__CORE__',
-    'core competencies':                     '__CORE__',
-  };
+  const pastedText = pastedLines.join('\n');
 
-  function detectHeader(line) {
-    // Strip leading bullet markers and trailing punctuation to get clean header text
-    const clean = line.trim()
-      .replace(/^[•\-*▪●○■◆]+\s*/, '')
-      .toLowerCase()
-      .replace(/[:.\-–_]+$/, '')
-      .trim();
-    if (!clean) return null;
-    // ONLY exact matches — no startsWith (too loose, matches bullets)
-    if (headerExact[clean]) return headerExact[clean];
-    return null;
+  // Parse the PASTED text with the same logic
+  const newSections = parseSections(pastedText);
+  const newSoftProf = findSkill(pastedText, 'Software Proficiency');
+  const newAiTools  = findSkill(pastedText, 'AI tools');
+  const newProgTools = findSkill(pastedText, 'Programming tools');
+  const newCore = findSkill(pastedText, 'Core Competencies');
+
+  console.log(chalk.cyan('\n  Parsed your paste — detected sections:'));
+  for (const [name, bullets] of Object.entries(newSections)) {
+    console.log(chalk.green('    ✓ ' + name + ' (' + bullets.length + ' bullets)'));
   }
+  if (newSoftProf)  console.log(chalk.green('    ✓ Software Proficiency'));
+  if (newAiTools)   console.log(chalk.green('    ✓ AI tools'));
+  if (newProgTools) console.log(chalk.green('    ✓ Programming tools'));
+  if (newCore)      console.log(chalk.green('    ✓ Core Competencies'));
 
-  function stripBulletMarker(line) {
-    return line.replace(/^[•\-*▪●○■◆]+\s*/, '').replace(/^\d+[.)]\s+/, '').trim();
-  }
-
-  // ── Parse pasted content into buckets by section ──────────────────────
-  const buckets = {}; // sectionName -> array of bullet strings
-  let currentSection = null;
-  for (const line of pastedLines) {
-    const header = detectHeader(line);
-    if (header) {
-      currentSection = header;
-      if (!buckets[currentSection]) buckets[currentSection] = [];
-      console.log(chalk.gray('  → Detected header: ' + (header.startsWith('__') ? header.replace(/_/g, '') : header)));
+  // ── Build replacements: zip original → new for each section ───────────
+  const allReplacements = [];
+  for (const [sectionName, origBullets] of Object.entries(origSections)) {
+    const newBullets = newSections[sectionName];
+    if (!newBullets || newBullets.length === 0) {
+      console.log(chalk.gray('  ○ ' + sectionName + ' — not in paste, kept original'));
       continue;
     }
-    if (!currentSection) continue; // skip lines before any header
-    const trimmed = stripBulletMarker(line);
-    if (!trimmed) continue;
-    buckets[currentSection].push(trimmed);
-  }
-
-  // ── Map bullets in each section to replacements ───────────────────────
-  for (const section of sections) {
-    const bullets = buckets[section.name];
-    if (!bullets || bullets.length === 0) {
-      console.log(chalk.gray('  ○ ' + section.name + ' — no bullets provided, kept original'));
-      continue;
-    }
-    let bulletIdx = 0;
-    for (const newText of bullets) {
-      if (bulletIdx >= section.bullets.length) break;
-      const bullet = section.bullets[bulletIdx];
-      allReplacements.push({ label: section.name + ' #' + (bulletIdx + 1), old: bullet.text, new: newText, maxChars: bullet.maxChars });
-      if (newText.length > bullet.maxChars) {
-        console.log(chalk.yellow('    ⚠ ' + section.name + ' #' + (bulletIdx + 1) + ' is ' + newText.length + ' chars (original max: ' + bullet.maxChars + ') — may wrap'));
+    const count = Math.min(origBullets.length, newBullets.length);
+    for (let i = 0; i < count; i++) {
+      if (origBullets[i] === newBullets[i]) continue; // no change
+      allReplacements.push({
+        label: sectionName + ' #' + (i + 1),
+        old: origBullets[i],
+        new: newBullets[i],
+        maxChars: origBullets[i].length,
+      });
+      if (newBullets[i].length > origBullets[i].length) {
+        console.log(chalk.yellow('    ⚠ ' + sectionName + ' #' + (i + 1) + ' is ' + newBullets[i].length + ' chars (max: ' + origBullets[i].length + ') — may wrap'));
       }
-      bulletIdx++;
     }
-    console.log(chalk.green('  ✓ ' + section.name + ' — ' + bulletIdx + ' bullets collected'));
+    console.log(chalk.green('  ✓ ' + sectionName + ' — ' + count + ' bullets mapped'));
   }
 
-  // ── Skills lines (each bucket has one line; take the first non-empty) ──
-  const skillMap = [
-    { key: '__SOFTWARE__',    label: 'Software Proficiency', current: softProfLine },
-    { key: '__AITOOLS__',     label: 'AI tools',             current: aiToolsLine },
-    { key: '__PROGRAMMING__', label: 'Programming tools',    current: progToolsLine },
-    { key: '__CORE__',        label: 'Core Competencies',    current: ccLine },
+  // Skills line replacements
+  const skillPairs = [
+    { label: 'Software Proficiency', orig: origSoftProf,  next: newSoftProf  },
+    { label: 'AI tools',             orig: origAiTools,   next: newAiTools   },
+    { label: 'Programming tools',    orig: origProgTools, next: newProgTools },
+    { label: 'Core Competencies',    orig: origCore,      next: newCore      },
   ];
-  for (const skill of skillMap) {
-    if (!skill.current) continue;
-    const content = buckets[skill.key];
-    if (!content || content.length === 0) {
-      console.log(chalk.gray('  ○ ' + skill.label + ' — no content provided, kept original'));
-      continue;
-    }
-    // Join all lines under this header (in case skill content wraps)
-    const newLine = content.join(', ').trim();
-    allReplacements.push({ label: skill.label, old: skill.current, new: newLine, maxChars: null });
-    console.log(chalk.green('  ✓ ' + skill.label + ' — updated (' + newLine.length + ' chars)'));
+  for (const s of skillPairs) {
+    if (!s.orig || !s.next || s.orig === s.next) continue;
+    allReplacements.push({ label: s.label, old: s.orig, new: s.next, maxChars: null });
+    console.log(chalk.green('  ✓ ' + s.label + ' — updated (' + s.next.length + ' chars)'));
   }
 
   if (allReplacements.length === 0) {
