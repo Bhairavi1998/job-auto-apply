@@ -1076,36 +1076,51 @@ async function tailorResumeManual() {
   });
   rl.close();
 
-  // ── Map section header keywords to internal section names ─────────────
-  const headerMap = {
-    'highlights':   'Highlights',
-    'edplus':       'EdPlus',
-    'himer':        'HiMER Lab',
-    'parallel':     'Parallel Learning',
-    'shree':        'Shree Media',
-    'digipplus':    'Digipplus',
-    'next-gen':     'Next-Gen Vehicle UI/UX',
-    'nextgen':      'Next-Gen Vehicle UI/UX',
-    'aetherion':    'Aetherion Gaming Website',
-    'software':     '__SOFTWARE__',
-    'ai tools':     '__AITOOLS__',
-    'ai':           '__AITOOLS__',
-    'programming':  '__PROGRAMMING__',
-    'core':         '__CORE__',
+  // ── Map section header phrases to internal section names (EXACT match only) ───
+  const headerExact = {
+    'highlights':                            'Highlights',
+    'edplus':                                'EdPlus',
+    'edplus – arizona state university':     'EdPlus',
+    'edplus - arizona state university':     'EdPlus',
+    'himer':                                 'HiMER Lab',
+    'himer lab':                             'HiMER Lab',
+    'himer lab – arizona state university':  'HiMER Lab',
+    'himer lab - arizona state university':  'HiMER Lab',
+    'parallel':                              'Parallel Learning',
+    'parallel learning':                     'Parallel Learning',
+    'shree':                                 'Shree Media',
+    'shree media':                           'Shree Media',
+    'digipplus':                             'Digipplus',
+    'next-gen':                              'Next-Gen Vehicle UI/UX',
+    'nextgen':                               'Next-Gen Vehicle UI/UX',
+    'next-gen vehicle':                      'Next-Gen Vehicle UI/UX',
+    'next-gen vehicle ui/ux':                'Next-Gen Vehicle UI/UX',
+    'aetherion':                             'Aetherion Gaming Website',
+    'aetherion gaming website':              'Aetherion Gaming Website',
+    'software':                              '__SOFTWARE__',
+    'software proficiency':                  '__SOFTWARE__',
+    'ai tools':                              '__AITOOLS__',
+    'programming':                           '__PROGRAMMING__',
+    'programming tools':                     '__PROGRAMMING__',
+    'core':                                  '__CORE__',
+    'core competencies':                     '__CORE__',
   };
 
   function detectHeader(line) {
-    const lower = line.trim().toLowerCase().replace(/[:.\-–]+$/, '').trim();
-    if (!lower) return null;
-    // Exact match first
-    if (headerMap[lower]) return headerMap[lower];
-    // Check if line starts with a known header keyword
-    for (const key of Object.keys(headerMap)) {
-      if (lower.startsWith(key) && lower.length <= key.length + 20) {
-        return headerMap[key];
-      }
-    }
+    // Strip leading bullet markers and trailing punctuation to get clean header text
+    const clean = line.trim()
+      .replace(/^[•\-*▪●○■◆]+\s*/, '')
+      .toLowerCase()
+      .replace(/[:.\-–_]+$/, '')
+      .trim();
+    if (!clean) return null;
+    // ONLY exact matches — no startsWith (too loose, matches bullets)
+    if (headerExact[clean]) return headerExact[clean];
     return null;
+  }
+
+  function stripBulletMarker(line) {
+    return line.replace(/^[•\-*▪●○■◆]+\s*/, '').replace(/^\d+[.)]\s+/, '').trim();
   }
 
   // ── Parse pasted content into buckets by section ──────────────────────
@@ -1116,10 +1131,11 @@ async function tailorResumeManual() {
     if (header) {
       currentSection = header;
       if (!buckets[currentSection]) buckets[currentSection] = [];
+      console.log(chalk.gray('  → Detected header: ' + (header.startsWith('__') ? header.replace(/_/g, '') : header)));
       continue;
     }
     if (!currentSection) continue; // skip lines before any header
-    const trimmed = line.trim();
+    const trimmed = stripBulletMarker(line);
     if (!trimmed) continue;
     buckets[currentSection].push(trimmed);
   }
