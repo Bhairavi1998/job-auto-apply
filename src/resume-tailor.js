@@ -1030,82 +1030,139 @@ async function tailorResumeManual() {
 
   console.log(chalk.cyan('  Found ' + sections.length + ' sections + Skills lines\n'));
 
-  // ── For each section, prompt user to paste new bullets ─────────────────
+  // ── Single paste of entire tailored resume ─────────────────────────────
   const allReplacements = [];
 
-  for (const section of sections) {
-    console.log(chalk.bold.cyan('\n  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
-    console.log(chalk.bold.cyan('  SECTION: ' + section.name + ' (' + section.bullets.length + ' bullets)'));
-    console.log(chalk.bold.cyan('  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
-    for (let i = 0; i < section.bullets.length; i++) {
-      const b = section.bullets[i];
-      console.log(chalk.yellow('  [' + (i + 1) + '] (max ' + b.maxChars + ' chars)'));
-      console.log(chalk.gray('      ' + b.text));
-    }
-    console.log(chalk.white('\n  Paste new bullets for ' + section.name + ' below (one per line, in order).'));
-    console.log(chalk.white('  Blank line to skip a bullet. Type DONE on its own line when finished this section.\n'));
+  console.log(chalk.bold.cyan('\n  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
+  console.log(chalk.bold.cyan('  PASTE YOUR ENTIRE TAILORED RESUME BELOW'));
+  console.log(chalk.bold.cyan('  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
+  console.log(chalk.white('  Use section headers to tell me where each bullet goes.'));
+  console.log(chalk.white('  Recognized headers (case-insensitive):'));
+  console.log(chalk.gray('    HIGHLIGHTS'));
+  console.log(chalk.gray('    EDPLUS         (or "EdPlus")'));
+  console.log(chalk.gray('    HIMER          (or "HiMER Lab")'));
+  console.log(chalk.gray('    PARALLEL       (or "Parallel Learning")'));
+  console.log(chalk.gray('    SHREE          (or "Shree Media")'));
+  console.log(chalk.gray('    DIGIPPLUS'));
+  console.log(chalk.gray('    NEXT-GEN       (or "Next-Gen Vehicle")'));
+  console.log(chalk.gray('    AETHERION'));
+  console.log(chalk.gray('    SOFTWARE       (Software Proficiency line)'));
+  console.log(chalk.gray('    AI TOOLS       (AI tools line)'));
+  console.log(chalk.gray('    PROGRAMMING    (Programming tools line)'));
+  console.log(chalk.gray('    CORE           (Core Competencies line)'));
+  console.log(chalk.white('\n  Example:'));
+  console.log(chalk.gray('    HIGHLIGHTS'));
+  console.log(chalk.gray('    3+ years in UX research...'));
+  console.log(chalk.gray('    Experience conducting interviews...'));
+  console.log(chalk.gray('    EDPLUS'));
+  console.log(chalk.gray('    Conducted user interviews and usability tests'));
+  console.log(chalk.gray('    Synthesized research findings into design decisions'));
+  console.log(chalk.gray('    Built responsive interfaces in React'));
+  console.log(chalk.gray('    CORE'));
+  console.log(chalk.gray('    Core Competencies – User Research, Usability Testing, ...'));
+  console.log(chalk.bold.yellow('\n  Type END on its own line when finished.\n'));
 
-    const pastedLines = [];
-    await new Promise(resolve => {
-      const listener = (line) => {
-        if (line.trim().toUpperCase() === 'DONE' || line.trim().toUpperCase() === 'END') {
-          rl.removeListener('line', listener);
-          resolve();
-        } else {
-          pastedLines.push(line);
-        }
-      };
-      rl.on('line', listener);
-    });
-
-    // Match pasted lines positionally to this section's bullets (NO trimming — use as-is)
-    let bulletIdx = 0;
-    for (const line of pastedLines) {
-      if (bulletIdx >= section.bullets.length) break;
-      const trimmed = line.trim();
-      if (trimmed === '' || trimmed === '-' || trimmed === '.') {
-        bulletIdx++;
-        continue;
+  const pastedLines = [];
+  await new Promise(resolve => {
+    const listener = (line) => {
+      if (line.trim().toUpperCase() === 'END') {
+        rl.removeListener('line', listener);
+        resolve();
+      } else {
+        pastedLines.push(line);
       }
+    };
+    rl.on('line', listener);
+  });
+  rl.close();
+
+  // ── Map section header keywords to internal section names ─────────────
+  const headerMap = {
+    'highlights':   'Highlights',
+    'edplus':       'EdPlus',
+    'himer':        'HiMER Lab',
+    'parallel':     'Parallel Learning',
+    'shree':        'Shree Media',
+    'digipplus':    'Digipplus',
+    'next-gen':     'Next-Gen Vehicle UI/UX',
+    'nextgen':      'Next-Gen Vehicle UI/UX',
+    'aetherion':    'Aetherion Gaming Website',
+    'software':     '__SOFTWARE__',
+    'ai tools':     '__AITOOLS__',
+    'ai':           '__AITOOLS__',
+    'programming':  '__PROGRAMMING__',
+    'core':         '__CORE__',
+  };
+
+  function detectHeader(line) {
+    const lower = line.trim().toLowerCase().replace(/[:.\-–]+$/, '').trim();
+    if (!lower) return null;
+    // Exact match first
+    if (headerMap[lower]) return headerMap[lower];
+    // Check if line starts with a known header keyword
+    for (const key of Object.keys(headerMap)) {
+      if (lower.startsWith(key) && lower.length <= key.length + 20) {
+        return headerMap[key];
+      }
+    }
+    return null;
+  }
+
+  // ── Parse pasted content into buckets by section ──────────────────────
+  const buckets = {}; // sectionName -> array of bullet strings
+  let currentSection = null;
+  for (const line of pastedLines) {
+    const header = detectHeader(line);
+    if (header) {
+      currentSection = header;
+      if (!buckets[currentSection]) buckets[currentSection] = [];
+      continue;
+    }
+    if (!currentSection) continue; // skip lines before any header
+    const trimmed = line.trim();
+    if (!trimmed) continue;
+    buckets[currentSection].push(trimmed);
+  }
+
+  // ── Map bullets in each section to replacements ───────────────────────
+  for (const section of sections) {
+    const bullets = buckets[section.name];
+    if (!bullets || bullets.length === 0) {
+      console.log(chalk.gray('  ○ ' + section.name + ' — no bullets provided, kept original'));
+      continue;
+    }
+    let bulletIdx = 0;
+    for (const newText of bullets) {
+      if (bulletIdx >= section.bullets.length) break;
       const bullet = section.bullets[bulletIdx];
-      allReplacements.push({ label: section.name + ' #' + (bulletIdx + 1), old: bullet.text, new: trimmed, maxChars: bullet.maxChars });
-      if (trimmed.length > bullet.maxChars) {
-        console.log(chalk.yellow('    ⚠ Bullet #' + (bulletIdx + 1) + ' is ' + trimmed.length + ' chars (original max: ' + bullet.maxChars + ') — may wrap to next line'));
+      allReplacements.push({ label: section.name + ' #' + (bulletIdx + 1), old: bullet.text, new: newText, maxChars: bullet.maxChars });
+      if (newText.length > bullet.maxChars) {
+        console.log(chalk.yellow('    ⚠ ' + section.name + ' #' + (bulletIdx + 1) + ' is ' + newText.length + ' chars (original max: ' + bullet.maxChars + ') — may wrap'));
       }
       bulletIdx++;
     }
-    const savedCount = pastedLines.filter(l => l.trim()).length;
-    console.log(chalk.green('  ✓ ' + section.name + ' — collected ' + savedCount + ' bullets (as-is, no changes)'));
+    console.log(chalk.green('  ✓ ' + section.name + ' — ' + bulletIdx + ' bullets collected'));
   }
 
-  // ── Skills section prompts ─────────────────────────────────────────────
-  console.log(chalk.bold.cyan('\n  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
-  console.log(chalk.bold.cyan('  SECTION: SKILLS'));
-  console.log(chalk.bold.cyan('  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━'));
-
-  const skillLines = [
-    { label: 'Software Proficiency', current: softProfLine },
-    { label: 'AI tools',             current: aiToolsLine },
-    { label: 'Programming tools',    current: progToolsLine },
-    { label: 'Core Competencies',    current: ccLine },
+  // ── Skills lines (each bucket has one line; take the first non-empty) ──
+  const skillMap = [
+    { key: '__SOFTWARE__',    label: 'Software Proficiency', current: softProfLine },
+    { key: '__AITOOLS__',     label: 'AI tools',             current: aiToolsLine },
+    { key: '__PROGRAMMING__', label: 'Programming tools',    current: progToolsLine },
+    { key: '__CORE__',        label: 'Core Competencies',    current: ccLine },
   ];
-
-  for (const skill of skillLines) {
+  for (const skill of skillMap) {
     if (!skill.current) continue;
-    console.log(chalk.yellow('\n  ' + skill.label + ' (current ' + skill.current.length + ' chars):'));
-    console.log(chalk.gray('      ' + skill.current));
-
-    const newLine = (await prompt(chalk.cyan('  New ' + skill.label + ' (Enter to skip): '))).trim();
-    if (newLine) {
-      // Use the paste EXACTLY as provided — no prefix modification
-      allReplacements.push({ label: skill.label, old: skill.current, new: newLine, maxChars: null });
-      console.log(chalk.green('  ✓ ' + skill.label + ' updated (' + newLine.length + ' chars)'));
-    } else {
-      console.log(chalk.gray('  → Skipped'));
+    const content = buckets[skill.key];
+    if (!content || content.length === 0) {
+      console.log(chalk.gray('  ○ ' + skill.label + ' — no content provided, kept original'));
+      continue;
     }
+    // Join all lines under this header (in case skill content wraps)
+    const newLine = content.join(', ').trim();
+    allReplacements.push({ label: skill.label, old: skill.current, new: newLine, maxChars: null });
+    console.log(chalk.green('  ✓ ' + skill.label + ' — updated (' + newLine.length + ' chars)'));
   }
-
-  rl.close();
 
   if (allReplacements.length === 0) {
     console.log(chalk.yellow('\n  No changes made. Exiting.\n'));
