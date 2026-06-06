@@ -22,7 +22,6 @@ function startServer() {
 
     serverProcess.stdout.on('data', (d) => console.log('[next]', d.toString().trim()))
     serverProcess.stderr.on('data', (d) => console.error('[next]', d.toString().trim()))
-    serverProcess.on('error', reject)
 
     const deadline = setTimeout(() => reject(new Error('Next.js server timed out after 30s')), 30000)
 
@@ -35,6 +34,12 @@ function startServer() {
         }
       }).on('error', () => {})
     }, 500)
+
+    serverProcess.on('error', (err) => {
+      clearInterval(poll)
+      clearTimeout(deadline)
+      reject(err)
+    })
   })
 }
 
