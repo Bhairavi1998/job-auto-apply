@@ -1,5 +1,5 @@
 import path from 'path'
-import { DATA_ROOT, SRC_ROOT } from './paths'
+import { SRC_ROOT } from './paths'
 
 // tracker.js is CommonJS — require at runtime to avoid Next.js bundling issues
 // eslint-disable-next-line @typescript-eslint/no-require-imports
