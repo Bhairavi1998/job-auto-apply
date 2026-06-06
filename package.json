@@ -12,11 +12,10 @@
     "apply": "node index.js --mode=apply",
     "dashboard": "node index.js --mode=dashboard",
     "dev": "concurrently -n NEXT,ELECTRON -c cyan,magenta \"npm run web:dev\" \"npm run electron:dev\"",
-    "web:dev": "cd web && npm run dev",
-    "web:build": "cd web && npm run build",
+    "web:dev": "npm run dev --prefix web",
+    "web:build": "npm run build --prefix web",
     "electron:dev": "wait-on http://localhost:3001 && cross-env ELECTRON_DEV=true electron .",
-    "build:app": "npm run web:build && electron-builder",
-    "postinstall": "cd web && npm install"
+    "build:app": "npm run web:build && electron-builder"
   },
   "dependencies": {
     "better-sqlite3": "^11.5.0",
@@ -55,7 +54,10 @@
       "assets/**",
       "web/.next/standalone/**",
       "src/**",
-      "config/**"
+      "config/**",
+      "!node_modules/playwright/**",
+      "!node_modules/playwright-core/**",
+      "!node_modules/@playwright/**"
     ],
     "win": {
       "target": "nsis",
