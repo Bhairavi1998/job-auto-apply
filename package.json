@@ -15,7 +15,8 @@
     "web:dev": "npm run dev --prefix web",
     "web:build": "npm run build --prefix web",
     "electron:dev": "wait-on http://localhost:3001 && cross-env ELECTRON_DEV=true electron .",
-    "build:app": "npm run web:build && electron-builder"
+    "build:app": "npm run web:build && electron-builder",
+    "postinstall": "npm install --prefix web"
   },
   "dependencies": {
     "better-sqlite3": "^11.5.0",

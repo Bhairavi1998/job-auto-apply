@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #7054C7;
+  --primary-subtle: #F5F2FA;
+  --accent-teal: #33BFA6;
+  --accent-orange: #F29933;
+  --accent-red: #E54D4D;
+  --accent-green: #21B873;
+  --bg-page: #F8F8F9;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #F9F9FA;
+  --border: #EDEDF0;
+  --text-primary: #212126;
+  --text-secondary: #808087;
+  --text-muted: #A6A6AD;
+}
+
+.dark {
+  --primary: #9B85E3;
+  --primary-subtle: #2A2440;
+  --accent-teal: #4DD9BE;
+  --accent-orange: #FFB35C;
+  --accent-red: #FF6B6B;
+  --accent-green: #3DD994;
+  --bg-page: #111114;
+  --bg-card: #1C1C21;
+  --bg-elevated: #252529;
+  --border: #2E2E35;
+  --text-primary: #F0F0F2;
+  --text-secondary: #9999A1;
+  --text-muted: #66666E;
+}
+
+* { border-color: var(--border); }
+body { background: var(--bg-page); color: var(--text-primary); }
