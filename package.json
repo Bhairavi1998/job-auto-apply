@@ -2,7 +2,7 @@
   "name": "job-auto-apply",
   "version": "1.0.0",
   "description": "Automated job application system",
-  "main": "index.js",
+  "main": "electron/main.js",
   "type": "commonjs",
   "scripts": {
     "start": "node index.js",
@@ -10,22 +10,61 @@
     "session": "node index.js --mode=session",
     "scrape": "node index.js --mode=scrape",
     "apply": "node index.js --mode=apply",
-    "dashboard": "node index.js --mode=dashboard"
+    "dashboard": "node index.js --mode=dashboard",
+    "dev": "concurrently -n NEXT,ELECTRON -c cyan,magenta \"npm run web:dev\" \"npm run electron:dev\"",
+    "web:dev": "cd web && npm run dev",
+    "web:build": "cd web && npm run build",
+    "electron:dev": "wait-on http://localhost:3001 && cross-env ELECTRON_DEV=true electron .",
+    "build:app": "npm run web:build && electron-builder",
+    "postinstall": "cd web && npm install"
   },
   "dependencies": {
     "better-sqlite3": "^11.5.0",
     "chalk": "^4.1.2",
     "cli-table3": "^0.6.5",
     "docx": "^9.0.2",
+    "docx-pdf": "^0.0.1",
     "dotenv": "^16.4.7",
     "googleapis": "^171.4.0",
     "inquirer": "^8.2.6",
+    "jszip": "^3.10.1",
+    "mammoth": "^1.12.0",
     "node-cron": "^3.0.3",
     "nodemailer": "^6.9.16",
     "ora": "^5.4.1",
     "playwright": "^1.49.0"
   },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^30.5.1",
+    "electron-builder": "^24.13.3",
+    "wait-on": "^7.2.0"
+  },
   "engines": {
     "node": ">=22.0.0"
+  },
+  "build": {
+    "appId": "com.bhairavi.autoapply",
+    "productName": "AutoApply",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**",
+      "assets/**",
+      "web/.next/standalone/**",
+      "src/**",
+      "config/**"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
   }
 }
