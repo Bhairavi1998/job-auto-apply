@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #111114;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: -apple-system, system-ui, 'Segoe UI', sans-serif;
+      color: #F0F0F2;
+      user-select: none;
+      -webkit-app-region: drag;
+    }
+    .logo {
+      width: 56px; height: 56px;
+      background: #7054C7;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; font-weight: 700;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 20px; font-weight: 600; margin-bottom: 28px; letter-spacing: -0.3px; }
+    .bar { width: 200px; height: 3px; background: #2E2E35; border-radius: 2px; overflow: hidden; }
+    .fill {
+      height: 100%; background: #7054C7; border-radius: 2px;
+      animation: load 5s ease-in-out forwards;
+    }
+    @keyframes load {
+      0%  { width: 0% }
+      40% { width: 60% }
+      80% { width: 85% }
+      100%{ width: 93% }
+    }
+    p { margin-top: 14px; font-size: 12px; color: #66666E; }
+  </style>
+</head>
+<body>
+  <div class="logo">A</div>
+  <h1>AutoApply</h1>
+  <div class="bar"><div class="fill"></div></div>
+  <p>Starting up…</p>
+</body>
+</html>
