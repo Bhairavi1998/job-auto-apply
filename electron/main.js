@@ -1,5 +1,5 @@
 const { app } = require('electron')
-const { createWindow, showWindow } = require('./window')
+const { createWindow, showWindow, showSplash, hideSplash } = require('./window')
 const { createTray } = require('./tray')
 const { startServer, stopServer } = require('./server')
 
@@ -18,7 +18,6 @@ if (!gotLock) {
 
 app.whenReady().then(async () => {
   if (!isDev) {
-    const { showSplash, hideSplash } = require('./window')
     showSplash()
     await startServer()
     hideSplash()
