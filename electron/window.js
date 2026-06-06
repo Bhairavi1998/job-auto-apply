@@ -55,8 +55,8 @@ async function createWindow(isDev) {
   ipcMain.removeAllListeners('window:minimize')
   ipcMain.removeAllListeners('window:maximize')
   ipcMain.removeAllListeners('window:close')
-  ipcMain.removeAllListeners('autostart:get')
-  ipcMain.removeAllListeners('autostart:set')
+  ipcMain.removeHandler('autostart:get')
+  ipcMain.removeHandler('autostart:set')
 
   ipcMain.on('window:minimize', () => mainWindow?.minimize())
   ipcMain.on('window:maximize', () => {
