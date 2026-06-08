@@ -44,12 +44,6 @@ export default function Sidebar() {
         collapsed ? 'w-16' : 'w-56'
       )}
     >
-      {/* Logo */}
-      <div className="h-14 flex items-center px-4 border-b border-border gap-3">
-        <img src="/logo-badge.png" alt="AutoApply" className="w-10 h-10 rounded-lg shrink-0" />
-        {!collapsed && <span className="font-semibold text-text-primary text-sm">AutoApply</span>}
-      </div>
-
       {/* Nav groups */}
       <nav className="flex-1 overflow-y-auto py-4 px-2 space-y-4">
         {NAV.map(({ group, items }) => (
