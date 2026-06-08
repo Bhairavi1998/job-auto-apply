@@ -46,7 +46,7 @@ export default function Sidebar() {
     >
       {/* Logo */}
       <div className="h-14 flex items-center px-4 border-b border-border gap-3">
-        <img src="/logo-badge.png" alt="AutoApply" className="w-7 h-7 rounded-lg shrink-0" />
+        <img src="/logo-badge.png" alt="AutoApply" className="w-10 h-10 rounded-lg shrink-0" />
         {!collapsed && <span className="font-semibold text-text-primary text-sm">AutoApply</span>}
       </div>
 
