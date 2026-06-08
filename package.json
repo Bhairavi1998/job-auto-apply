@@ -15,7 +15,7 @@
     "web:dev": "npm run dev --prefix web",
     "web:build": "npm run build --prefix web",
     "electron:dev": "wait-on http://localhost:3001 && cross-env ELECTRON_DEV=true electron .",
-    "web:postbuild": "xcopy /E /I /Y web\\.next\\static web\\.next\\standalone\\.next\\static",
+    "web:postbuild": "xcopy /E /I /Y web\\.next\\static web\\.next\\standalone\\.next\\static && xcopy /E /I /Y web\\public web\\.next\\standalone\\public",
     "build:app": "npm run web:build && npm run web:postbuild && electron-builder",
     "postinstall": "npm install --prefix web"
   },
