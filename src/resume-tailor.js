@@ -8,11 +8,12 @@ const https = require('https');
 const mammoth = require('mammoth');
 const JSZip = require('jszip');
 const chalk = require('chalk');
+const { OUTPUT_DIR: WRITABLE_OUTPUT_DIR } = require('./runtime-paths');
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const GROQ_API_KEY = process.env.GROQ_API_KEY;
 const RESUME_PATH = path.join(__dirname, '..', 'resume', 'Bhairavi Jangale Resume.docx');
-const OUTPUT_DIR = path.join(__dirname, '..', 'output', 'resumes');
+const OUTPUT_DIR = path.join(WRITABLE_OUTPUT_DIR, 'resumes');
 
 // ── Gemini API call ─────────────────────────────────────────────────────────
 

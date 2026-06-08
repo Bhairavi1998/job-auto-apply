@@ -1,6 +1,30 @@
-const { BrowserWindow, ipcMain, app } = require('electron')
+const { BrowserWindow, ipcMain, app, shell } = require('electron')
 const path = require('path')
 const fs = require('fs')
+const { spawn } = require('child_process')
+const os = require('os')
+
+// Mirrors the lookup in launch-chrome.js — find the user's real Chrome install
+// so job links open there (with their LinkedIn session) instead of whatever
+// the OS default browser happens to be.
+function findChrome() {
+  const candidates = [
+    process.env.CHROME_PATH,
+    'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+    path.join(os.homedir(), 'AppData', 'Local', 'Google', 'Chrome', 'Application', 'chrome.exe'),
+  ].filter(Boolean)
+  return candidates.find((p) => fs.existsSync(p)) || null
+}
+
+function openInChrome(url) {
+  const chromePath = findChrome()
+  if (chromePath) {
+    spawn(chromePath, [url], { detached: true, stdio: 'ignore' }).unref()
+  } else {
+    shell.openExternal(url)
+  }
+}
 
 function stateFile() {
   return path.join(app.getPath('userData'), 'window-state.json')
@@ -51,6 +75,19 @@ async function createWindow(isDev) {
   })
 
   mainWindow.once('ready-to-show', () => mainWindow.show())
+
+  // Job links use target="_blank" so they'd otherwise open in a bare Electron
+  // popup window — a fresh, logged-out browser context. Send them to the
+  // user's actual default browser instead, where their LinkedIn session lives.
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    try {
+      const parsed = new URL(url)
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        openInChrome(url)
+      }
+    } catch (_) { /* ignore malformed URLs */ }
+    return { action: 'deny' }
+  })
 
   ipcMain.removeAllListeners('window:minimize')
   ipcMain.removeAllListeners('window:maximize')

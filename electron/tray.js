@@ -18,9 +18,17 @@ function createTray() {
   const menu = Menu.buildFromTemplate([
     { label: 'Open Dashboard', click: () => navigate('/') },
     { type: 'separator' },
-    { label: 'Scrape Jobs',    click: () => navigate('/jobs?scrape=1') },
-    { label: 'Apply to Jobs',  click: () => navigate('/applications') },
-    { label: 'Tailor Resume',  click: () => navigate('/resume-tailor') },
+    {
+      label: 'Scrape Jobs',
+      submenu: [
+        { label: 'LinkedIn', click: () => navigate('/jobs?scrape=linkedin') },
+        { label: 'Company Portals', click: () => navigate('/jobs?scrape=career') },
+        { label: 'LinkedIn + Company Portals', click: () => navigate('/jobs?scrape=both') },
+        { label: 'Hiring Posts', click: () => navigate('/jobs?scrape=hiring_posts') },
+      ],
+    },
+    { label: 'Apply to Jobs', click: () => navigate('/applications') },
+    { label: 'Tailor Resume', click: () => navigate('/resume-tailor') },
     { type: 'separator' },
     { label: 'View Logs',      click: () => navigate('/logs') },
     { label: 'Settings',       click: () => navigate('/settings') },

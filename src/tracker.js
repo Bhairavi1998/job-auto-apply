@@ -2,9 +2,12 @@
 
 const path = require('path');
 const crypto = require('crypto');
+const fs = require('fs');
 const Database = require('better-sqlite3');
+const { DATA_DIR } = require('./runtime-paths');
 
-const DB_PATH = path.join(__dirname, '..', 'data', 'applications.db');
+fs.mkdirSync(DATA_DIR, { recursive: true });
+const DB_PATH = path.join(DATA_DIR, 'applications.db');
 const DB_BUSY_TIMEOUT_MS = 30000;
 
 let db;

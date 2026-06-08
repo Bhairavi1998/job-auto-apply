@@ -15,7 +15,7 @@
     "web:dev": "npm run dev --prefix web",
     "web:build": "npm run build --prefix web",
     "electron:dev": "wait-on http://localhost:3001 && cross-env ELECTRON_DEV=true electron .",
-    "web:postbuild": "xcopy /E /I /Y web\\.next\\static web\\.next\\standalone\\web\\.next\\static",
+    "web:postbuild": "xcopy /E /I /Y web\\.next\\static web\\.next\\standalone\\.next\\static",
     "build:app": "npm run web:build && npm run web:postbuild && electron-builder",
     "postinstall": "npm install --prefix web"
   },
@@ -54,12 +54,17 @@
     "files": [
       "electron/**",
       "assets/**",
-      "web/.next/standalone/**",
       "src/**",
       "config/**",
-      "!node_modules/playwright/**",
-      "!node_modules/playwright-core/**",
-      "!node_modules/@playwright/**"
+      "resume/Bhairavi Jangale Resume.docx",
+      "SKILLS.md",
+      "launch-chrome.js"
+    ],
+    "extraResources": [
+      {
+        "from": "web/.next/standalone",
+        "to": "web/.next/standalone"
+      }
     ],
     "win": {
       "target": "nsis",

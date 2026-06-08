@@ -19,6 +19,7 @@ const https = require('https');
 const path = require('path');
 const chalk = require('chalk');
 const tracker = require('./tracker');
+const { CONFIG_DIR } = require('./runtime-paths');
 const { scoreJob, passesFilters } = require('./matcher');
 const { syncJobsToSheet, getExistingJobIds } = require('./sheets');
 const notifier = require('./notifier');
@@ -315,7 +316,7 @@ async function fetchWorkdayJobs(company, keywords) {
 // ── Load companies.json ──────────────────────────────────────────────────────
 
 function loadCompanies() {
-  const filePath = path.join(__dirname, '..', 'config', 'companies.json');
+  const filePath = path.join(CONFIG_DIR, 'companies.json');
   if (!fs.existsSync(filePath)) {
     notifier.notifyWarning('config/companies.json not found. Create it with company career page URLs.');
     return [];

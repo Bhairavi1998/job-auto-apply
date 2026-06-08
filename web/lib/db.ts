@@ -1,9 +1,22 @@
 import path from 'path'
 import { SRC_ROOT } from './paths'
+import { runtimeRequire } from './runtime-require'
 
 // tracker.js is CommonJS — require at runtime to avoid Next.js bundling issues
-// eslint-disable-next-line @typescript-eslint/no-require-imports
-const tracker = require(path.join(SRC_ROOT, 'tracker.js'))
+const tracker = runtimeRequire(path.join(SRC_ROOT, 'tracker.js'))
+
+// Lazily ensure tables exist before the first query against a fresh database
+// file. Must stay lazy — calling this at module-eval time breaks Next.js's
+// build-time page-data collection, which loads this module without a working
+// better-sqlite3 native binding.
+let dbInitialized = false
+function ensureDb() {
+  if (!dbInitialized) {
+    tracker.initDatabase()
+    dbInitialized = true
+  }
+  return tracker
+}
 
 export interface Stats {
   total: number
@@ -68,14 +81,12 @@ export interface StoredAnswer {
 // e.g. tracker.getStats(), tracker.getAllJobs(), etc.
 
 export function getDb() {
-  // Ensure DB is initialized
-  tracker.initDatabase()
-  return tracker
+  return ensureDb()
 }
 
 export function getStats(): Stats {
   // tracker.getStats() returns: { new, pending_review, applied, skipped, error, total }
-  const raw = tracker.getStats() as Record<string, number>
+  const raw = ensureDb().getStats() as Record<string, number>
   const applied = raw.applied ?? 0
   const total = raw.total ?? 0
   // pending_review maps to "pending" in our Stats interface
@@ -90,7 +101,8 @@ export function getStats(): Stats {
 }
 
 export function getAllJobs(filters?: { status?: string; search?: string; minScore?: number }): Job[] {
-  let jobs: Job[] = (tracker.getAllJobs ? tracker.getAllJobs() : []) as Job[]
+  const db = ensureDb()
+  let jobs: Job[] = (db.getAllJobs ? db.getAllJobs() : []) as Job[]
   if (filters?.status && filters.status !== 'all') {
     jobs = jobs.filter((j) => j.status === filters!.status)
   }
@@ -108,27 +120,30 @@ export function getAllJobs(filters?: { status?: string; search?: string; minScor
 
 export function updateJob(id: string, data: Partial<Pick<Job, 'status'>>) {
   // tracker.updateJobStatus(jobId: string, status: string, notes?: string)
-  return tracker.updateJobStatus(id, data.status)
+  return ensureDb().updateJobStatus(id, data.status)
 }
 
 export function getApplications(): Array<Job & { application?: Application }> {
   // tracker.js doesn't have getApplicationsWithJobs — fall back to getAllJobs
-  return (tracker.getApplicationsWithJobs
-    ? tracker.getApplicationsWithJobs()
-    : tracker.getAllJobs()) as Array<Job & { application?: Application }>
+  const db = ensureDb()
+  return (db.getApplicationsWithJobs
+    ? db.getApplicationsWithJobs()
+    : db.getAllJobs()) as Array<Job & { application?: Application }>
 }
 
 export function getHiringPosts(): HiringPost[] {
-  return (tracker.getPendingHiringPosts ? tracker.getPendingHiringPosts() : []) as HiringPost[]
+  const db = ensureDb()
+  return (db.getPendingHiringPosts ? db.getPendingHiringPosts() : []) as HiringPost[]
 }
 
 export function updateHiringPost(postId: string, data: { message_sent?: string; notes?: string }) {
   // tracker.updateHiringPostStatus(postId: string, messageSent: string)
   if (data.message_sent !== undefined) {
-    return tracker.updateHiringPostStatus(postId, data.message_sent)
+    return ensureDb().updateHiringPostStatus(postId, data.message_sent)
   }
 }
 
 export function getStoredAnswers(): StoredAnswer[] {
-  return (tracker.getAllStoredAnswers ? tracker.getAllStoredAnswers() : []) as StoredAnswer[]
+  const db = ensureDb()
+  return (db.getAllStoredAnswers ? db.getAllStoredAnswers() : []) as StoredAnswer[]
 }

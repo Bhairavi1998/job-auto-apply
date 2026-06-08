@@ -22,13 +22,14 @@ const tracker = require('./tracker');
 const notifier = require('./notifier');
 const { getBrowser, applyStealthPatch: stealthPatch, closeBrowser } = require('./browser');
 const { detectATS } = require('./ats-detect');
+const { CONFIG_DIR } = require('./runtime-paths');
 const filler = require('./form-filler');
 
 // ── Load answer bank from config ──────────────────────────────────────────────
 
 function loadAnswerBank() {
   try {
-    const answersPath = path.join(__dirname, '..', 'config', 'answers.json');
+    const answersPath = path.join(CONFIG_DIR, 'answers.json');
     return JSON.parse(fs.readFileSync(answersPath, 'utf8'));
   } catch (_) {
     return { questions: [] };
@@ -647,6 +648,242 @@ async function processJob(browserContext, job, profile, answerBank) {
   return 'error';
 }
 
+// ── Headless variant: same flow, but never prompts a human ───────────────────
+//
+// Anywhere the interactive flow above would ask "what should I do?" (stuck
+// page, unknown question, no Next/Submit, ready to submit), this version
+// instead marks the job 'pending_review' (or 'error' for hard failures) and
+// moves on. It deliberately NEVER clicks the final Submit button or marks a
+// job 'applied' — that decision always stays with a human reviewing the
+// pre-filled form from the dashboard.
+
+async function processJobAutomated(browserContext, job, profile, answerBank) {
+  const chalk = require('chalk');
+
+  notifier.notifyInfo(`[Auto-Apply] Processing: ${job.title} @ ${job.company} [score: ${job.score}/100]`);
+
+  const appId = tracker.createApplication(job.job_id);
+  const resumePath = profile.resume?.basePath || path.join(__dirname, '..', 'resume', 'base_resume.docx');
+
+  let applyUrl = null;
+  let portalPage = null;
+  const linkedInPage = await browserContext.newPage();
+  await stealthPatch(linkedInPage);
+
+  // ── Step 1: Resolve portal URL ────────────────────────────────────────────
+  try {
+    if (isLinkedInUrl(job.job_url) || isLinkedInUrl(job.linkedin_url)) {
+      const liUrl = job.linkedin_url || job.job_url;
+      notifier.notifyInfo('Resolving company portal from LinkedIn...');
+      const result = await resolveApplyUrl(linkedInPage, liUrl);
+
+      if (!result) {
+        await linkedInPage.close().catch(() => {});
+        tracker.updateApplication(appId, { status: 'failed', error_message: 'Could not resolve company portal URL' });
+        tracker.updateJobStatus(job.job_id, 'error', 'No company portal found');
+        notifier.notifyWarning(`Could not find company portal for: ${job.title} @ ${job.company}`);
+        return 'error';
+      }
+
+      if (typeof result === 'object' && result.tab) {
+        applyUrl = result.url;
+        portalPage = result.tab;
+        if (portalPage !== linkedInPage) await linkedInPage.close().catch(() => {});
+      } else {
+        applyUrl = result;
+        portalPage = linkedInPage;
+        if (applyUrl && !isLinkedInUrl(applyUrl) && portalPage.url() !== applyUrl) {
+          await portalPage.goto(applyUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
+        }
+      }
+    } else {
+      applyUrl = job.job_url;
+      portalPage = linkedInPage;
+      await portalPage.goto(applyUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    }
+  } catch (err) {
+    await linkedInPage.close().catch(() => {});
+    notifier.notifyError('Could not open company portal', err);
+    tracker.updateApplication(appId, { status: 'failed', error_message: err.message });
+    tracker.updateJobStatus(job.job_id, 'error', 'Portal open failed: ' + err.message);
+    return 'error';
+  }
+
+  if (applyUrl && !isLinkedInUrl(applyUrl)) tracker.updateJobUrl(job.job_id, applyUrl);
+
+  // ── Step 2: Detect ATS ────────────────────────────────────────────────────
+  const atsInfo = detectATS(portalPage.url());
+  console.log(chalk.cyan(`\n  [Auto-Apply] Portal: ${(applyUrl || '').substring(0, 90)}`));
+  console.log(chalk.gray(`  ATS Detected: ${atsInfo.label} (${atsInfo.name})`));
+  await randomDelay(1500, 2600);
+
+  // ── Step 3: Frame context (handle iframes) ────────────────────────────────
+  let ctx = portalPage;
+  if (atsInfo.usesIframe) ctx = await filler.getFrame(portalPage, atsInfo);
+
+  const allFilledFields = [];
+
+  const endAsReview = async (note) => {
+    tracker.updateApplication(appId, {
+      status: 'paused_for_review',
+      form_fields_filled: JSON.stringify([...new Set(allFilledFields)]),
+      resume_path: resumePath,
+      error_message: note,
+    });
+    tracker.updateJobStatus(job.job_id, 'pending_review', note);
+    notifier.notifyInfo(`[Auto-Apply] Needs review: ${job.title} @ ${job.company} — ${note}`);
+    await portalPage.close().catch(() => {});
+    return 'later';
+  };
+
+  // ── Step 4: Main form loop ────────────────────────────────────────────────
+  let pageCount = 0;
+  const maxPages = 25;
+  let lastFingerprint = null;
+  let repeatedCount = 0;
+
+  while (pageCount < maxPages) {
+    pageCount++;
+    await randomDelay(800, 1500);
+    console.log(chalk.gray(`\n  [Auto-Apply] Page ${pageCount}: ${portalPage.url().substring(0, 80)}`));
+
+    const fingerprint = await filler.getPageFingerprint(ctx);
+    if (fingerprint === lastFingerprint) repeatedCount++; else repeatedCount = 0;
+    lastFingerprint = fingerprint;
+
+    if (repeatedCount >= 2) {
+      return endAsReview('Automation stalled on the same page — needs manual review');
+    }
+
+    const reg = await filler.isRegistrationPage(ctx);
+    if (reg.isRegistration) {
+      const regFilled = await filler.fillRegistration(ctx, profile, atsInfo);
+      allFilledFields.push(...regFilled);
+      await randomDelay(1500, 2500);
+      await portalPage.waitForLoadState('domcontentloaded', { timeout: 15000 }).catch(() => {});
+      await randomDelay(1000, 2000);
+      if (atsInfo.usesIframe) ctx = await filler.getFrame(portalPage, atsInfo);
+      continue;
+    }
+
+    const fillResult = await filler.fillPage(ctx, profile, answerBank, atsInfo);
+    allFilledFields.push(...fillResult.filledFields);
+
+    const workFilled = await filler.fillWorkHistory(ctx, profile, atsInfo);
+    if (workFilled.length > 0) allFilledFields.push(...workFilled.map(t => `work:${t}`));
+
+    const eduFilled = await filler.fillEducation(ctx, profile, atsInfo);
+    if (eduFilled.length > 0) allFilledFields.push(...eduFilled.map(s => `edu:${s}`));
+
+    // Unknown questions: only ever use cached answers — never guess, never ask.
+    for (const question of fillResult.unfilledQuestions) {
+      const stored = tracker.findAnswer(question);
+      if (stored) {
+        console.log(chalk.gray(`  [Auto-Apply] Used cached answer for: "${question.substring(0, 50)}..."`));
+        continue;
+      }
+      return endAsReview(`Needs your input — unanswered question: "${question.substring(0, 100)}"`);
+    }
+
+    const pageType = await filler.detectPageType(ctx, atsInfo);
+
+    // Reached the final Submit — always hand off to a human. Never auto-submit.
+    if (pageType.hasSubmit) {
+      return endAsReview('Form filled and ready — review and submit manually');
+    }
+
+    if (pageType.hasNext || pageType.hasSave) {
+      const beforeFP = await filler.getPageFingerprint(ctx);
+      const clicked = await filler.clickNext(ctx, atsInfo);
+
+      if (clicked) {
+        await portalPage.waitForLoadState('domcontentloaded', { timeout: 12000 }).catch(() => {});
+        await randomDelay(800, 1500);
+        const afterFP = await filler.getPageFingerprint(ctx);
+
+        if (beforeFP === afterFP) {
+          const hasUnfilled = await filler.hasRequiredUnfilled(ctx);
+          if (hasUnfilled) {
+            return endAsReview('Clicked Next but page did not advance — required fields may be missing');
+          }
+        }
+
+        if (atsInfo.usesIframe) ctx = await filler.getFrame(portalPage, atsInfo);
+        continue;
+      }
+    }
+
+    if (!pageType.hasNext && !pageType.hasSubmit && !pageType.hasSave) {
+      const hasUnfilled = await filler.hasRequiredUnfilled(ctx);
+      const reason = hasUnfilled
+        ? 'Cannot detect Next/Submit and there are unfilled required fields'
+        : 'Cannot detect Next/Submit button on this page';
+      return endAsReview(reason);
+    }
+  }
+
+  return endAsReview('Reached max page limit — needs manual review');
+}
+
+async function runApplyQueueAutomated(profile, options = {}) {
+  const chalk = require('chalk');
+
+  const staticBank = loadAnswerBank();
+  const answerBank = mergeAnswerBanks(staticBank);
+
+  const minScore = Number.isFinite(Number(options.minimumScore)) ? Number(options.minimumScore) : 0;
+
+  const queue = [
+    ...tracker.getJobsByStatus('new'),
+    ...tracker.getJobsByStatus('pending_review'),
+  ]
+    .filter((j) => (j.score ?? 0) >= minScore)
+    .sort((a, b) => b.score - a.score);
+
+  if (queue.length === 0) {
+    notifier.notifyInfo(`[Auto-Apply] No queued jobs scoring >= ${minScore}.`);
+    return { total: 0, review: 0, error: 0 };
+  }
+
+  notifier.notifyInfo(`[Auto-Apply] ${queue.length} job(s) queued (score >= ${minScore}), sorted by score.`);
+
+  const { browser, context: browserContext, isLocalChrome } = await getBrowser({
+    requireLocalChrome: true,
+    purpose: 'automated job application',
+  });
+
+  if (isLocalChrome) {
+    console.log(chalk.green('  [Auto-Apply] Using your local Chrome — passwords, extensions, and autofill are available.\n'));
+  }
+
+  const stats = { review: 0, error: 0 };
+
+  for (let i = 0; i < queue.length; i++) {
+    const job = queue[i];
+    console.log(chalk.cyan(`\n  ═══ [Auto-Apply] Job ${i + 1} of ${queue.length} ═══`));
+    console.log(`  ${chalk.bold(job.title)} @ ${chalk.bold(job.company)} | Score: ${job.score}/100`);
+
+    let result = 'error';
+    try {
+      result = await processJobAutomated(browserContext, job, profile, answerBank);
+    } catch (err) {
+      notifier.notifyError('Unexpected auto-apply error', err);
+      result = 'error';
+    }
+    stats[result === 'error' ? 'error' : 'review']++;
+
+    if (i < queue.length - 1) await randomDelay(1500, 2800);
+  }
+
+  await closeBrowser(browser, isLocalChrome);
+
+  notifier.notifyInfo(
+    `[Auto-Apply] Done — ${stats.review} job(s) filled and waiting for your review, ${stats.error} error(s).`
+  );
+
+  return { total: queue.length, review: stats.review, error: stats.error };
+}
+
 // ── Main entry point ──────────────────────────────────────────────────────────
 
 async function runApplyQueue(profile) {
@@ -760,4 +997,4 @@ async function runApplyQueue(profile) {
   console.log('');
 }
 
-module.exports = { runApplyQueue };
+module.exports = { runApplyQueue, runApplyQueueAutomated };
