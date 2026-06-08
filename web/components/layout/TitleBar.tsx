@@ -25,7 +25,7 @@ export default function TitleBar() {
       style={{ WebkitAppRegion: 'drag' } as React.CSSProperties}
     >
       <div className="flex items-center gap-2">
-        <img src="/logo-badge.png" alt="AutoApply" className="w-5 h-5 rounded-md shrink-0" />
+        <img src="/logo-white.png" alt="AutoApply" className="w-5 h-5 shrink-0" />
         <span className="text-xs font-semibold text-text-primary">AutoApply</span>
       </div>
       <div
