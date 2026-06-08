@@ -95,7 +95,7 @@ export default function Sidebar() {
           className="w-full flex items-center gap-3 px-2 py-2 rounded-lg text-sm text-text-secondary hover:bg-bg-elevated hover:text-text-primary transition-colors"
           title="Toggle theme"
         >
-          {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+          {theme === 'dark' ? <Sun size={16} className="text-yellow-400" /> : <Moon size={16} className="text-violet-500" />}
           {!collapsed && (theme === 'dark' ? 'Light mode' : 'Dark mode')}
         </button>
         <button
