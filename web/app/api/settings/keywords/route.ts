@@ -3,6 +3,8 @@ import fs from 'fs'
 import path from 'path'
 import { CONFIG_ROOT } from '@/lib/paths'
 
+export const dynamic = 'force-dynamic'
+
 const KW_PATH = path.join(CONFIG_ROOT, 'keywords.json')
 
 export async function GET() {

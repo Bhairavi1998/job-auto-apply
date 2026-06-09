@@ -3,6 +3,8 @@ import fs from 'fs'
 import path from 'path'
 import { LOGS_ROOT } from '@/lib/paths'
 
+export const dynamic = 'force-dynamic'
+
 export async function GET() {
   try {
     const logPath = path.join(LOGS_ROOT, 'scrape.log')

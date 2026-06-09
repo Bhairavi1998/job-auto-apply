@@ -3,6 +3,8 @@ import fs from 'fs'
 import path from 'path'
 import { CONFIG_ROOT } from '@/lib/paths'
 
+export const dynamic = 'force-dynamic'
+
 const PROFILE_PATH = path.join(CONFIG_ROOT, 'profile.json')
 
 export async function GET() {

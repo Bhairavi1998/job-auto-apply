@@ -3,6 +3,8 @@ import fs from 'fs'
 import path from 'path'
 import { OUTPUT_ROOT } from '@/lib/paths'
 
+export const dynamic = 'force-dynamic'
+
 export async function GET() {
   try {
     const dir = path.join(OUTPUT_ROOT, 'resumes')
