@@ -156,8 +156,23 @@ function generateJobId(company, title, url) {
 
 // --- Job operations ---
 
+function getSkippedCompanies() {
+  const db = getDb();
+  const rows = db.prepare("SELECT DISTINCT company FROM jobs WHERE status = 'skipped'").all();
+  return new Set(rows.map(r => r.company.toLowerCase().trim()));
+}
+
 function insertJob(jobData) {
   const db = getDb();
+
+  // Don't re-scrape companies the user has already skipped
+  const company = (jobData.company || '').toLowerCase().trim();
+  if (company) {
+    const isSkipped = db.prepare(
+      "SELECT 1 FROM jobs WHERE status = 'skipped' AND lower(trim(company)) = ? LIMIT 1"
+    ).get(company);
+    if (isSkipped) return { isNew: false, skippedCompany: true };
+  }
   const dateFound = new Date().toISOString();
   const stmt = db.prepare(`
     INSERT OR IGNORE INTO jobs
@@ -522,6 +537,7 @@ module.exports = {
   isDatabaseLockedError,
   generateJobId,
   insertJob,
+  getSkippedCompanies,
   getJobById,
   getJobsByStatus,
   updateJobStatus,
