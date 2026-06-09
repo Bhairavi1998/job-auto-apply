@@ -65,11 +65,7 @@ export default function DashboardPage() {
       <div className="relative overflow-hidden bg-gradient-to-r from-primary/20 via-primary/10 to-transparent border-b border-border px-8 py-8 shrink-0">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-primary/15 via-transparent to-transparent pointer-events-none" />
         <div className="relative">
-          <div className="flex items-center gap-2 mb-1">
-            <img src="/logo-white.png" alt="" className="w-8 h-8 opacity-80" />
-            <span className="text-xs font-medium text-primary uppercase tracking-widest">AutoApply</span>
-          </div>
-          <h1 className="text-3xl font-bold text-text-primary mt-2">{greeting}, Bhairavi!</h1>
+          <h1 className="text-3xl font-bold text-text-primary">{greeting}, Bhairavi!</h1>
           <p className="text-sm text-text-secondary mt-1">
             {new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
             {' · '}Your job search is on autopilot.
