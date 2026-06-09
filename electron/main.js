@@ -28,26 +28,30 @@ app.whenReady().then(async () => {
   await createWindow(isDev)
   createTray()
 
-  // Auto-scrape on login if the user enabled it in Scheduler settings
+  // Auto-scrape / auto-apply on login if enabled in Scheduler settings
   if (!isDev) {
     try {
       const configDir = process.env.CONFIG_DIR || path.join(path.dirname(app.getPath('exe')), '..', 'config')
       const kwPath = path.join(configDir, 'keywords.json')
       const kw = JSON.parse(fs.readFileSync(kwPath, 'utf8'))
-      if (kw?.autoScrapeOnLogin) {
-        // Wait 5s for the window to fully load before firing the scrape
+
+      function firePost(apiPath, body, delayMs) {
         setTimeout(() => {
-          const body = JSON.stringify({ source: 'linkedin' })
+          const bodyStr = JSON.stringify(body)
           const req = http.request(
-            { hostname: 'localhost', port: 3001, path: '/api/jobs/scrape', method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) } },
+            { hostname: 'localhost', port: 3001, path: apiPath, method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(bodyStr) } },
             () => {}
           )
           req.on('error', () => {})
-          req.write(body)
+          req.write(bodyStr)
           req.end()
-        }, 5000)
+        }, delayMs)
       }
+
+      if (kw?.autoScrapeOnLogin) firePost('/api/jobs/scrape', { source: 'linkedin' }, 5000)
+      // Auto-apply fires after scrape has had time to run (10 min delay)
+      if (kw?.autoApplyOnLogin) firePost('/api/jobs/apply', {}, 600000)
     } catch (_) { /* config not readable yet — skip */ }
   }
 

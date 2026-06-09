@@ -12,12 +12,14 @@ export default function SettingsPage() {
   const [keywords, setKeywords] = useState<Record<string, unknown> | null>(null)
   const [autoStart, setAutoStart] = useState(false)
   const [autoScrape, setAutoScrape] = useState(false)
+  const [autoApply, setAutoApply] = useState(false)
 
   useEffect(() => {
     fetch('/api/settings/profile').then((r) => r.json()).then(setProfile)
     fetch('/api/settings/keywords').then((r) => r.json()).then((d) => {
       setKeywords(d)
       setAutoScrape(!!d?.autoScrapeOnLogin)
+      setAutoApply(!!d?.autoApplyOnLogin)
     })
     window.electronAPI?.getAutoStart().then(setAutoStart)
   }, [])
@@ -46,18 +48,36 @@ export default function SettingsPage() {
     toast.success(v ? 'Auto-start enabled' : 'Auto-start disabled')
   }
 
-  async function toggleAutoScrape(v: boolean) {
-    setAutoScrape(v)
-    const updated = { ...keywords, autoScrapeOnLogin: v }
+  async function saveKeywordFlag(key: string, v: boolean) {
+    const current = await fetch('/api/settings/keywords').then((r) => r.json()).catch(() => ({}))
+    const updated = { ...current, [key]: v }
     setKeywords(updated)
     const res = await fetch('/api/settings/keywords', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(updated),
     })
-    res.ok
-      ? toast.success(v ? 'Auto-scrape on login enabled' : 'Auto-scrape on login disabled')
-      : toast.error('Failed to save setting')
+    if (!res.ok) throw new Error(`${res.status}`)
+  }
+
+  async function toggleAutoScrape(v: boolean) {
+    setAutoScrape(v)
+    try {
+      await saveKeywordFlag('autoScrapeOnLogin', v)
+      toast.success(v ? 'Auto scrape on login enabled' : 'Auto scrape on login disabled')
+    } catch {
+      toast.error('Failed to save setting')
+    }
+  }
+
+  async function toggleAutoApply(v: boolean) {
+    setAutoApply(v)
+    try {
+      await saveKeywordFlag('autoApplyOnLogin', v)
+      toast.success(v ? 'Auto apply on login enabled' : 'Auto apply on login disabled')
+    } catch {
+      toast.error('Failed to save setting')
+    }
   }
 
   return (
@@ -128,43 +148,41 @@ export default function SettingsPage() {
 
       {tab === 'Scheduler' && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between p-4 rounded-xl border border-border bg-bg-card">
-            <div>
-              <p className="text-sm font-medium text-text-primary">Auto-start with Windows</p>
-              <p className="text-xs text-text-secondary mt-0.5">Launch AutoApply when you log in</p>
+          {[
+            {
+              label: 'Auto start application',
+              desc: 'Launch AutoApply automatically when you turn on your laptop',
+              value: autoStart,
+              onToggle: () => toggleAutoStart(!autoStart),
+            },
+            {
+              label: 'Auto job scrape on login',
+              desc: 'Automatically scrape LinkedIn for new jobs when AutoApply starts',
+              value: autoScrape,
+              onToggle: () => toggleAutoScrape(!autoScrape),
+            },
+            {
+              label: 'Auto apply to jobs',
+              desc: 'Automatically apply to matched jobs when AutoApply starts',
+              value: autoApply,
+              onToggle: () => toggleAutoApply(!autoApply),
+            },
+          ].map(({ label, desc, value, onToggle }) => (
+            <div key={label} className="flex items-center justify-between p-4 rounded-xl border border-border bg-bg-card">
+              <div>
+                <p className="text-sm font-medium text-text-primary">{label}</p>
+                <p className="text-xs text-text-secondary mt-0.5">{desc}</p>
+              </div>
+              <button
+                onClick={onToggle}
+                className={`w-11 h-6 rounded-full transition-colors relative ${value ? 'bg-primary' : 'bg-bg-elevated'}`}
+              >
+                <span
+                  className={`absolute left-0.5 top-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform ${value ? 'translate-x-5' : 'translate-x-0'}`}
+                />
+              </button>
             </div>
-            <button
-              onClick={() => toggleAutoStart(!autoStart)}
-              className={`w-11 h-6 rounded-full transition-colors relative ${
-                autoStart ? 'bg-primary' : 'bg-bg-elevated'
-              }`}
-            >
-              <span
-                className={`absolute left-0.5 top-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform ${
-                  autoStart ? 'translate-x-5' : 'translate-x-0'
-                }`}
-              />
-            </button>
-          </div>
-
-          <div className="flex items-center justify-between p-4 rounded-xl border border-border bg-bg-card">
-            <div>
-              <p className="text-sm font-medium text-text-primary">Auto scrape jobs on login</p>
-              <p className="text-xs text-text-secondary mt-0.5">Automatically scrape LinkedIn when AutoApply starts</p>
-            </div>
-            <button
-              onClick={() => toggleAutoScrape(!autoScrape)}
-              className={`w-11 h-6 rounded-full transition-colors relative ${
-                autoScrape ? 'bg-primary' : 'bg-bg-elevated'
-              }`}
-            >
-              <span
-                className={`absolute left-0.5 top-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform ${
-                  autoScrape ? 'translate-x-5' : 'translate-x-0'
-                }`}
-              />
-            </button>
-          </div>
+          ))}
         </div>
       )}
 
