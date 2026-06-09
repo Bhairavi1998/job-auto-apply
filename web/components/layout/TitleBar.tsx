@@ -1,6 +1,7 @@
 'use client'
 
 import { Minus, Square, X } from 'lucide-react'
+import { useTheme } from 'next-themes'
 
 declare global {
   interface Window {
@@ -17,6 +18,7 @@ declare global {
 }
 
 export default function TitleBar() {
+  const { resolvedTheme } = useTheme()
   if (typeof window === 'undefined' || !window.electronAPI) return null
 
   return (
@@ -25,7 +27,7 @@ export default function TitleBar() {
       style={{ WebkitAppRegion: 'drag' } as React.CSSProperties}
     >
       <div className="flex items-center gap-1">
-        <img src="/logo-white.png" alt="AutoApply" className="w-10 h-10 shrink-0" />
+        <img src={resolvedTheme === 'light' ? '/logo-black.png' : '/logo-white.png'} alt="AutoApply" className="w-10 h-10 shrink-0" />
         <span className="text-xs font-semibold text-text-primary">AutoApply</span>
       </div>
       <div
