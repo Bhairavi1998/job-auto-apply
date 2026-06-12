@@ -52,6 +52,8 @@ export default function DashboardPage() {
     })
     if (res.ok) {
       toast.success('Scrape started. New jobs will sync to Google Sheets as they are found.')
+    } else if (res.status === 409) {
+      toast.info('A scrape is already running. Try again once it finishes.')
     } else {
       toast.error('Scrape failed to start')
     }

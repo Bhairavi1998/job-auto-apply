@@ -159,10 +159,14 @@ async function applyStealthPatch(page) {
 
 /**
  * Close the browser safely.
- * For local Chrome: disconnect Playwright from CDP.
+ * For local Chrome: do nothing. browser.close() on a CDP connection tears down
+ * the shared context (and any other scraper/tab using it), not just this
+ * Playwright client - so leave the user's real Chrome running.
  * For fresh browser: close it fully.
  */
 async function closeBrowser(browser, isLocalChrome) {
+  if (isLocalChrome) return;
+
   try {
     await browser.close();
   } catch (_) {

@@ -71,6 +71,9 @@ function JobsContent() {
     if (res.ok) {
       toast.success('Scrape started. Jobs will appear shortly and sync to Google Sheets.')
       setTimeout(() => { fetchJobs(); setScraping(false) }, 5000)
+    } else if (res.status === 409) {
+      toast.info('A scrape is already running. Try again once it finishes.')
+      setScraping(false)
     } else {
       toast.error('Scrape failed')
       setScraping(false)
@@ -162,9 +165,10 @@ function JobsContent() {
         {SCRAPE_OPTIONS.map((opt) => (
           <button
             key={opt.value}
-            onClick={() => setScrapeSource(opt.value)}
+            onClick={() => { setScrapeSource(opt.value); handleScrape(opt.value) }}
+            disabled={scraping}
             className={cn(
-              'flex items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors',
+              'flex items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors disabled:opacity-50',
               scrapeSource === opt.value
                 ? 'border-primary bg-primary/10 text-primary'
                 : 'border-border bg-bg-card text-text-secondary hover:text-text-primary'
