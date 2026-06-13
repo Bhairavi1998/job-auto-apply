@@ -8,7 +8,7 @@ import StatusBadge from '@/components/ui/StatusBadge'
 import EmptyState from '@/components/ui/EmptyState'
 import { TableRowSkeleton } from '@/components/ui/Skeleton'
 import { relativeTime, cn } from '@/lib/utils'
-import type { Job } from '@/lib/types'
+import type { Job, HiringPost } from '@/lib/types'
 
 type ScrapeSource = 'linkedin' | 'career' | 'hiring_posts' | 'both' | 'all'
 
@@ -22,9 +22,11 @@ const SCRAPE_OPTIONS: Array<{ label: string; value: ScrapeSource; icon: ReactNod
 function JobsContent() {
   const [jobs, setJobs] = useState<Job[]>([])
   const [loading, setLoading] = useState(true)
+  const [hiringPosts, setHiringPosts] = useState<HiringPost[]>([])
+  const [hiringPostsLoading, setHiringPostsLoading] = useState(true)
   const [scraping, setScraping] = useState(false)
   const [applying, setApplying] = useState(false)
-  const [scrapeSource, setScrapeSource] = useState<ScrapeSource>('linkedin')
+  const [scrapeSource, setScrapeSource] = useState<ScrapeSource>('both')
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState('all')
   const searchParams = useSearchParams()
@@ -38,7 +40,15 @@ function JobsContent() {
       .then((d) => { setJobs(Array.isArray(d) ? d : []); setLoading(false) })
   }, [statusFilter, search])
 
+  const fetchHiringPosts = useCallback(() => {
+    fetch('/api/hiring-posts')
+      .then((r) => r.json())
+      .then((d) => { setHiringPosts(Array.isArray(d) ? d : []); setHiringPostsLoading(false) })
+      .catch(() => setHiringPostsLoading(false))
+  }, [])
+
   useEffect(() => { fetchJobs() }, [fetchJobs])
+  useEffect(() => { fetchHiringPosts() }, [fetchHiringPosts])
 
   useEffect(() => {
     fetch('/api/jobs/apply').then((r) => r.json()).then((d) => {
@@ -70,7 +80,11 @@ function JobsContent() {
 
     if (res.ok) {
       toast.success('Scrape started. Jobs will appear shortly and sync to Google Sheets.')
-      setTimeout(() => { fetchJobs(); setScraping(false) }, 5000)
+      setTimeout(() => {
+        fetchJobs()
+        if (source === 'hiring_posts') fetchHiringPosts()
+        setScraping(false)
+      }, 5000)
     } else if (res.status === 409) {
       toast.info('A scrape is already running. Try again once it finishes.')
       setScraping(false)
@@ -124,13 +138,31 @@ function JobsContent() {
     toast.success('Status updated')
   }
 
+  async function markReplied(id: number) {
+    await fetch(`/api/hiring-posts/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message_sent: 'Yes' }),
+    })
+    setHiringPosts((prev) => prev.map((p) => (p.id === id ? { ...p, message_sent: 'Yes' } : p)))
+    toast.success('Marked as replied')
+  }
+
+  const isHiringPosts = scrapeSource === 'hiring_posts'
+  const displayedJobs = jobs.filter((job) => {
+    if (scrapeSource === 'linkedin') return !!job.linkedin_url
+    if (scrapeSource === 'career') return !job.linkedin_url
+    return true
+  })
+  const displayCount = isHiringPosts ? hiringPosts.length : displayedJobs.length
+
   return (
     <div className="p-6">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <h1 className="text-lg font-semibold text-text-primary">Jobs</h1>
+          <h1 className="text-lg font-semibold text-text-primary">{isHiringPosts ? 'Hiring Posts' : 'Jobs'}</h1>
           <span className="text-xs bg-bg-elevated text-text-secondary px-2 py-0.5 rounded-full">
-            {jobs.length}
+            {displayCount}
           </span>
         </div>
         <div className="flex items-center gap-2">
@@ -165,10 +197,9 @@ function JobsContent() {
         {SCRAPE_OPTIONS.map((opt) => (
           <button
             key={opt.value}
-            onClick={() => { setScrapeSource(opt.value); handleScrape(opt.value) }}
-            disabled={scraping}
+            onClick={() => setScrapeSource(opt.value)}
             className={cn(
-              'flex items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors disabled:opacity-50',
+              'flex items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors',
               scrapeSource === opt.value
                 ? 'border-primary bg-primary/10 text-primary'
                 : 'border-border bg-bg-card text-text-secondary hover:text-text-primary'
@@ -180,77 +211,143 @@ function JobsContent() {
         ))}
       </div>
 
-      <div className="flex gap-3 mb-4">
-        <input
-          type="text"
-          placeholder="Search by title or company..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="flex-1 px-3 py-2 text-sm rounded-lg border border-border bg-bg-card text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary/30"
-        />
-        <select
-          value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-          className="px-3 py-2 text-sm rounded-lg border border-border bg-bg-card text-text-primary"
-        >
-          {['all', 'new', 'pending_review', 'applied', 'skipped', 'error'].map((s) => (
-            <option key={s} value={s}>{s === 'all' ? 'All statuses' : s}</option>
-          ))}
-        </select>
-      </div>
+      {!isHiringPosts && (
+        <div className="flex gap-3 mb-4">
+          <input
+            type="text"
+            placeholder="Search by title or company..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="flex-1 px-3 py-2 text-sm rounded-lg border border-border bg-bg-card text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary/30"
+          />
+          <select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            className="px-3 py-2 text-sm rounded-lg border border-border bg-bg-card text-text-primary"
+          >
+            {['all', 'new', 'pending_review', 'applied', 'skipped', 'error'].map((s) => (
+              <option key={s} value={s}>{s === 'all' ? 'All statuses' : s}</option>
+            ))}
+          </select>
+        </div>
+      )}
 
-      <div className="rounded-lg border border-border bg-bg-card overflow-hidden">
-        <table className="w-full text-sm">
-          <thead className="bg-bg-elevated border-b border-border">
-            <tr>
-              {['Title', 'Company', 'Location', 'Status', 'Found', ''].map((h) => (
-                <th key={h} className="px-4 py-3 text-left text-xs font-semibold text-text-secondary uppercase tracking-wide">
-                  {h}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {loading ? (
-              Array.from({ length: 8 }).map((_, i) => <TableRowSkeleton key={i} cols={6} />)
-            ) : jobs.length === 0 ? (
+      {isHiringPosts ? (
+        <div className="rounded-lg border border-border bg-bg-card overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead className="bg-bg-elevated border-b border-border">
               <tr>
-                <td colSpan={6}>
-                  <EmptyState
-                    title="No jobs found"
-                    description="Run a scrape to find new opportunities"
-                    action={{ label: 'Scrape Now', onClick: () => handleScrape() }}
-                  />
-                </td>
+                {['Poster', 'Preview', 'Status', 'Found', ''].map((h) => (
+                  <th key={h} className="px-4 py-3 text-left text-xs font-semibold text-text-secondary uppercase tracking-wide">
+                    {h}
+                  </th>
+                ))}
               </tr>
-            ) : (
-              jobs.map((job) => (
-                <tr key={job.id} className="border-b border-border hover:bg-bg-elevated transition-colors">
-                  <td className="px-4 py-3">
-                    <a href={job.job_url} target="_blank" rel="noreferrer"
-                      className="font-medium text-text-primary hover:text-primary">{job.title}</a>
-                  </td>
-                  <td className="px-4 py-3 text-text-secondary">{job.company}</td>
-                  <td className="px-4 py-3 text-text-secondary">{job.location}</td>
-                  <td className="px-4 py-3"><StatusBadge status={job.status} /></td>
-                  <td className="px-4 py-3 text-text-muted">{relativeTime(job.date_found)}</td>
-                  <td className="px-4 py-3">
-                    <select
-                      value={job.status}
-                      onChange={(e) => updateStatus(job.job_id, e.target.value)}
-                      className="text-xs bg-transparent border border-border rounded px-1 py-0.5 text-text-secondary"
-                    >
-                      {['new', 'pending_review', 'applied', 'skipped'].map((s) => (
-                        <option key={s} value={s}>{s}</option>
-                      ))}
-                    </select>
+            </thead>
+            <tbody>
+              {hiringPostsLoading ? (
+                Array.from({ length: 8 }).map((_, i) => <TableRowSkeleton key={i} cols={5} />)
+              ) : hiringPosts.length === 0 ? (
+                <tr>
+                  <td colSpan={5}>
+                    <EmptyState
+                      title="No hiring posts found"
+                      description="Run a Hiring Posts scrape to find people actively hiring"
+                      action={{ label: 'Scrape Now', onClick: () => handleScrape('hiring_posts') }}
+                    />
                   </td>
                 </tr>
-              ))
-            )}
-          </tbody>
-        </table>
-      </div>
+              ) : (
+                hiringPosts.map((post) => (
+                  <tr key={post.id} className="border-b border-border hover:bg-bg-elevated transition-colors">
+                    <td className="px-4 py-3">
+                      <p className="font-medium text-text-primary">{post.poster_name}</p>
+                      <p className="text-xs text-text-muted">{post.poster_headline}</p>
+                    </td>
+                    <td className="px-4 py-3 text-text-secondary max-w-md truncate">{post.post_preview}</td>
+                    <td className="px-4 py-3">
+                      <span className={cn(
+                        'text-xs px-2 py-0.5 rounded-full font-medium',
+                        post.message_sent === 'Yes'
+                          ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
+                          : 'bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400'
+                      )}>
+                        {post.message_sent === 'Yes' ? 'Replied' : 'Pending'}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 text-text-muted">{relativeTime(post.date_found)}</td>
+                    <td className="px-4 py-3">
+                      <div className="flex items-center gap-3">
+                        <a href={post.post_url} target="_blank" rel="noreferrer" className="text-xs text-primary hover:underline">
+                          View
+                        </a>
+                        {post.message_sent !== 'Yes' && (
+                          <button onClick={() => markReplied(post.id)} className="text-xs text-accent-green hover:underline">
+                            Mark Replied
+                          </button>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <div className="rounded-lg border border-border bg-bg-card overflow-hidden">
+          <table className="w-full text-sm">
+            <thead className="bg-bg-elevated border-b border-border">
+              <tr>
+                {['Title', 'Company', 'Location', 'Status', 'Found', ''].map((h) => (
+                  <th key={h} className="px-4 py-3 text-left text-xs font-semibold text-text-secondary uppercase tracking-wide">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {loading ? (
+                Array.from({ length: 8 }).map((_, i) => <TableRowSkeleton key={i} cols={6} />)
+              ) : displayedJobs.length === 0 ? (
+                <tr>
+                  <td colSpan={6}>
+                    <EmptyState
+                      title="No jobs found"
+                      description={jobs.length === 0 ? 'Run a scrape to find new opportunities' : 'No jobs match this source filter yet'}
+                      action={{ label: 'Scrape Now', onClick: () => handleScrape() }}
+                    />
+                  </td>
+                </tr>
+              ) : (
+                displayedJobs.map((job) => (
+                  <tr key={job.id} className="border-b border-border hover:bg-bg-elevated transition-colors">
+                    <td className="px-4 py-3">
+                      <a href={job.job_url} target="_blank" rel="noreferrer"
+                        className="font-medium text-text-primary hover:text-primary">{job.title}</a>
+                    </td>
+                    <td className="px-4 py-3 text-text-secondary">{job.company}</td>
+                    <td className="px-4 py-3 text-text-secondary">{job.location}</td>
+                    <td className="px-4 py-3"><StatusBadge status={job.status} /></td>
+                    <td className="px-4 py-3 text-text-muted">{relativeTime(job.date_found)}</td>
+                    <td className="px-4 py-3">
+                      <select
+                        value={job.status}
+                        onChange={(e) => updateStatus(job.job_id, e.target.value)}
+                        className="text-xs bg-transparent border border-border rounded px-1 py-0.5 text-text-secondary"
+                      >
+                        {['new', 'pending_review', 'applied', 'skipped'].map((s) => (
+                          <option key={s} value={s}>{s}</option>
+                        ))}
+                      </select>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   )
 }
