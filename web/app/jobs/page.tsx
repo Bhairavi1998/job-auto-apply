@@ -166,15 +166,6 @@ function JobsContent() {
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <select
-            value={scrapeSource}
-            onChange={(e) => setScrapeSource(e.target.value as ScrapeSource)}
-            className="px-3 py-2 text-sm rounded-lg border border-border bg-bg-card text-text-primary"
-          >
-            {SCRAPE_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>{opt.label}</option>
-            ))}
-          </select>
           <button
             onClick={() => handleScrape()}
             disabled={scraping}
