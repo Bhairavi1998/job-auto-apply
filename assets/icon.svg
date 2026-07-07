@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+
+  <!-- ── Round feet (behind body) ── -->
+  <ellipse cx="137" cy="388" rx="91" ry="80" fill="#FFB2CE" stroke="#CC5588" stroke-width="10"/>
+  <ellipse cx="375" cy="388" rx="91" ry="80" fill="#FFB2CE" stroke="#CC5588" stroke-width="10"/>
+
+  <!-- ── Main body (fills canvas edge to edge) ── -->
+  <ellipse cx="256" cy="248" rx="232" ry="210" fill="#FFAAC6" stroke="#CC5588" stroke-width="10"/>
+
+  <!-- ── Cheeks ── -->
+  <ellipse cx="141" cy="288" rx="63" ry="43" fill="#FF85B3" opacity="0.70"/>
+  <ellipse cx="371" cy="288" rx="63" ry="43" fill="#FF85B3" opacity="0.70"/>
+
+  <!-- ── Happy squinting eyes ── -->
+  <path d="M 165 214 Q 193 179 222 214"
+        fill="none" stroke="#CC5588" stroke-width="13" stroke-linecap="round"/>
+  <path d="M 290 214 Q 319 179 347 214"
+        fill="none" stroke="#CC5588" stroke-width="13" stroke-linecap="round"/>
+
+  <!-- ── Mouth ── -->
+  <path d="M 216 274 Q 256 312 296 274"
+        fill="#CC5588" stroke="#CC5588" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tongue -->
+  <ellipse cx="256" cy="294" rx="26" ry="14" fill="#FF6699"/>
+
+</svg>

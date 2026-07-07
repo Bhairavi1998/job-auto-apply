@@ -15,7 +15,7 @@ Starting scrape...
   ✓ Exists: D:\Job_Auto_Apply\config
   ✓  Config found: config/profile.json
   ✓  Config found: config/keywords.json
-  ✓  Config found: config/companies.json (160 company(ies))
+  ✓  Config found: config/companies.json (182 company(ies))
   ⚠  Resume not found at: resume/base_resume.docx
   Copy your resume file to: D:\Job_Auto_Apply\resume\base_resume.docx
   ✓  Google Sheets sync configured
@@ -41,2526 +41,920 @@ Running career scraper...
 
   Running Job Scraper
 
-  ℹ  Already tracking 1612 job(s) (1546 currently in "new").
+  ℹ  Already tracking 1913 job(s) (1847 currently in "new").
     "new portal jobs" in this run means newly discovered (not already in database).
-  ℹ  Career page scrape: 160 company(ies) to check.
+  ℹ  Career page scrape: 182 company(ies) to check.
   ℹ  Checking Google Sheets for already-seen jobs...
-  ℹ  1139 job(s) already in Google Sheets — will be skipped automatically.
-  ℹ  317 company(ies) marked as Skip in Google Sheets — will be excluded.
+  ℹ  1910 job(s) already in Google Sheets — will be skipped automatically.
+  ℹ  371 company(ies) marked as Skip in Google Sheets — will be excluded.
 
-━━ Phase 1: ATS API (98 companies) ━━
+━━ Phase 1: ATS API (92 companies) ━━
 
-  [1/98] ServiceNow (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [2/98] Figma Inc (Greenhouse)
+  [1/92] Figma Inc (Greenhouse)
   4 matching job(s) found
   -> 0 new | 4 already seen
 
-  [3/98] Notion Labs Inc (Greenhouse)
+  [2/92] Notion Labs Inc (Greenhouse)
   ⚠  Failed to fetch Notion Labs Inc via API: Greenhouse API error (notionlabs): HTTP 404
 
-  [4/98] Adobe Inc (Workday)
+  [3/92] Lucid Motors (Greenhouse)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [5/98] Lucid Motors (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [6/98] Rivian (Greenhouse)
+  [4/92] Rivian (Greenhouse)
   ⊘ Skipping — marked as Skip in Google Sheets
 
-  [7/98] Autodesk Inc (Workday)
+  [5/92] CarGurus Inc (Greenhouse)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [8/98] CarGurus Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [9/98] Cisco Systems Inc (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [10/98] Expedia Inc (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [11/98] Instacart (Greenhouse)
+  [6/92] Instacart (Greenhouse)
   1 matching job(s) found
   -> 0 new | 1 already seen
 
-  [12/98] Mastercard (Workday)
-^CStarting scrape... 
-
-╔══════════════════════════════════════════════════════╗
-║        JOB AUTO-APPLY SYSTEM                         ║
-║        Bhairavi Jangale  |  MS HCI @ ASU             ║
-║        UX · Motion · XR · HCI · Product Design       ║
-╚══════════════════════════════════════════════════════╝
-
-  Running first-time setup...
-
-  ✓ Exists: D:\Job_Auto_Apply\data
-  ✓ Exists: D:\Job_Auto_Apply\output\resumes
-  ✓ Exists: D:\Job_Auto_Apply\output\screenshots
-  ✓ Exists: D:\Job_Auto_Apply\resume
-  ✓ Exists: D:\Job_Auto_Apply\config
-  ✓  Config found: config/profile.json
-  ✓  Config found: config/keywords.json
-  ✓  Config found: config/companies.json (160 company(ies))
-  ⚠  Resume not found at: resume/base_resume.docx
-  Copy your resume file to: D:\Job_Auto_Apply\resume\base_resume.docx
-  ✓  Google Sheets sync configured
-  ✓  Playwright is installed
-  ✓  better-sqlite3 is installed
-  ✓  Database initialized: data/applications.db
-
-  Setup complete!
-
-  Next steps:
-  1. Edit config/profile.json with your details
-  2. Copy your resume to resume/base_resume.docx
-  3. Run: node index.js --mode=session to log into LinkedIn
-  4. Run: node index.js --mode=scrape to find jobs
-
-Running career scraper... 
-
-╔══════════════════════════════════════════════════════╗
-║        JOB AUTO-APPLY SYSTEM                         ║
-║        Bhairavi Jangale  |  MS HCI @ ASU             ║
-║        UX · Motion · XR · HCI · Product Design       ║
-╚══════════════════════════════════════════════════════╝
-
-  Running Job Scraper
-
-  ℹ  Already tracking 1612 job(s) (1546 currently in "new").
-    "new portal jobs" in this run means newly discovered (not already in database).
-  ℹ  Career page scrape: 160 company(ies) to check.
-  ℹ  Checking Google Sheets for already-seen jobs...
-  ℹ  1139 job(s) already in Google Sheets — will be skipped automatically.
-  ℹ  317 company(ies) marked as Skip in Google Sheets — will be excluded.
-
-━━ Phase 1: ATS API (98 companies) ━━
-
-  [1/98] ServiceNow (Workday)
+  [7/92] Mastercard (Workday)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [2/98] Figma Inc (Greenhouse)
-  4 matching job(s) found
-  -> 0 new | 4 already seen
-
-  [3/98] Notion Labs Inc (Greenhouse)
-  ⚠  Failed to fetch Notion Labs Inc via API: Greenhouse API error (notionlabs): HTTP 404
-
-  [4/98] Adobe Inc (Workday)
+  [8/92] Thomson Reuters (Workday)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [5/98] Lucid Motors (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [6/98] Rivian (Greenhouse)
-  ⊘ Skipping — marked as Skip in Google Sheets
-
-  [7/98] Autodesk Inc (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [8/98] CarGurus Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [9/98] Cisco Systems Inc (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [10/98] Expedia Inc (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [11/98] Instacart (Greenhouse)
-  1 matching job(s) found
-  -> 0 new | 1 already seen
-
-  [12/98] Mastercard (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [13/98] Motorola Solutions (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [14/98] Thomson Reuters (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [15/98] Sprinklr Inc (Lever)
+  [9/92] Sprinklr Inc (Lever)
   ⚠  Failed to fetch Sprinklr Inc via API: Lever API error (sprinklr): HTTP 404
 
-  [16/98] Mapbox Inc (Greenhouse)
+  [10/92] Mapbox Inc (Greenhouse)
   ⚠  Failed to fetch Mapbox Inc via API: Greenhouse API error (mapbox): HTTP 404
 
-  [17/98] Match Group (Greenhouse)
+  [11/92] Match Group (Greenhouse)
   ⚠  Failed to fetch Match Group via API: Greenhouse API error (mtch): HTTP 404
 
-  [18/98] NVIDIA (Workday)
+  [12/92] NVIDIA (Workday)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [19/98] ServiceTitan Inc (Greenhouse)
+  [13/92] ServiceTitan Inc (Greenhouse)
   ⚠  Failed to fetch ServiceTitan Inc via API: Greenhouse API error (servicetitan): HTTP 404
 
-  [20/98] Verily Life Sciences (Lever)
+  [14/92] Verily Life Sciences (Lever)
   ⚠  Failed to fetch Verily Life Sciences via API: Lever API error (verily): HTTP 404
 
-  [21/98] Epic Games Inc (Greenhouse)
+  [15/92] Epic Games Inc (Greenhouse)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [22/98] Care.com Inc (Greenhouse)
+  [16/92] Care.com Inc (Greenhouse)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [23/98] Snowflake Inc (Greenhouse)
+  [17/92] Snowflake Inc (Greenhouse)
   ⚠  Failed to fetch Snowflake Inc via API: Greenhouse API error (snowflake): HTTP 404
 
-  [24/98] Upwork Inc (Greenhouse)
+  [18/92] Upwork Inc (Greenhouse)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [25/98] Flexport Inc (Greenhouse)
+  [19/92] Flexport Inc (Greenhouse)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [26/98] Salesforce Inc (Workday)
+  [20/92] Outreach Corporation (Lever)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [27/98] Outreach Corporation (Lever)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
+  [21/92] Grammarly Inc (Greenhouse)
+  1 matching job(s) found
+  -> 0 new | 1 already seen
 
-  [28/98] Grammarly Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [29/98] Dolby Laboratories Inc (Greenhouse)
+  [22/92] Dolby Laboratories Inc (Greenhouse)
   ⚠  Failed to fetch Dolby Laboratories Inc via API: Greenhouse API error (dolby): HTTP 404
 
-  [30/98] Nutanix Inc (Greenhouse)
+  [23/92] Nutanix Inc (Greenhouse)
   ⚠  Failed to fetch Nutanix Inc via API: Greenhouse API error (nutanix): HTTP 404
 
-  [31/98] New Relic Inc (Greenhouse)
+  [24/92] New Relic Inc (Greenhouse)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [32/98] Stripe Inc (Greenhouse)
+  [25/92] Stripe Inc (Greenhouse)
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [26/92] HubSpot Inc (Greenhouse)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [33/98] HubSpot Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [34/98] Uber Technologies Inc (Greenhouse)
+  [27/92] Uber Technologies Inc (Greenhouse)
   ⚠  Failed to fetch Uber Technologies Inc via API: Greenhouse API error (uber): HTTP 404
 
-  [35/98] Lyft Inc (Greenhouse)
+  [28/92] Lyft Inc (Greenhouse)
   4 matching job(s) found
   -> 0 new | 4 already seen
 
-  [36/98] Zillow Inc (Greenhouse)
+  [29/92] Zillow Inc (Greenhouse)
   ⚠  Failed to fetch Zillow Inc via API: Greenhouse API error (zillow): HTTP 404
 
-  [37/98] Waymo LLC (Greenhouse)
+  [30/92] Waymo LLC (Greenhouse)
   1 matching job(s) found
   -> 0 new | 1 already seen
 
-  [38/98] MongoDB Inc (Greenhouse)
+  [31/92] MongoDB Inc (Greenhouse)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [39/98] Okta Inc (Greenhouse)
+  [32/92] Okta Inc (Greenhouse)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [40/98] Dynatrace LLC (Greenhouse)
+  [33/92] Dynatrace LLC (Greenhouse)
   ⚠  Failed to fetch Dynatrace LLC via API: Greenhouse API error (dynatrace): HTTP 404
 
-  [41/98] Workato Inc (Greenhouse)
+  [34/92] Workato Inc (Greenhouse)
   1 matching job(s) found
   -> 0 new | 1 already seen
 
-  [42/98] Zoox Inc (Greenhouse)
+  [35/92] Zoox Inc (Greenhouse)
   ⚠  Failed to fetch Zoox Inc via API: Greenhouse API error (zoox): HTTP 404
 
-  [43/98] Roku Inc (Greenhouse)
-  7 matching job(s) found
-  -> 0 new | 7 already seen
+  [36/92] Roku Inc (Greenhouse)
+  12 matching job(s) found
+  -> 0 new | 12 already seen
 
-  [44/98] Q2 Software Inc (Greenhouse)
+  [37/92] Q2 Software Inc (Greenhouse)
   ⚠  Failed to fetch Q2 Software Inc via API: Greenhouse API error (q2ebanking): HTTP 404
 
-  [45/98] Chewy Inc (Greenhouse)
+  [38/92] Chewy Inc (Greenhouse)
   ⚠  Failed to fetch Chewy Inc via API: Greenhouse API error (chewy): HTTP 404
 
-  [46/98] SeatGeek Inc (Greenhouse)
+  [39/92] SeatGeek Inc (Greenhouse)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [47/98] Zoom Video Communications (Greenhouse)
+  [40/92] Zoom Video Communications (Greenhouse)
   ⚠  Failed to fetch Zoom Video Communications via API: Greenhouse API error (zoom): HTTP 404
 
-  [48/98] Supernal LLC (Greenhouse)
+  [41/92] Supernal LLC (Greenhouse)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [49/98] Hugging Face Inc (Lever)
+  [42/92] Hugging Face Inc (Lever)
   ⚠  Failed to fetch Hugging Face Inc via API: Lever API error (huggingface): HTTP 404
 
-  [50/98] Fortinet Inc (Greenhouse)
+  [43/92] Fortinet Inc (Greenhouse)
   ⚠  Failed to fetch Fortinet Inc via API: Greenhouse API error (fortinet): HTTP 404
 
-  [51/98] Magic Leap Inc (Greenhouse)
+  [44/92] Magic Leap Inc (Greenhouse)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [52/98] Intuit Inc (Workday)
+  [45/92] Pinterest Inc (Greenhouse)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [53/98] Pinterest Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [54/98] DocuSign Inc (Greenhouse)
+  [46/92] DocuSign Inc (Greenhouse)
   ⚠  Failed to fetch DocuSign Inc via API: Greenhouse API error (docusign): HTTP 404
 
-  [55/98] Shopify Inc (Greenhouse)
+  [47/92] Shopify Inc (Greenhouse)
   ⚠  Failed to fetch Shopify Inc via API: Greenhouse API error (shopify): HTTP 404
 
-  [56/98] Wayfair LLC (Greenhouse)
+  [48/92] Wayfair LLC (Greenhouse)
   ⚠  Failed to fetch Wayfair LLC via API: Greenhouse API error (wayfair): HTTP 404
 
-  [57/98] Peloton Interactive Inc (Greenhouse)
+  [49/92] Peloton Interactive Inc (Greenhouse)
   ⚠  Failed to fetch Peloton Interactive Inc via API: Greenhouse API error (onepeloton): HTTP 404
 
-  [58/98] UiPath Inc (Greenhouse)
+  [50/92] UiPath Inc (Greenhouse)
   ⚠  Failed to fetch UiPath Inc via API: Greenhouse API error (uipath): HTTP 404
 
-  [59/98] Qualcomm (Workday)
+  [51/92] Airbnb (Greenhouse)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [60/98] General Motors (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [61/98] Airbnb (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [62/98] Atlassian (Greenhouse)
+  [52/92] Atlassian (Greenhouse)
   ⚠  Failed to fetch Atlassian via API: Greenhouse API error (atlassian): HTTP 404
 
-  [63/98] PayPal (Workday)
+  [53/92] Intel Corporation (Workday)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [64/98] Intel Corporation (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [65/98] Dell Technologies (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [66/98] Palo Alto Networks (Greenhouse)
+  [54/92] Palo Alto Networks (Greenhouse)
   ⚠  Failed to fetch Palo Alto Networks via API: Greenhouse API error (paloaltonetworks): HTTP 404
 
-  [67/98] Datadog (Greenhouse)
+  [55/92] Datadog (Greenhouse)
   ⚠  Failed to fetch Datadog via API: Greenhouse API error (datadoghq): HTTP 404
 
-  [68/98] Databricks (Greenhouse)
+  [56/92] Databricks (Greenhouse)
   ⊘ Skipping — marked as Skip in Google Sheets
 
-  [69/98] CrowdStrike (Greenhouse)
+  [57/92] CrowdStrike (Greenhouse)
   ⊘ Skipping — marked as Skip in Google Sheets
 
-  [70/98] Snap Inc (Greenhouse)
+  [58/92] Snap Inc (Greenhouse)
   ⚠  Failed to fetch Snap Inc via API: Greenhouse API error (snap): HTTP 404
 
-  [71/98] Capital One (Workday)
+  [59/92] Cloudflare (Greenhouse)
   ⊘ Skipping — marked as Skip in Google Sheets
 
-  [72/98] Cloudflare (Greenhouse)
-  ⊘ Skipping — marked as Skip in Google Sheets
-
-  [73/98] Twilio (Greenhouse)
+  [60/92] Twilio (Greenhouse)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [74/98] Spotify (Greenhouse)
+  [61/92] Spotify (Greenhouse)
   ⚠  Failed to fetch Spotify via API: Greenhouse API error (spotify): HTTP 404
 
-  [75/98] DoorDash (Greenhouse)
+  [62/92] DoorDash (Greenhouse)
   ⊘ Skipping — marked as Skip in Google Sheets
 
-  [76/98] Dropbox (Greenhouse)
+  [63/92] Dropbox (Greenhouse)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [77/98] Block Inc (Greenhouse)
+  [64/92] Block Inc (Greenhouse)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [78/98] Coinbase (Greenhouse)
-  1 matching job(s) found
-  -> 0 new | 1 already seen
+  [65/92] Coinbase (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
 
-  [79/98] Zscaler (Greenhouse)
+  [66/92] Zscaler (Greenhouse)
   ⊘ Skipping — marked as Skip in Google Sheets
 
-  [80/98] Elastic (Greenhouse)
+  [67/92] Elastic (Greenhouse)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [81/98] Lucid Software (Greenhouse)
+  [68/92] Lucid Software (Greenhouse)
   ⚠  Failed to fetch Lucid Software via API: Greenhouse API error (lucid): HTTP 404
 
-  [82/98] Netflix (Greenhouse)
+  [69/92] Netflix (Greenhouse)
   ⚠  Failed to fetch Netflix via API: Greenhouse API error (netflix): HTTP 404
 
-  [83/98] Canva (Greenhouse)
+  [70/92] Canva (Greenhouse)
   ⚠  Failed to fetch Canva via API: Greenhouse API error (canva): HTTP 404
 
-  [84/98] Miro (Greenhouse)
+  [71/92] Miro (Greenhouse)
   ⚠  Failed to fetch Miro via API: Greenhouse API error (mirohq): HTTP 404
 
-  [85/98] Duolingo (Greenhouse)
+  [72/92] Duolingo (Greenhouse)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [86/98] The Walt Disney Company (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [87/98] Roblox (Greenhouse)
+  [73/92] Roblox (Greenhouse)
   ⊘ Skipping — marked as Skip in Google Sheets
 
-  [88/98] Unity Technologies (Greenhouse)
+  [74/92] Unity Technologies (Greenhouse)
   ⚠  Failed to fetch Unity Technologies via API: Greenhouse API error (unity): HTTP 404
 
-  [89/98] Airtable (Greenhouse)
+  [75/92] Airtable (Greenhouse)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [90/98] Intercom (Greenhouse)
+  [76/92] Intercom (Greenhouse)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [91/98] Zendesk (Greenhouse)
+  [77/92] Zendesk (Greenhouse)
   ⚠  Failed to fetch Zendesk via API: Greenhouse API error (zendesk): HTTP 404
 
-  [92/98] Asana (Greenhouse)
+  [78/92] Asana (Greenhouse)
   2 matching job(s) found
   -> 0 new | 2 already seen
 
-  [93/98] Etsy (Greenhouse)
+  [79/92] Etsy (Greenhouse)
   ⚠  Failed to fetch Etsy via API: Greenhouse API error (etsy): HTTP 404
 
-  [94/98] Robinhood (Greenhouse)
+  [80/92] Robinhood (Greenhouse)
   ⊘ Skipping — marked as Skip in Google Sheets
 
-  [95/98] Webflow (Greenhouse)
+  [81/92] Webflow (Greenhouse)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [96/98] Riot Games (Greenhouse)
+  [82/92] Riot Games (Greenhouse)
   0 matching job(s) found
   -> 0 new | 0 already seen
 
-  [97/98] OpenAI (Greenhouse)
+  [83/92] OpenAI (Greenhouse)
   ⚠  Failed to fetch OpenAI via API: Greenhouse API error (openai): HTTP 404
 
-  [98/98] Anthropic (Greenhouse)
-  1 matching job(s) found
-  -> 0 new | 1 already seen
+  [84/92] Anthropic (Greenhouse)
+  2 matching job(s) found
+  -> 0 new | 2 already seen
 
-━━ Phase 2: Browser scraping (62 companies) ━━
-  ⚠ Local Chrome debug port not detected. Trying to start it automatically...
-    (This uses launch-chrome.js and keeps your normal profile/extensions)
+  [85/92] Plaid (Lever)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [86/92] SoFi (Greenhouse)
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [87/92] Affirm (Greenhouse)
+  ⊘ Skipping — marked as Skip in Google Sheets
+
+  [88/92] Marqeta (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [89/92] Chime (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [90/92] Brex (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [91/92] Square (Block) (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+  [92/92] TCS (Greenhouse)
+  0 matching job(s) found
+  -> 0 new | 0 already seen
+
+━━ Phase 2: Browser scraping (90 companies) ━━
+  ✓ Connected to your local Chrome browser
+    (Using your existing LinkedIn session, extensions and saved passwords)
 
 
-  ============================================================
-   Launching YOUR Chrome with Automation Mode
-  ============================================================
-
-  Closing Chrome (your tabs will be restored)...
-  Starting Chrome with debug port 9222...
-  Waiting for Chrome to start.
-
-  ============================================================
-   SUCCESS! Chrome is ready for automation.
-
-   Your LinkedIn session, saved passwords and extensions
-   are all available.
-
-   Now run in VS Code terminal:
-     node index.js --mode=scrape
-     node index.js --mode=apply
-
-   You can close this window now.
-  ============================================================
-
-  ✓ Connected to your local Chrome browser after auto-start
-
-
-  [1/62] Meta Platforms Inc
+  [1/90] Meta Platforms Inc
   https://www.metacareers.com/
   Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 3 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 3 below threshold
+  Found 4 job link(s) on page
+  1 match(es) after scoring (min score: 30)
+  + Product Designer Menlo Park, CA +1 locations ⋅ Design & User Experience ⋅ Design Multiple Locations Design & User Experience Design [50/100] • Product Designer Menlo Park, CA [Career Page]
+  -> 1 new | 0 already seen | 3 below threshold
+  ✓ Synced 1 job(s) to Google Sheets → Company Portal
 
-  [2/62] Microsoft Corporation
+  [2/90] Microsoft Corporation
   https://careers.microsoft.com/
   Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 34 job link(s) on page
-  6 match(es) after scoring (min score: 30)
-  + Product Designer II India, Uttar Pradesh, Noida Posted 15 days ago [40/100] [Career Page]
-  -> 1 new | 5 already seen | 28 below threshold
-
-  [3/62] Google LLC
-  https://careers.google.com/
+  Found 35 job link(s) on page
+  3 match(es) after scoring (min score: 30)
+  + Product Designer II Ireland, Dublin, Dublin Posted a day ago [40/100] [Career Page]
+  + Product Designer II Canada, British Columbia, Vancouver Posted a month ago [40/100] [Career Page]
+  -> 2 new | 1 already seen | 32 below threshold
   ✓ Synced 1 job(s) to Google Sheets → Company Portal
+  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+
+  [3/90] Google LLC
+  https://careers.google.com/
   Found 9 job link(s) on page
   0 match(es) after scoring (min score: 30)
   -> 0 new | 0 already seen | 9 below threshold
 
-  [4/62] Tesla
+  [4/90] ServiceNow
+  https://careers.servicenow.com/jobs/
+  Found 0 job link(s) on page
+  No job links detected — try checking the URL or page structure
+
+  [5/90] Adobe Inc
+  https://careers.adobe.com/
+  Found 24 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 24 below threshold
+
+  [6/90] Tesla
   https://www.tesla.com/careers/search/?site=US
   Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
   Found 4 job link(s) on page
   0 match(es) after scoring (min score: 30)
   -> 0 new | 0 already seen | 4 below threshold
 
-  [5/62] Apple
+  [7/90] Apple
   https://jobs.apple.com/en-us/search?location=united-states-USA
   Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
   Found 9 job link(s) on page
   0 match(es) after scoring (min score: 30)
   -> 0 new | 0 already seen | 9 below threshold
 
-  [6/62] ESRI
-  https://www.esri.com/en-us/about/careers
-  Found 10 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 10 below threshold
-
-  [7/62] Fidelity
-  https://jobs.fidelity.com/
+  [8/90] Autodesk Inc
+  https://www.autodesk.com/careers
   Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 27 job link(s) on page
+  Found 5 job link(s) on page
   0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 27 below threshold
+  -> 0 new | 0 already seen | 5 below threshold
 
-  [8/62] Ford Motor Company
-  https://corporate.ford.com/careers.html
-  Found 0 job link(s) on page
-  No job links detected — try checking the URL or page structure
-
-  [9/62] Home Depot
-  https://careers.homedepot.com/
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 24 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 24 below threshold
-
-  [10/62] Informatica LLC
-  https://careers.informatica.com/
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 60 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 60 below threshold
-
-  [11/62] IBM
-  https://www.ibm.com/careers
-  Found 19 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 19 below threshold
-
-  [12/62] LinkedIn Corporation
-  https://careers.linkedin.com/
-  Found 32 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 32 below threshold
-
-  [13/62] Logitech Inc
-  https://www.logitech.com/careers
-  Found 1 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 1 below threshold
-
-  [14/62] Medidata Solutions
-  https://www.medidata.com/en/careers/
-  Found 31 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 31 below threshold
-
-  [15/62] MicroStrategy Inc
-  https://careers.microstrategy.com/
-  ⚠  Failed to scrape MicroStrategy Inc: page.goto: net::ERR_NAME_NOT_RESOLVED at https://careers.microstrategy.com/
-Call log:
-[2m  - navigating to "https://careers.microstrategy.com/", waiting until "domcontentloaded"[22m
-
-
-  [16/62] Ivanti
-  https://www.ivanti.com/company/careers
-  Found 9 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 9 below threshold
-
-  [17/62] Moody's Analytics
-  https://careers.moodys.com/
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 23 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 23 below threshold
-
-  [18/62] Planview Inc
-  https://careers.planview.com/
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 11 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 11 below threshold
-
-  [19/62] The MathWorks Inc
-  https://www.mathworks.com/company/jobs.html
-  Found 18 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 18 below threshold
-
-  [20/62] Nielsen
-  https://jobs.nielsen.com/
-  ⚠  Failed to scrape Nielsen: page.goto: net::ERR_CERT_DATE_INVALID at https://jobs.nielsen.com/
-Call log:
-[2m  - navigating to "https://jobs.nielsen.com/", waiting until "domcontentloaded"[22m
-
-
-  [21/62] Prudential
-  https://jobs.prudential.com/
-  Found 0 job link(s) on page
-  No job links detected — try checking the URL or page structure
-
-  [22/62] ThoughtWorks Inc
-  https://www.thoughtworks.com/careers
-  Found 36 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 36 below threshold
-
-  [23/62] Akamai Technologies Inc
-  https://www.akamai.com/careers
-  Found 11 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 11 below threshold
-
-  [24/62] Lenovo
-  https://jobs.lenovo.com/
-  Found 19 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 19 below threshold
-
-  [25/62] Philips
-  https://www.careers.philips.com/
-  ⊘ Skipping — marked as Skip in Google Sheets
-
-  [26/62] PTC Inc
-  https://www.ptc.com/en/careers
-  Found 7 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 7 below threshold
-
-  [27/62] Truist Bank
-  https://careers.truist.com/
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 0 job link(s) on page
-  No job links detected — try checking the URL or page structure
-
-  [28/62] ByteDance Inc
-  https://jobs.bytedance.com/en
-  Found 3 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 3 below threshold
-
-  [29/62] Blizzard Entertainment
-  https://careers.blizzard.com/
-  Found 31 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 31 below threshold
-
-  [30/62] Activision Publishing
-  https://careers.activision.com/
-  Found 13 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 13 below threshold
-
-  [31/62] Splunk Inc
-  https://www.splunk.com/en_us/careers.html
-  Found 19 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 19 below threshold
-
-  [32/62] SAP America Inc
-  https://www.sap.com/about/careers.html
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 25 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 25 below threshold
-
-  [33/62] Siemens Healthineers
-  https://jobs.siemens-healthineers.com/
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 15 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 15 below threshold
-
-  [34/62] Siemens Corporation
-  https://jobs.siemens.com/
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 18 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 18 below threshold
-
-  [35/62] Dun & Bradstreet Inc
-  https://careers.dnb.com/
-  ⚠  Failed to scrape Dun & Bradstreet Inc: page.goto: net::ERR_NAME_NOT_RESOLVED at https://careers.dnb.com/
-Call log:
-[2m  - navigating to "https://careers.dnb.com/", waiting until "domcontentloaded"[22m
-
-
-  [36/62] Bose Corporation
-  https://www.bose.com/en_us/careers.html
-  Found 4 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 4 below threshold
-
-  [37/62] DISH Network
-  https://careers.dish.com/
-  Found 15 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 15 below threshold
-
-  [38/62] Yahoo
-  https://www.yahooinc.com/careers/
-  Found 2 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 2 below threshold
-
-  [39/62] Indeed Inc
-  https://careers.indeed.com/
-  Found 12 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 12 below threshold
-
-  [40/62] GoDaddy
-  https://careers.godaddy.com/
-  Found 13 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 13 below threshold
-
-  [41/62] Red Hat Inc
-  https://www.redhat.com/en/jobs
-  Found 9 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 9 below threshold
-
-  [42/62] Workday Inc
-  https://www.workday.com/en-us/company/careers.html
-  Found 18 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 18 below threshold
-
-  [43/62] CDK Global LLC
-  https://careers.cdkglobal.com
-  Found 17 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 17 below threshold
-
-  [44/62] Starbucks
-  https://www.starbucks.com/careers
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 24 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 24 below threshold
-
-  [45/62] iHeartMedia
-  https://www.iheartmedia.com/careers
-  ⊘ Skipping — marked as Skip in Google Sheets
-
-  [46/62] NBCUniversal Media LLC
-  https://www.nbcunicareers.com
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  [9/90] Cisco Systems Inc
+  https://jobs.cisco.com/
   Found 28 job link(s) on page
   0 match(es) after scoring (min score: 30)
   -> 0 new | 0 already seen | 28 below threshold
 
-  [47/62] Citizens Financial Group Inc
-  https://jobs.citizensbank.com
-  Found 31 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 31 below threshold
-
-  [48/62] Sony Electronics Inc
-  https://www.sonyjobs.com
-  Found 4 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 4 below threshold
-
-  [49/62] ACE American Insurance Company (Chubb)
-  https://careers.chubb.com
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 1 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 1 below threshold
-
-  [50/62] CBS Interactive (Paramount)
-  https://www.paramount.com/careers
-  Found 9 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 9 below threshold
-
-  [51/62] HTC America Innovation Inc
-  https://careers.htc.com
-  Found 2 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 2 below threshold
-
-  [52/62] Samsung Semiconductor Inc
-  https://semiconductor.samsung.com/us/careers
-  Found 5 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 5 below threshold
-
-  [53/62] Amazon
-  https://www.amazon.jobs/
-  Found 14 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 14 below threshold
-
-  [54/62] Oracle
-  https://www.oracle.com/corporate/careers/
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 1 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 1 below threshold
-
-  [55/62] JPMorgan Chase
-  https://careers.jpmorgan.com/
-  Found 11 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 11 below threshold
-
-  [56/62] Deloitte
-  https://jobs.deloitte.com/
-  Found 8 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 8 below threshold
-
-  [57/62] Accenture
-  https://www.accenture.com/us-en/careers
-  Found 78 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 78 below threshold
-
-  [58/62] Walmart Global Tech
-  https://careers.walmart.com/
-  Found 14 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 14 below threshold
-
-  [59/62] Visa Inc
-  https://careers.visa.com/
-  ⚠  Failed to scrape Visa Inc: page.goto: net::ERR_NAME_NOT_RESOLVED at https://careers.visa.com/
-Call log:
-[2m  - navigating to "https://careers.visa.com/", waiting until "domcontentloaded"[22m
-
-
-  [60/62] HP Inc
-  https://careers.hp.com/
-  ⚠  Failed to scrape HP Inc: page.goto: net::ERR_NAME_NOT_RESOLVED at https://careers.hp.com/
-Call log:
-[2m  - navigating to "https://careers.hp.com/", waiting until "domcontentloaded"[22m
-
-
-  [61/62] Electronic Arts
-  https://careers.ea.com/
-  Found 5 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 5 below threshold
-
-  [62/62] eBay
-  https://careers.ebayinc.com/
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 0 job link(s) on page
-  No job links detected — try checking the URL or page structure
-
-  Syncing 474 job(s) missing from Google Sheets...
-  ✓ Synced 49 job(s) to Google Sheets → Company Portal (1 duplicates skipped)
-  ✓ Synced 50 job(s) to Google Sheets → Company Portal
-  ✓ Synced 50 job(s) to Google Sheets → Company Portal
-  ✓ Synced 50 job(s) to Google Sheets → Company Portal
-  ✓ Synced 50 job(s) to Google Sheets → Company Portal
-  ✓ Synced 50 job(s) to Google Sheets → Company Portal
-  ✓ Synced 50 job(s) to Google Sheets → Company Portal
-  ✓ Synced 50 job(s) to Google Sheets → Company Portal
-  ✓ Synced 50 job(s) to Google Sheets → Company Portal
-  ✓ Synced 24 job(s) to Google Sheets → Company Portal
-
-  6 new job(s) found!
-
-  1. Product Designer II - Consumer @ Instacart [90/100] · Product Designer, Figma, user research
-     United States - Remote
-  2. Product Designer, Core Rider @ Lyft Inc [80/100] · Product Designer, Figma, user research
-     New York, NY
-  3. Product Designer, Core Rider @ Lyft Inc [80/100] · Product Designer, Figma, user research
-     San Francisco, CA
-  4. Product Designer - Rider Partnerships, Loyalty & Rider Pay @ Lyft Inc [85/100] · Product Designer, Figma, Framer
-     New York, NY
-  5. Product Designer - Rider Partnerships, Loyalty & Rider Pay @ Lyft Inc [85/100] · Product Designer, Figma, Framer
-     San Francisco, CA
-  6. Product Designer II India, Uttar Pradesh, Noida Posted 15 days ago @ Microsoft Corporation [40/100] · Product Designer
-
-
-  1547 job(s) are waiting for your review.
-  Run: node index.js --mode=apply
-
-
-  Run: node index.js --mode=apply to review and apply
-
-^CStarting scrape... 
-
-╔══════════════════════════════════════════════════════╗
-║        JOB AUTO-APPLY SYSTEM                         ║
-║        Bhairavi Jangale  |  MS HCI @ ASU             ║
-║        UX · Motion · XR · HCI · Product Design       ║
-╚══════════════════════════════════════════════════════╝
-
-  Running first-time setup...
-
-  ✓ Exists: D:\Job_Auto_Apply\data
-  ✓ Exists: D:\Job_Auto_Apply\output\resumes
-  ✓ Exists: D:\Job_Auto_Apply\output\screenshots
-  ✓ Exists: D:\Job_Auto_Apply\resume
-  ✓ Exists: D:\Job_Auto_Apply\config
-  ✓  Config found: config/profile.json
-  ✓  Config found: config/keywords.json
-  ✓  Config found: config/companies.json (160 company(ies))
-  ⚠  Resume not found at: resume/base_resume.docx
-  Copy your resume file to: D:\Job_Auto_Apply\resume\base_resume.docx
-  ✓  Google Sheets sync configured
-  ✓  Playwright is installed
-  ✓  better-sqlite3 is installed
-  ✓  Database initialized: data/applications.db
-
-  Setup complete!
-
-  Next steps:
-  1. Edit config/profile.json with your details
-  2. Copy your resume to resume/base_resume.docx
-  3. Run: node index.js --mode=session to log into LinkedIn
-  4. Run: node index.js --mode=scrape to find jobs
-
-Running career scraper... 
-
-╔══════════════════════════════════════════════════════╗
-║        JOB AUTO-APPLY SYSTEM                         ║
-║        Bhairavi Jangale  |  MS HCI @ ASU             ║
-║        UX · Motion · XR · HCI · Product Design       ║
-╚══════════════════════════════════════════════════════╝
-
-  Running Job Scraper
-
-  ℹ  Already tracking 1637 job(s) (1571 currently in "new").
-    "new portal jobs" in this run means newly discovered (not already in database).
-  ℹ  Career page scrape: 160 company(ies) to check.
-  ℹ  Checking Google Sheets for already-seen jobs...
-  ℹ  1163 job(s) already in Google Sheets — will be skipped automatically.
-  ℹ  325 company(ies) marked as Skip in Google Sheets — will be excluded.
-
-━━ Phase 1: ATS API (98 companies) ━━
-
-  [1/98] ServiceNow (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [2/98] Figma Inc (Greenhouse)
-  4 matching job(s) found
-  -> 0 new | 4 already seen
-
-  [3/98] Notion Labs Inc (Greenhouse)
-  ⚠  Failed to fetch Notion Labs Inc via API: Greenhouse API error (notionlabs): HTTP 404
-
-  [4/98] Adobe Inc (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [5/98] Lucid Motors (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [6/98] Rivian (Greenhouse)
-  ⊘ Skipping — marked as Skip in Google Sheets
-
-  [7/98] Autodesk Inc (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [8/98] CarGurus Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [9/98] Cisco Systems Inc (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [10/98] Expedia Inc (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [11/98] Instacart (Greenhouse)
-  1 matching job(s) found
-  -> 0 new | 1 already seen
-
-  [12/98] Mastercard (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [13/98] Motorola Solutions (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [14/98] Thomson Reuters (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [15/98] Sprinklr Inc (Lever)
-  ⚠  Failed to fetch Sprinklr Inc via API: Lever API error (sprinklr): HTTP 404
-
-  [16/98] Mapbox Inc (Greenhouse)
-  ⚠  Failed to fetch Mapbox Inc via API: Greenhouse API error (mapbox): HTTP 404
-
-  [17/98] Match Group (Greenhouse)
-  ⚠  Failed to fetch Match Group via API: Greenhouse API error (mtch): HTTP 404
-
-  [18/98] NVIDIA (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [19/98] ServiceTitan Inc (Greenhouse)
-  ⚠  Failed to fetch ServiceTitan Inc via API: Greenhouse API error (servicetitan): HTTP 404
-
-  [20/98] Verily Life Sciences (Lever)
-  ⚠  Failed to fetch Verily Life Sciences via API: Lever API error (verily): HTTP 404
-
-  [21/98] Epic Games Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [22/98] Care.com Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [23/98] Snowflake Inc (Greenhouse)
-  ⚠  Failed to fetch Snowflake Inc via API: Greenhouse API error (snowflake): HTTP 404
-
-  [24/98] Upwork Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [25/98] Flexport Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [26/98] Salesforce Inc (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [27/98] Outreach Corporation (Lever)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [28/98] Grammarly Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [29/98] Dolby Laboratories Inc (Greenhouse)
-  ⚠  Failed to fetch Dolby Laboratories Inc via API: Greenhouse API error (dolby): HTTP 404
-
-  [30/98] Nutanix Inc (Greenhouse)
-  ⚠  Failed to fetch Nutanix Inc via API: Greenhouse API error (nutanix): HTTP 404
-
-  [31/98] New Relic Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [32/98] Stripe Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [33/98] HubSpot Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [34/98] Uber Technologies Inc (Greenhouse)
-  ⚠  Failed to fetch Uber Technologies Inc via API: Greenhouse API error (uber): HTTP 404
-
-  [35/98] Lyft Inc (Greenhouse)
-  4 matching job(s) found
-  -> 0 new | 4 already seen
-
-  [36/98] Zillow Inc (Greenhouse)
-  ⚠  Failed to fetch Zillow Inc via API: Greenhouse API error (zillow): HTTP 404
-
-  [37/98] Waymo LLC (Greenhouse)
-  1 matching job(s) found
-  -> 0 new | 1 already seen
-
-  [38/98] MongoDB Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [39/98] Okta Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [40/98] Dynatrace LLC (Greenhouse)
-  ⚠  Failed to fetch Dynatrace LLC via API: Greenhouse API error (dynatrace): HTTP 404
-
-  [41/98] Workato Inc (Greenhouse)
-  1 matching job(s) found
-  -> 0 new | 1 already seen
-
-  [42/98] Zoox Inc (Greenhouse)
-  ⚠  Failed to fetch Zoox Inc via API: Greenhouse API error (zoox): HTTP 404
-
-  [43/98] Roku Inc (Greenhouse)
-  12 matching job(s) found
-  + UX Researcher, Quantitative Analysis [75/100] • Stamford, Connecticut [Career Page]
-  + UX Researcher, Quantitative Analysis [85/100] • San Jose, California [Career Page]
-  + UX Researcher, Quantitative Analysis [85/100] • Boston, Massachusetts [Career Page]
-  + UX Researcher, Quantitative Analysis [75/100] • Austin, Texas [Career Page]
-  + UX Researcher, Quantitative Analysis [75/100] • Santa Monica, California [Career Page]
-  -> 5 new | 7 already seen
-
-  [44/98] Q2 Software Inc (Greenhouse)
-  ⚠  Failed to fetch Q2 Software Inc via API: Greenhouse API error (q2ebanking): HTTP 404
-
-  [45/98] Chewy Inc (Greenhouse)
-  ⚠  Failed to fetch Chewy Inc via API: Greenhouse API error (chewy): HTTP 404
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-
-  [46/98] SeatGeek Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-
-  [47/98] Zoom Video Communications (Greenhouse)
-  ⚠  Failed to fetch Zoom Video Communications via API: Greenhouse API error (zoom): HTTP 404
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-
-  [48/98] Supernal LLC (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [49/98] Hugging Face Inc (Lever)
-  ⚠  Failed to fetch Hugging Face Inc via API: Lever API error (huggingface): HTTP 404
-
-  [50/98] Fortinet Inc (Greenhouse)
-  ⚠  Failed to fetch Fortinet Inc via API: Greenhouse API error (fortinet): HTTP 404
-
-  [51/98] Magic Leap Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [52/98] Intuit Inc (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [53/98] Pinterest Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [54/98] DocuSign Inc (Greenhouse)
-  ⚠  Failed to fetch DocuSign Inc via API: Greenhouse API error (docusign): HTTP 404
-
-  [55/98] Shopify Inc (Greenhouse)
-  ⚠  Failed to fetch Shopify Inc via API: Greenhouse API error (shopify): HTTP 404
-
-  [56/98] Wayfair LLC (Greenhouse)
-  ⚠  Failed to fetch Wayfair LLC via API: Greenhouse API error (wayfair): HTTP 404
-
-  [57/98] Peloton Interactive Inc (Greenhouse)
-  ⚠  Failed to fetch Peloton Interactive Inc via API: Greenhouse API error (onepeloton): HTTP 404
-
-  [58/98] UiPath Inc (Greenhouse)
-  ⚠  Failed to fetch UiPath Inc via API: Greenhouse API error (uipath): HTTP 404
-
-  [59/98] Qualcomm (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [60/98] General Motors (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [61/98] Airbnb (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [62/98] Atlassian (Greenhouse)
-  ⚠  Failed to fetch Atlassian via API: Greenhouse API error (atlassian): HTTP 404
-
-  [63/98] PayPal (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [64/98] Intel Corporation (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [65/98] Dell Technologies (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [66/98] Palo Alto Networks (Greenhouse)
-  ⚠  Failed to fetch Palo Alto Networks via API: Greenhouse API error (paloaltonetworks): HTTP 404
-
-  [67/98] Datadog (Greenhouse)
-  ⚠  Failed to fetch Datadog via API: Greenhouse API error (datadoghq): HTTP 404
-
-  [68/98] Databricks (Greenhouse)
-  ⊘ Skipping — marked as Skip in Google Sheets
-
-  [69/98] CrowdStrike (Greenhouse)
-  ⊘ Skipping — marked as Skip in Google Sheets
-
-  [70/98] Snap Inc (Greenhouse)
-  ⚠  Failed to fetch Snap Inc via API: Greenhouse API error (snap): HTTP 404
-
-  [71/98] Capital One (Workday)
-  ⊘ Skipping — marked as Skip in Google Sheets
-
-  [72/98] Cloudflare (Greenhouse)
-  ⊘ Skipping — marked as Skip in Google Sheets
-
-  [73/98] Twilio (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [74/98] Spotify (Greenhouse)
-  ⚠  Failed to fetch Spotify via API: Greenhouse API error (spotify): HTTP 404
-
-  [75/98] DoorDash (Greenhouse)
-  ⊘ Skipping — marked as Skip in Google Sheets
-
-  [76/98] Dropbox (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [77/98] Block Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [78/98] Coinbase (Greenhouse)
-  1 matching job(s) found
-  -> 0 new | 1 already seen
-
-  [79/98] Zscaler (Greenhouse)
-  ⊘ Skipping — marked as Skip in Google Sheets
-
-  [80/98] Elastic (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [81/98] Lucid Software (Greenhouse)
-  ⚠  Failed to fetch Lucid Software via API: Greenhouse API error (lucid): HTTP 404
-
-  [82/98] Netflix (Greenhouse)
-  ⚠  Failed to fetch Netflix via API: Greenhouse API error (netflix): HTTP 404
-
-  [83/98] Canva (Greenhouse)
-  ⚠  Failed to fetch Canva via API: Greenhouse API error (canva): HTTP 404
-
-  [84/98] Miro (Greenhouse)
-  ⚠  Failed to fetch Miro via API: Greenhouse API error (mirohq): HTTP 404
-
-  [85/98] Duolingo (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [86/98] The Walt Disney Company (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [87/98] Roblox (Greenhouse)
-  ⊘ Skipping — marked as Skip in Google Sheets
-
-  [88/98] Unity Technologies (Greenhouse)
-  ⚠  Failed to fetch Unity Technologies via API: Greenhouse API error (unity): HTTP 404
-
-  [89/98] Airtable (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [90/98] Intercom (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [91/98] Zendesk (Greenhouse)
-  ⚠  Failed to fetch Zendesk via API: Greenhouse API error (zendesk): HTTP 404
-
-  [92/98] Asana (Greenhouse)
-  2 matching job(s) found
-  -> 0 new | 2 already seen
-
-  [93/98] Etsy (Greenhouse)
-  ⚠  Failed to fetch Etsy via API: Greenhouse API error (etsy): HTTP 404
-
-  [94/98] Robinhood (Greenhouse)
-  ⊘ Skipping — marked as Skip in Google Sheets
-
-  [95/98] Webflow (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [96/98] Riot Games (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [97/98] OpenAI (Greenhouse)
-  ⚠  Failed to fetch OpenAI via API: Greenhouse API error (openai): HTTP 404
-
-  [98/98] Anthropic (Greenhouse)
-  1 matching job(s) found
-  -> 0 new | 1 already seen
-
-━━ Phase 2: Browser scraping (62 companies) ━━
-  ✓ Connected to your local Chrome browser
-    (Using your existing LinkedIn session, extensions and saved passwords)
-
-
-  [1/62] Meta Platforms Inc
-  https://www.metacareers.com/
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 3 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 3 below threshold
-
-  [2/62] Microsoft Corporation
-  https://careers.microsoft.com/
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 25 job link(s) on page
-  4 match(es) after scoring (min score: 30)
-  + Product Designer II Canada, British Columbia, Vancouver Posted 16 days ago [40/100] [Career Page]
-  + Product Designer II India, Uttar Pradesh, Noida Posted 8 days ago [40/100] [Career Page]
-  + Product Designer II India, Karnataka, Bangalore Posted 2 days ago [40/100] [Career Page]
-  -> 3 new | 1 already seen | 21 below threshold
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-
-  [3/62] Google LLC
-  https://careers.google.com/
-  Found 9 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 9 below threshold
-
-  [4/62] Tesla
-  https://www.tesla.com/careers/search/?site=US
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 1 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 1 below threshold
-
-  [5/62] Apple
-  https://jobs.apple.com/en-us/search?location=united-states-USA
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 30 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 30 below threshold
-
-  [6/62] ESRI
+  [10/90] ESRI
   https://www.esri.com/en-us/about/careers
   Found 10 job link(s) on page
   0 match(es) after scoring (min score: 30)
   -> 0 new | 0 already seen | 10 below threshold
 
-  [7/62] Fidelity
-  https://jobs.fidelity.com/
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 27 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 27 below threshold
-
-  [8/62] Ford Motor Company
-  https://corporate.ford.com/careers.html
-  Found 0 job link(s) on page
-  No job links detected — try checking the URL or page structure
-
-  [9/62] Home Depot
-  https://careers.homedepot.com/
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 24 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 24 below threshold
-
-  [10/62] Informatica LLC
-  https://careers.informatica.com/
-  Found 60 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 60 below threshold
-
-  [11/62] IBM
-  https://www.ibm.com/careers
-  Found 19 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 19 below threshold
-
-  [12/62] LinkedIn Corporation
-  https://careers.linkedin.com/
-  Found 32 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 32 below threshold
-
-  [13/62] Logitech Inc
-  https://www.logitech.com/careers
-  Found 1 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 1 below threshold
-
-  [14/62] Medidata Solutions
-  https://www.medidata.com/en/careers/
-  Found 31 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 31 below threshold
-
-  [15/62] MicroStrategy Inc
-  https://careers.microstrategy.com/
-  ⚠  Failed to scrape MicroStrategy Inc: page.goto: net::ERR_NAME_NOT_RESOLVED at https://careers.microstrategy.com/
-Call log:
-[2m  - navigating to "https://careers.microstrategy.com/", waiting until "domcontentloaded"[22m
-
-
-  [16/62] Ivanti
-  https://www.ivanti.com/company/careers
-  Found 9 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 9 below threshold
-
-  [17/62] Moody's Analytics
-  https://careers.moodys.com/
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 23 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 23 below threshold
-
-  [18/62] Planview Inc
-  https://careers.planview.com/
-  Found 10 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 10 below threshold
-
-  [19/62] The MathWorks Inc
-  https://www.mathworks.com/company/jobs.html
-  Found 18 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 18 below threshold
-
-  [20/62] Nielsen
-  https://jobs.nielsen.com/
-  ⚠  Failed to scrape Nielsen: page.goto: net::ERR_CERT_DATE_INVALID at https://jobs.nielsen.com/
-Call log:
-[2m  - navigating to "https://jobs.nielsen.com/", waiting until "domcontentloaded"[22m
-
-
-  [21/62] Prudential
-  https://jobs.prudential.com/
-  Found 0 job link(s) on page
-  No job links detected — try checking the URL or page structure
-
-  [22/62] ThoughtWorks Inc
-  https://www.thoughtworks.com/careers
-  Found 36 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 36 below threshold
-
-  [23/62] Akamai Technologies Inc
-  https://www.akamai.com/careers
-  Found 11 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 11 below threshold
-
-  [24/62] Lenovo
-  https://jobs.lenovo.com/
-  Found 19 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 19 below threshold
-
-  [25/62] Philips
-  https://www.careers.philips.com/
-  ⊘ Skipping — marked as Skip in Google Sheets
-
-  [26/62] PTC Inc
-  https://www.ptc.com/en/careers
-  Found 7 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 7 below threshold
-
-  [27/62] Truist Bank
-  https://careers.truist.com/
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 0 job link(s) on page
-  No job links detected — try checking the URL or page structure
-
-  [28/62] ByteDance Inc
-  https://jobs.bytedance.com/en
-  Found 3 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 3 below threshold
-
-  [29/62] Blizzard Entertainment
-  https://careers.blizzard.com/
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 0 job link(s) on page
-  No job links detected — try checking the URL or page structure
-
-  [30/62] Activision Publishing
-  https://careers.activision.com/
-  Found 12 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 12 below threshold
-
-  [31/62] Splunk Inc
-  https://www.splunk.com/en_us/careers.html
-  Found 19 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 19 below threshold
-
-  [32/62] SAP America Inc
-  https://www.sap.com/about/careers.html
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 25 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 25 below threshold
-
-  [33/62] Siemens Healthineers
-  https://jobs.siemens-healthineers.com/
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 15 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 15 below threshold
-
-  [34/62] Siemens Corporation
-  https://jobs.siemens.com/
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 18 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 18 below threshold
-
-  [35/62] Dun & Bradstreet Inc
-  https://careers.dnb.com/
-  ⚠  Failed to scrape Dun & Bradstreet Inc: page.goto: net::ERR_NAME_NOT_RESOLVED at https://careers.dnb.com/
-Call log:
-[2m  - navigating to "https://careers.dnb.com/", waiting until "domcontentloaded"[22m
-
-
-  [36/62] Bose Corporation
-  https://www.bose.com/en_us/careers.html
-  Found 4 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 4 below threshold
-
-  [37/62] DISH Network
-  https://careers.dish.com/
-  Found 15 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 15 below threshold
-
-  [38/62] Yahoo
-  https://www.yahooinc.com/careers/
-  Found 2 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 2 below threshold
-
-  [39/62] Indeed Inc
-  https://careers.indeed.com/
-  Found 2 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 2 below threshold
-
-  [40/62] GoDaddy
-  https://careers.godaddy.com/
-  Found 13 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 13 below threshold
-
-  [41/62] Red Hat Inc
-  https://www.redhat.com/en/jobs
-  Found 9 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 9 below threshold
-
-  [42/62] Workday Inc
-  https://www.workday.com/en-us/company/careers.html
-  Found 18 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 18 below threshold
-
-  [43/62] CDK Global LLC
-  https://careers.cdkglobal.com
-  Found 17 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 17 below threshold
-
-  [44/62] Starbucks
-  https://www.starbucks.com/careers
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 24 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 24 below threshold
-
-  [45/62] iHeartMedia
-  https://www.iheartmedia.com/careers
-  ⊘ Skipping — marked as Skip in Google Sheets
-
-  [46/62] NBCUniversal Media LLC
-  https://www.nbcunicareers.com
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 0 job link(s) on page
-  No job links detected — try checking the URL or page structure
-
-  [47/62] Citizens Financial Group Inc
-  https://jobs.citizensbank.com
-  Found 31 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 31 below threshold
-
-  [48/62] Sony Electronics Inc
-  https://www.sonyjobs.com
-  Found 4 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 4 below threshold
-
-  [49/62] ACE American Insurance Company (Chubb)
-  https://careers.chubb.com
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 1 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 1 below threshold
-
-  [50/62] CBS Interactive (Paramount)
-  https://www.paramount.com/careers
-  Found 9 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 9 below threshold
-
-  [51/62] HTC America Innovation Inc
-  https://careers.htc.com
-  Found 2 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 2 below threshold
-
-  [52/62] Samsung Semiconductor Inc
-  https://semiconductor.samsung.com/us/careers
-  Found 5 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 5 below threshold
-
-  [53/62] Amazon
-  https://www.amazon.jobs/
-  Found 14 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 14 below threshold
-
-  [54/62] Oracle
-  https://www.oracle.com/corporate/careers/
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 1 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 1 below threshold
-
-  [55/62] JPMorgan Chase
-  https://careers.jpmorgan.com/
-  Found 11 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 11 below threshold
-
-  [56/62] Deloitte
-  https://jobs.deloitte.com/
-  Found 8 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 8 below threshold
-
-  [57/62] Accenture
-  https://www.accenture.com/us-en/careers
-  Found 78 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 78 below threshold
-
-  [58/62] Walmart Global Tech
-  https://careers.walmart.com/
-  Found 14 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 14 below threshold
-
-  [59/62] Visa Inc
-  https://careers.visa.com/
-  ⚠  Failed to scrape Visa Inc: page.goto: net::ERR_NAME_NOT_RESOLVED at https://careers.visa.com/
-Call log:
-[2m  - navigating to "https://careers.visa.com/", waiting until "domcontentloaded"[22m
-
-
-  [60/62] HP Inc
-  https://careers.hp.com/
-  ⚠  Failed to scrape HP Inc: page.goto: net::ERR_NAME_NOT_RESOLVED at https://careers.hp.com/
-Call log:
-[2m  - navigating to "https://careers.hp.com/", waiting until "domcontentloaded"[22m
-
-
-  [61/62] Electronic Arts
-  https://careers.ea.com/
-  Found 5 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 5 below threshold
-
-  [62/62] eBay
-  https://careers.ebayinc.com/
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 0 job link(s) on page
-  No job links detected — try checking the URL or page structure
-
-  Syncing 482 job(s) missing from Google Sheets...
-  ✓ Synced 43 job(s) to Google Sheets → Company Portal (7 duplicates skipped)
-  ✓ Synced 50 job(s) to Google Sheets → Company Portal
-  ✓ Synced 50 job(s) to Google Sheets → Company Portal
-  ✓ Synced 50 job(s) to Google Sheets → Company Portal
-  ✓ Synced 50 job(s) to Google Sheets → Company Portal
-  ✓ Synced 50 job(s) to Google Sheets → Company Portal
-  ✓ Synced 50 job(s) to Google Sheets → Company Portal
-  ✓ Synced 50 job(s) to Google Sheets → Company Portal
-  ✓ Synced 50 job(s) to Google Sheets → Company Portal
-  ✓ Synced 31 job(s) to Google Sheets → Company Portal
-  ✓ Synced 1 job(s) to Google Sheets → LinkedIn Jobs
-
-  13 new job(s) found!
-
-  1. Product Designer II - Consumer @ Instacart [90/100] · Product Designer, Figma, user research
-     United States - Remote
-  2. Product Designer, Core Rider @ Lyft Inc [80/100] · Product Designer, Figma, user research
-     San Francisco, CA
-  3. Product Designer, Core Rider @ Lyft Inc [80/100] · Product Designer, Figma, user research
-     New York, NY
-  4. Product Designer - Rider Partnerships, Loyalty & Rider Pay @ Lyft Inc [85/100] · Product Designer, Figma, Framer
-     San Francisco, CA
-  5. Product Designer - Rider Partnerships, Loyalty & Rider Pay @ Lyft Inc [85/100] · Product Designer, Figma, Framer
-     New York, NY
-  6. UX Researcher, Quantitative Analysis @ Roku Inc [75/100] · UX Researcher, user research, cross-functional
-     Stamford, Connecticut
-  7. UX Researcher, Quantitative Analysis @ Roku Inc [85/100] · UX Researcher, user research, cross-functional
-     San Jose, California
-  8. UX Researcher, Quantitative Analysis @ Roku Inc [85/100] · UX Researcher, user research, cross-functional
-     Boston, Massachusetts
-  9. UX Researcher, Quantitative Analysis @ Roku Inc [75/100] · UX Researcher, user research, cross-functional
-     Austin, Texas
-  10. UX Researcher, Quantitative Analysis @ Roku Inc [75/100] · UX Researcher, user research, cross-functional
-     Santa Monica, California
-  11. Product Designer II Canada, British Columbia, Vancouver Posted 16 days ago @ Microsoft Corporation [40/100] · Product Designer
-  12. Product Designer II India, Uttar Pradesh, Noida Posted 8 days ago @ Microsoft Corporation [40/100] · Product Designer
-  13. Product Designer II India, Karnataka, Bangalore Posted 2 days ago @ Microsoft Corporation [40/100] · Product Designer
-
-
-  1579 job(s) are waiting for your review.
-  Run: node index.js --mode=apply
-
-
-  Run: node index.js --mode=apply to review and apply
-
-Running LinkedIn scraper... 
-
-╔══════════════════════════════════════════════════════╗
-║        JOB AUTO-APPLY SYSTEM                         ║
-║        Bhairavi Jangale  |  MS HCI @ ASU             ║
-║        UX · Motion · XR · HCI · Product Design       ║
-╚══════════════════════════════════════════════════════╝
-
-  Running Job Scraper
-
-  ℹ  Already tracking 1645 job(s) (1579 currently in "new").
-    "new portal jobs" in this run means newly discovered (not already in database).
-  ℹ  Starting LinkedIn scrape (3 search terms)...
-  ℹ  Easy Apply jobs are EXCLUDED — only company portal jobs will be saved.
-  ℹ  1645 job(s) already in Google Sheets — will be skipped.
-  ℹ  326 company(ies) marked as Skip — will be excluded.
-  ✓ Connected to your local Chrome browser
-    (Using your existing LinkedIn session, extensions and saved passwords)
-
-
-  ERROR: Scraper error
-  page.goto: net::ERR_ABORTED; maybe frame was detached?
-Call log:
-[2m  - navigating to "https://www.linkedin.com/feed/", waiting until "domcontentloaded"[22m
-
-
-  No new matching jobs found this run.
-
-  1579 job(s) are waiting for your review.
-  Run: node index.js --mode=apply
-
-  ℹ  No newly discovered jobs this run. You still have 1579 job(s) ready to apply.
-
-  Run: node index.js --mode=apply to review and apply
-
-^CStarting scrape... 
-
-╔══════════════════════════════════════════════════════╗
-║        JOB AUTO-APPLY SYSTEM                         ║
-║        Bhairavi Jangale  |  MS HCI @ ASU             ║
-║        UX · Motion · XR · HCI · Product Design       ║
-╚══════════════════════════════════════════════════════╝
-
-  Running first-time setup...
-
-  ✓ Exists: D:\Job_Auto_Apply\data
-  ✓ Exists: D:\Job_Auto_Apply\output\resumes
-  ✓ Exists: D:\Job_Auto_Apply\output\screenshots
-  ✓ Exists: D:\Job_Auto_Apply\resume
-  ✓ Exists: D:\Job_Auto_Apply\config
-  ✓  Config found: config/profile.json
-  ✓  Config found: config/keywords.json
-  ✓  Config found: config/companies.json (158 company(ies))
-  ⚠  Resume not found at: resume/base_resume.docx
-  Copy your resume file to: D:\Job_Auto_Apply\resume\base_resume.docx
-  ✓  Google Sheets sync configured
-  ✓  Playwright is installed
-  ✓  better-sqlite3 is installed
-  ✓  Database initialized: data/applications.db
-
-  Setup complete!
-
-  Next steps:
-  1. Edit config/profile.json with your details
-  2. Copy your resume to resume/base_resume.docx
-  3. Run: node index.js --mode=session to log into LinkedIn
-  4. Run: node index.js --mode=scrape to find jobs
-
-Running career scraper... 
-
-╔══════════════════════════════════════════════════════╗
-║        JOB AUTO-APPLY SYSTEM                         ║
-║        Bhairavi Jangale  |  MS HCI @ ASU             ║
-║        UX · Motion · XR · HCI · Product Design       ║
-╚══════════════════════════════════════════════════════╝
-
-  Running Job Scraper
-
-  ℹ  Already tracking 1645 job(s) (1579 currently in "new").
-    "new portal jobs" in this run means newly discovered (not already in database).
-  ℹ  Career page scrape: 158 company(ies) to check.
-  ℹ  Checking Google Sheets for already-seen jobs...
-  ℹ  1645 job(s) already in Google Sheets — will be skipped automatically.
-  ℹ  327 company(ies) marked as Skip in Google Sheets — will be excluded.
-
-━━ Phase 1: ATS API (84 companies) ━━
-
-  [1/84] Figma Inc (Greenhouse)
-  4 matching job(s) found
-  -> 0 new | 4 already seen
-
-  [2/84] Notion Labs Inc (Greenhouse)
-  ⚠  Failed to fetch Notion Labs Inc via API: Greenhouse API error (notionlabs): HTTP 404
-
-  [3/84] Lucid Motors (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [4/84] Rivian (Greenhouse)
-  ⊘ Skipping — marked as Skip in Google Sheets
-
-  [5/84] CarGurus Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [6/84] Instacart (Greenhouse)
-  1 matching job(s) found
-  -> 0 new | 1 already seen
-
-  [7/84] Mastercard (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [8/84] Thomson Reuters (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [9/84] Sprinklr Inc (Lever)
-  ⚠  Failed to fetch Sprinklr Inc via API: Lever API error (sprinklr): HTTP 404
-
-  [10/84] Mapbox Inc (Greenhouse)
-  ⚠  Failed to fetch Mapbox Inc via API: Greenhouse API error (mapbox): HTTP 404
-
-  [11/84] Match Group (Greenhouse)
-  ⚠  Failed to fetch Match Group via API: Greenhouse API error (mtch): HTTP 404
-
-  [12/84] NVIDIA (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [13/84] ServiceTitan Inc (Greenhouse)
-  ⚠  Failed to fetch ServiceTitan Inc via API: Greenhouse API error (servicetitan): HTTP 404
-
-  [14/84] Verily Life Sciences (Lever)
-  ⚠  Failed to fetch Verily Life Sciences via API: Lever API error (verily): HTTP 404
-
-  [15/84] Epic Games Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [16/84] Care.com Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [17/84] Snowflake Inc (Greenhouse)
-  ⚠  Failed to fetch Snowflake Inc via API: Greenhouse API error (snowflake): HTTP 404
-
-  [18/84] Upwork Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [19/84] Flexport Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [20/84] Outreach Corporation (Lever)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [21/84] Grammarly Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [22/84] Dolby Laboratories Inc (Greenhouse)
-  ⚠  Failed to fetch Dolby Laboratories Inc via API: Greenhouse API error (dolby): HTTP 404
-
-  [23/84] Nutanix Inc (Greenhouse)
-  ⚠  Failed to fetch Nutanix Inc via API: Greenhouse API error (nutanix): HTTP 404
-
-  [24/84] New Relic Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [25/84] Stripe Inc (Greenhouse)
-  3 matching job(s) found
-  + Product Designer [75/100] • US / Canada [Career Page]
-  + Product Designer, Growth Pricing [85/100] • UK / US [Career Page]
-  + UX Researcher, Support [85/100] • US, Canada [Career Page]
-  -> 3 new | 0 already seen
-
-  [26/84] HubSpot Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [27/84] Uber Technologies Inc (Greenhouse)
-  ⚠  Failed to fetch Uber Technologies Inc via API: Greenhouse API error (uber): HTTP 404
-
-  [28/84] Lyft Inc (Greenhouse)
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-  4 matching job(s) found
-  -> 0 new | 4 already seen
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-
-  [29/84] Zillow Inc (Greenhouse)
-  ⚠  Failed to fetch Zillow Inc via API: Greenhouse API error (zillow): HTTP 404
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-
-  [30/84] Waymo LLC (Greenhouse)
-  1 matching job(s) found
-  -> 0 new | 1 already seen
-
-  [31/84] MongoDB Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [32/84] Okta Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [33/84] Dynatrace LLC (Greenhouse)
-  ⚠  Failed to fetch Dynatrace LLC via API: Greenhouse API error (dynatrace): HTTP 404
-
-  [34/84] Workato Inc (Greenhouse)
-  1 matching job(s) found
-  -> 0 new | 1 already seen
-
-  [35/84] Zoox Inc (Greenhouse)
-  ⚠  Failed to fetch Zoox Inc via API: Greenhouse API error (zoox): HTTP 404
-
-  [36/84] Roku Inc (Greenhouse)
-  12 matching job(s) found
-  -> 0 new | 12 already seen
-
-  [37/84] Q2 Software Inc (Greenhouse)
-  ⚠  Failed to fetch Q2 Software Inc via API: Greenhouse API error (q2ebanking): HTTP 404
-
-  [38/84] Chewy Inc (Greenhouse)
-  ⚠  Failed to fetch Chewy Inc via API: Greenhouse API error (chewy): HTTP 404
-
-  [39/84] SeatGeek Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [40/84] Zoom Video Communications (Greenhouse)
-  ⚠  Failed to fetch Zoom Video Communications via API: Greenhouse API error (zoom): HTTP 404
-
-  [41/84] Supernal LLC (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [42/84] Hugging Face Inc (Lever)
-  ⚠  Failed to fetch Hugging Face Inc via API: Lever API error (huggingface): HTTP 404
-
-  [43/84] Fortinet Inc (Greenhouse)
-  ⚠  Failed to fetch Fortinet Inc via API: Greenhouse API error (fortinet): HTTP 404
-
-  [44/84] Magic Leap Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [45/84] Pinterest Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [46/84] DocuSign Inc (Greenhouse)
-  ⚠  Failed to fetch DocuSign Inc via API: Greenhouse API error (docusign): HTTP 404
-
-  [47/84] Shopify Inc (Greenhouse)
-  ⚠  Failed to fetch Shopify Inc via API: Greenhouse API error (shopify): HTTP 404
-
-  [48/84] Wayfair LLC (Greenhouse)
-  ⚠  Failed to fetch Wayfair LLC via API: Greenhouse API error (wayfair): HTTP 404
-
-  [49/84] Peloton Interactive Inc (Greenhouse)
-  ⚠  Failed to fetch Peloton Interactive Inc via API: Greenhouse API error (onepeloton): HTTP 404
-
-  [50/84] UiPath Inc (Greenhouse)
-  ⚠  Failed to fetch UiPath Inc via API: Greenhouse API error (uipath): HTTP 404
-
-  [51/84] Airbnb (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [52/84] Atlassian (Greenhouse)
-  ⚠  Failed to fetch Atlassian via API: Greenhouse API error (atlassian): HTTP 404
-
-  [53/84] Intel Corporation (Workday)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [54/84] Palo Alto Networks (Greenhouse)
-  ⚠  Failed to fetch Palo Alto Networks via API: Greenhouse API error (paloaltonetworks): HTTP 404
-
-  [55/84] Datadog (Greenhouse)
-  ⚠  Failed to fetch Datadog via API: Greenhouse API error (datadoghq): HTTP 404
-
-  [56/84] Databricks (Greenhouse)
-  ⊘ Skipping — marked as Skip in Google Sheets
-
-  [57/84] CrowdStrike (Greenhouse)
-  ⊘ Skipping — marked as Skip in Google Sheets
-
-  [58/84] Snap Inc (Greenhouse)
-  ⚠  Failed to fetch Snap Inc via API: Greenhouse API error (snap): HTTP 404
-
-  [59/84] Cloudflare (Greenhouse)
-  ⊘ Skipping — marked as Skip in Google Sheets
-
-  [60/84] Twilio (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [61/84] Spotify (Greenhouse)
-  ⚠  Failed to fetch Spotify via API: Greenhouse API error (spotify): HTTP 404
-
-  [62/84] DoorDash (Greenhouse)
-  ⊘ Skipping — marked as Skip in Google Sheets
-
-  [63/84] Dropbox (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [64/84] Block Inc (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [65/84] Coinbase (Greenhouse)
-  1 matching job(s) found
-  -> 0 new | 1 already seen
-
-  [66/84] Zscaler (Greenhouse)
-  ⊘ Skipping — marked as Skip in Google Sheets
-
-  [67/84] Elastic (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [68/84] Lucid Software (Greenhouse)
-  ⚠  Failed to fetch Lucid Software via API: Greenhouse API error (lucid): HTTP 404
-
-  [69/84] Netflix (Greenhouse)
-  ⚠  Failed to fetch Netflix via API: Greenhouse API error (netflix): HTTP 404
-
-  [70/84] Canva (Greenhouse)
-  ⚠  Failed to fetch Canva via API: Greenhouse API error (canva): HTTP 404
-
-  [71/84] Miro (Greenhouse)
-  ⚠  Failed to fetch Miro via API: Greenhouse API error (mirohq): HTTP 404
-
-  [72/84] Duolingo (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [73/84] Roblox (Greenhouse)
-  ⊘ Skipping — marked as Skip in Google Sheets
-
-  [74/84] Unity Technologies (Greenhouse)
-  ⚠  Failed to fetch Unity Technologies via API: Greenhouse API error (unity): HTTP 404
-
-  [75/84] Airtable (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [76/84] Intercom (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [77/84] Zendesk (Greenhouse)
-  ⚠  Failed to fetch Zendesk via API: Greenhouse API error (zendesk): HTTP 404
-
-  [78/84] Asana (Greenhouse)
-  2 matching job(s) found
-  -> 0 new | 2 already seen
-
-  [79/84] Etsy (Greenhouse)
-  ⚠  Failed to fetch Etsy via API: Greenhouse API error (etsy): HTTP 404
-
-  [80/84] Robinhood (Greenhouse)
-  ⊘ Skipping — marked as Skip in Google Sheets
-
-  [81/84] Webflow (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [82/84] Riot Games (Greenhouse)
-  0 matching job(s) found
-  -> 0 new | 0 already seen
-
-  [83/84] OpenAI (Greenhouse)
-  ⚠  Failed to fetch OpenAI via API: Greenhouse API error (openai): HTTP 404
-
-  [84/84] Anthropic (Greenhouse)
-  1 matching job(s) found
-  -> 0 new | 1 already seen
-
-━━ Phase 2: Browser scraping (74 companies) ━━
-  ✓ Connected to your local Chrome browser
-    (Using your existing LinkedIn session, extensions and saved passwords)
-
-
-  [1/74] Meta Platforms Inc
-  https://www.metacareers.com/
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 3 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 3 below threshold
-
-  [2/74] Microsoft Corporation
-  https://careers.microsoft.com/
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 34 job link(s) on page
-  5 match(es) after scoring (min score: 30)
-  + Product Designer II India, Uttar Pradesh, Noida Posted 16 days ago [40/100] [Career Page]
-  -> 1 new | 4 already seen | 29 below threshold
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-
-  [3/74] Google LLC
-  https://careers.google.com/
-  Found 9 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 9 below threshold
-
-  [4/74] ServiceNow
-  https://careers.servicenow.com/jobs/
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 39 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 39 below threshold
-
-  [5/74] Adobe Inc
-  https://careers.adobe.com/
-  Found 29 job link(s) on page
-  2 match(es) after scoring (min score: 30)
-  + Product Designer, Content Authenticity [40/100] • Location: New York, New York, United States of America [Career Page]
-  -> 1 new | 1 already seen | 27 below threshold
-  ✓ Synced 1 job(s) to Google Sheets → Company Portal
-
-  [6/74] Tesla
-  https://www.tesla.com/careers/search/?site=US
-  Found 0 job link(s) on page
-  No job links detected — try checking the URL or page structure
-
-  [7/74] Apple
-  https://jobs.apple.com/en-us/search?location=united-states-USA
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
-  Found 14 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 14 below threshold
-
-  [8/74] Autodesk Inc
-  https://www.autodesk.com/careers
-  Found 7 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 7 below threshold
-
-  [9/74] Cisco Systems Inc
-  https://jobs.cisco.com/
-  Found 24 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 24 below threshold
-
-  [10/74] ESRI
-  https://www.esri.com/en-us/about/careers
-  Found 10 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 10 below threshold
-
-  [11/74] Expedia Inc
+  [11/90] Expedia Inc
   https://www.expediagroup.com/careers/
   Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
   Found 26 job link(s) on page
   0 match(es) after scoring (min score: 30)
   -> 0 new | 0 already seen | 26 below threshold
 
-  [12/74] Fidelity
+  [12/90] Fidelity
   https://jobs.fidelity.com/
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
   Found 27 job link(s) on page
   0 match(es) after scoring (min score: 30)
   -> 0 new | 0 already seen | 27 below threshold
 
-  [13/74] Ford Motor Company
+  [13/90] Ford Motor Company
   https://corporate.ford.com/careers.html
-  Found 0 job link(s) on page
-  No job links detected — try checking the URL or page structure
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 8 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 8 below threshold
 
-  [14/74] Home Depot
+  [14/90] Home Depot
   https://careers.homedepot.com/
   Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
   Found 24 job link(s) on page
   0 match(es) after scoring (min score: 30)
   -> 0 new | 0 already seen | 24 below threshold
 
-  [15/74] Informatica LLC
+  [15/90] Informatica LLC
   https://careers.informatica.com/
-  Found 45 job link(s) on page
-  0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 45 below threshold
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 60 job link(s) on page
+  1 match(es) after scoring (min score: 30)
+  -> 0 new | 1 already seen | 59 below threshold
 
-  [16/74] IBM
+  [16/90] IBM
   https://www.ibm.com/careers
   Found 19 job link(s) on page
   0 match(es) after scoring (min score: 30)
   -> 0 new | 0 already seen | 19 below threshold
 
-  [17/74] LinkedIn Corporation
+  [17/90] LinkedIn Corporation
   https://careers.linkedin.com/
   Found 32 job link(s) on page
   0 match(es) after scoring (min score: 30)
   -> 0 new | 0 already seen | 32 below threshold
 
-  [18/74] Logitech Inc
+  [18/90] Logitech Inc
   https://www.logitech.com/careers
   Found 1 job link(s) on page
   0 match(es) after scoring (min score: 30)
   -> 0 new | 0 already seen | 1 below threshold
 
-  [19/74] Medidata Solutions
+  [19/90] Medidata Solutions
   https://www.medidata.com/en/careers/
-  Found 31 job link(s) on page
+  Found 32 job link(s) on page
   0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 31 below threshold
+  -> 0 new | 0 already seen | 32 below threshold
 
-  [20/74] MicroStrategy Inc
+  [20/90] MicroStrategy Inc
   https://www.microstrategy.com/en/company/careers
-  Found 1 job link(s) on page
+  Found 5 job link(s) on page
   0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 1 below threshold
+  -> 0 new | 0 already seen | 5 below threshold
 
-  [21/74] Ivanti
+  [21/90] Ivanti
   https://www.ivanti.com/company/careers
   Found 9 job link(s) on page
   0 match(es) after scoring (min score: 30)
   -> 0 new | 0 already seen | 9 below threshold
 
-  [22/74] Moody's Analytics
+  [22/90] Moody's Analytics
   https://careers.moodys.com/
-  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
   Found 23 job link(s) on page
   0 match(es) after scoring (min score: 30)
   -> 0 new | 0 already seen | 23 below threshold
 
-  [23/74] Motorola Solutions
+  [23/90] Motorola Solutions
   https://www.motorolasolutions.com/en_us/about/careers.html
-  Found 3 job link(s) on page
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 5 job link(s) on page
   0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 3 below threshold
+  -> 0 new | 0 already seen | 5 below threshold
 
-  [24/74] Planview Inc
+  [24/90] Planview Inc
   https://careers.planview.com/
-  Found 10 job link(s) on page
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 11 job link(s) on page
   0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 10 below threshold
+  -> 0 new | 0 already seen | 11 below threshold
 
-  [25/74] The MathWorks Inc
+  [25/90] The MathWorks Inc
   https://www.mathworks.com/company/jobs.html
   Found 18 job link(s) on page
   0 match(es) after scoring (min score: 30)
   -> 0 new | 0 already seen | 18 below threshold
 
-  [26/74] Prudential
+  [26/90] Prudential
   https://jobs.prudential.com/
   Found 0 job link(s) on page
   No job links detected — try checking the URL or page structure
 
-  [27/74] ThoughtWorks Inc
+  [27/90] ThoughtWorks Inc
   https://www.thoughtworks.com/careers
-  Found 37 job link(s) on page
+  Found 35 job link(s) on page
   0 match(es) after scoring (min score: 30)
-  -> 0 new | 0 already seen | 37 below threshold
+  -> 0 new | 0 already seen | 35 below threshold
 
-  [28/74] Akamai Technologies Inc
+  [28/90] Akamai Technologies Inc
   https://www.akamai.com/careers
   Found 11 job link(s) on page
   0 match(es) after scoring (min score: 30)
   -> 0 new | 0 already seen | 11 below threshold
 
-  [29/74] Lenovo
+  [29/90] Lenovo
   https://jobs.lenovo.com/
-  ⚠  Failed to scrape Lenovo: page.evaluate: Target page, context or browser has been closed
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 19 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 19 below threshold
 
-  [30/74] Philips
+  [30/90] Philips
   https://www.careers.philips.com/
   ⊘ Skipping — marked as Skip in Google Sheets
 
-  [31/74] PTC Inc
+  [31/90] PTC Inc
   https://www.ptc.com/en/careers
-  ⚠  Failed to scrape PTC Inc: page.goto: Target page, context or browser has been closed
+  Found 7 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 7 below threshold
 
-  [32/74] Truist Bank
+  [32/90] Truist Bank
   https://careers.truist.com/
-  ⚠  Failed to scrape Truist Bank: page.goto: Target page, context or browser has been closed
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 0 job link(s) on page
+  No job links detected — try checking the URL or page structure
 
-  [33/74] ByteDance Inc
+  [33/90] ByteDance Inc
   https://jobs.bytedance.com/en
-  ⚠  Failed to scrape ByteDance Inc: page.goto: Target page, context or browser has been closed
+  Found 3 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 3 below threshold
 
-  [34/74] Blizzard Entertainment
+  [34/90] Blizzard Entertainment
   https://careers.blizzard.com/
-  ⚠  Failed to scrape Blizzard Entertainment: page.goto: Target page, context or browser has been closed
+  Found 32 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 32 below threshold
 
-  [35/74] Activision Publishing
+  [35/90] Activision Publishing
   https://careers.activision.com/
-  ⚠  Failed to scrape Activision Publishing: page.goto: Target page, context or browser has been closed
+  Found 13 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 13 below threshold
 
-  [36/74] Splunk Inc
+  [36/90] Splunk Inc
   https://www.splunk.com/en_us/careers.html
-  ⚠  Failed to scrape Splunk Inc: page.goto: Target page, context or browser has been closed
+  Found 19 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 19 below threshold
 
-  [37/74] Salesforce Inc
+  [37/90] Salesforce Inc
   https://careers.salesforce.com/
-  ⚠  Failed to scrape Salesforce Inc: page.goto: Target page, context or browser has been closed
+  Found 15 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 15 below threshold
 
-  [38/74] SAP America Inc
+  [38/90] SAP America Inc
   https://www.sap.com/about/careers.html
-  ⚠  Failed to scrape SAP America Inc: page.goto: Target page, context or browser has been closed
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 25 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 25 below threshold
 
-  [39/74] Siemens Healthineers
+  [39/90] Siemens Healthineers
   https://jobs.siemens-healthineers.com/
-  ⚠  Failed to scrape Siemens Healthineers: page.goto: Target page, context or browser has been closed
+  Found 15 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 15 below threshold
 
-  [40/74] Siemens Corporation
+  [40/90] Siemens Corporation
   https://jobs.siemens.com/
-  ⚠  Failed to scrape Siemens Corporation: page.goto: Target page, context or browser has been closed
+  Found 18 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 18 below threshold
 
-  [41/74] Bose Corporation
+  [41/90] Bose Corporation
   https://www.bose.com/en_us/careers.html
-  ⚠  Failed to scrape Bose Corporation: page.goto: Target page, context or browser has been closed
+  Found 4 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 4 below threshold
 
-  [42/74] DISH Network
+  [42/90] DISH Network
   https://careers.dish.com/
-  ⚠  Failed to scrape DISH Network: page.goto: Target page, context or browser has been closed
+  Found 15 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 15 below threshold
 
-  [43/74] Yahoo
+  [43/90] Yahoo
   https://www.yahooinc.com/careers/
-  ⚠  Failed to scrape Yahoo: page.goto: Target page, context or browser has been closed
+  Found 2 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 2 below threshold
 
-  [44/74] Indeed Inc
+  [44/90] Indeed Inc
   https://careers.indeed.com/
-  ⚠  Failed to scrape Indeed Inc: page.goto: Target page, context or browser has been closed
+  Found 2 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 2 below threshold
 
-  [45/74] GoDaddy
+  [45/90] GoDaddy
   https://careers.godaddy.com/
-  ⚠  Failed to scrape GoDaddy: page.goto: Target page, context or browser has been closed
+  Found 13 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 13 below threshold
 
-  [46/74] Red Hat Inc
+  [46/90] Red Hat Inc
   https://www.redhat.com/en/jobs
-  ⚠  Failed to scrape Red Hat Inc: page.goto: Target page, context or browser has been closed
+  Found 9 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 9 below threshold
 
-  [47/74] Workday Inc
+  [47/90] Workday Inc
   https://www.workday.com/en-us/company/careers.html
-  ⚠  Failed to scrape Workday Inc: page.goto: Target page, context or browser has been closed
+  Found 18 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 18 below threshold
 
-  [48/74] CDK Global LLC
+  [48/90] CDK Global LLC
   https://careers.cdkglobal.com
-  ⚠  Failed to scrape CDK Global LLC: page.goto: Target page, context or browser has been closed
+  Found 17 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 17 below threshold
 
-  [49/74] Starbucks
+  [49/90] Starbucks
   https://www.starbucks.com/careers
-  ⚠  Failed to scrape Starbucks: page.goto: Target page, context or browser has been closed
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 24 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 24 below threshold
 
-  [50/74] iHeartMedia
+  [50/90] iHeartMedia
   https://www.iheartmedia.com/careers
   ⊘ Skipping — marked as Skip in Google Sheets
 
-  [51/74] NBCUniversal Media LLC
+  [51/90] NBCUniversal Media LLC
   https://www.nbcunicareers.com
-  ⚠  Failed to scrape NBCUniversal Media LLC: page.goto: Target page, context or browser has been closed
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 0 job link(s) on page
+  No job links detected — try checking the URL or page structure
 
-  [52/74] Citizens Financial Group Inc
+  [52/90] Citizens Financial Group Inc
   https://jobs.citizensbank.com
-  ⚠  Failed to scrape Citizens Financial Group Inc: page.goto: Target page, context or browser has been closed
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 43 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 43 below threshold
 
-  [53/74] Sony Electronics Inc
+  [53/90] Sony Electronics Inc
   https://www.sonyjobs.com
-  ⚠  Failed to scrape Sony Electronics Inc: page.goto: Target page, context or browser has been closed
+  Found 4 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 4 below threshold
 
-  [54/74] ACE American Insurance Company (Chubb)
+  [54/90] ACE American Insurance Company (Chubb)
   https://careers.chubb.com
-  ⚠  Failed to scrape ACE American Insurance Company (Chubb): page.goto: Target page, context or browser has been closed
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 1 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 1 below threshold
 
-  [55/74] CBS Interactive (Paramount)
+  [55/90] CBS Interactive (Paramount)
   https://www.paramount.com/careers
-  ⚠  Failed to scrape CBS Interactive (Paramount): page.goto: Target page, context or browser has been closed
+  Found 9 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 9 below threshold
 
-  [56/74] HTC America Innovation Inc
+  [56/90] HTC America Innovation Inc
   https://careers.htc.com
-  ⚠  Failed to scrape HTC America Innovation Inc: page.goto: Target page, context or browser has been closed
+  Found 2 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 2 below threshold
 
-  [57/74] Intuit Inc
+  [57/90] Intuit Inc
   https://jobs.intuit.com
-  ⚠  Failed to scrape Intuit Inc: page.goto: Target page, context or browser has been closed
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 42 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 42 below threshold
 
-  [58/74] Samsung Semiconductor Inc
+  [58/90] Samsung Semiconductor Inc
   https://semiconductor.samsung.com/us/careers
-  ⚠  Failed to scrape Samsung Semiconductor Inc: page.goto: Target page, context or browser has been closed
+  Found 5 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 5 below threshold
 
-  [59/74] Amazon
+  [59/90] Amazon
   https://www.amazon.jobs/
-  ⚠  Failed to scrape Amazon: page.goto: Target page, context or browser has been closed
+  Found 14 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 14 below threshold
 
-  [60/74] Oracle
+  [60/90] Oracle
   https://www.oracle.com/corporate/careers/
-  ⚠  Failed to scrape Oracle: page.goto: Target page, context or browser has been closed
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 1 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 1 below threshold
 
-  [61/74] Qualcomm
+  [61/90] Qualcomm
   https://www.qualcomm.com/company/careers
-  ⚠  Failed to scrape Qualcomm: page.goto: Target page, context or browser has been closed
+  Found 7 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 7 below threshold
 
-  [62/74] General Motors
+  [62/90] General Motors
   https://search-careers.gm.com/
-  ⚠  Failed to scrape General Motors: page.goto: Target page, context or browser has been closed
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 21 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 21 below threshold
 
-  [63/74] JPMorgan Chase
+  [63/90] JPMorgan Chase
   https://careers.jpmorgan.com/
-  ⚠  Failed to scrape JPMorgan Chase: page.goto: Target page, context or browser has been closed
+  Found 11 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 11 below threshold
 
-  [64/74] Deloitte
+  [64/90] Deloitte
   https://jobs.deloitte.com/
-  ⚠  Failed to scrape Deloitte: page.goto: Target page, context or browser has been closed
+  Found 8 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 8 below threshold
 
-  [65/74] Accenture
+  [65/90] Accenture
   https://www.accenture.com/us-en/careers
-  ⚠  Failed to scrape Accenture: page.goto: Target page, context or browser has been closed
+  Found 78 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 78 below threshold
 
-  [66/74] PayPal
+  [66/90] PayPal
   https://careers.pypl.com/
-  ⚠  Failed to scrape PayPal: page.goto: Target page, context or browser has been closed
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 30 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 30 below threshold
 
-  [67/74] Dell Technologies
+  [67/90] Dell Technologies
   https://jobs.dell.com/
-  ⚠  Failed to scrape Dell Technologies: page.goto: Target page, context or browser has been closed
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 39 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 39 below threshold
 
-  [68/74] Capital One
+  [68/90] Capital One
   https://www.capitalonecareers.com/
   ⊘ Skipping — marked as Skip in Google Sheets
 
-  [69/74] Walmart Global Tech
+  [69/90] Walmart Global Tech
   https://careers.walmart.com/
-  ⚠  Failed to scrape Walmart Global Tech: page.goto: Target page, context or browser has been closed
+  Found 14 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 14 below threshold
 
-  [70/74] Visa Inc
+  [70/90] Visa Inc
   https://careers.visa.com/
-  ⚠  Failed to scrape Visa Inc: page.goto: Target page, context or browser has been closed
+  ⚠  Failed to scrape Visa Inc: page.goto: net::ERR_NAME_NOT_RESOLVED at https://careers.visa.com/
+Call log:
+[2m  - navigating to "https://careers.visa.com/", waiting until "domcontentloaded"[22m
 
-  [71/74] HP Inc
+
+  [71/90] HP Inc
   https://careers.hp.com/
-  ⚠  Failed to scrape HP Inc: page.goto: Target page, context or browser has been closed
+  ⚠  Failed to scrape HP Inc: page.goto: net::ERR_NAME_NOT_RESOLVED at https://careers.hp.com/
+Call log:
+[2m  - navigating to "https://careers.hp.com/", waiting until "domcontentloaded"[22m
 
-  [72/74] The Walt Disney Company
+
+  [72/90] The Walt Disney Company
   https://jobs.disneycareers.com/
-  ⚠  Failed to scrape The Walt Disney Company: page.goto: Target page, context or browser has been closed
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 68 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 68 below threshold
 
-  [73/74] Electronic Arts
+  [73/90] Electronic Arts
   https://careers.ea.com/
-  ⚠  Failed to scrape Electronic Arts: page.goto: Target page, context or browser has been closed
+  Found 5 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 5 below threshold
 
-  [74/74] eBay
+  [74/90] eBay
   https://careers.ebayinc.com/
-  ⚠  Failed to scrape eBay: page.goto: Target page, context or browser has been closed
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 0 job link(s) on page
+  No job links detected — try checking the URL or page structure
 
-  Syncing 5 job(s) missing from Google Sheets...
-  ✓ Synced 5 job(s) to Google Sheets → Company Portal (5 duplicates skipped)
+  [75/90] Apex Systems
+  https://www.apexsystems.com/careers
+  ⊘ Skipping — marked as Skip in Google Sheets
 
-  5 new job(s) found!
+  [76/90] Cerner
+  https://careers.cerner.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 1 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 1 below threshold
 
-  1. Product Designer @ Stripe Inc [75/100] · Product Designer, user-centered design, cross-functional
-     US / Canada
-  2. Product Designer, Growth Pricing @ Stripe Inc [85/100] · Product Designer, Principle, user research
-     UK / US
-  3. UX Researcher, Support @ Stripe Inc [85/100] · UX Researcher, user research, service design
-     US, Canada
-  4. Product Designer II India, Uttar Pradesh, Noida Posted 16 days ago @ Microsoft Corporation [40/100] · Product Designer
-  5. Product Designer, Content Authenticity @ Adobe Inc [40/100] · Product Designer
-     Location: New York, New York, United States of America
+  [77/90] Allscripts
+  https://careers.veradigm.com/
+  ⚠  Failed to scrape Allscripts: page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://careers.veradigm.com/
+Call log:
+[2m  - navigating to "https://careers.veradigm.com/", waiting until "domcontentloaded"[22m
 
 
-  1584 job(s) are waiting for your review.
+  [78/90] Medtronic
+  https://jobs.medtronic.com/
+  ⚠  Failed to scrape Medtronic: page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://jobs.medtronic.com/
+Call log:
+[2m  - navigating to "https://jobs.medtronic.com/", waiting until "domcontentloaded"[22m
+
+
+  [79/90] Change Healthcare
+  https://careers.changehealthcare.com/
+  Found 0 job link(s) on page
+  No job links detected — try checking the URL or page structure
+
+  [80/90] Hims & Hers
+  https://www.forhims.com/careers
+  Found 2 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 2 below threshold
+
+  [81/90] ResMed
+  https://careers.resmed.com/
+  Found 26 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 26 below threshold
+
+  [82/90] Guardant Health
+  https://guardanthealth.com/careers/
+  Found 2 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 2 below threshold
+
+  [83/90] Slalom
+  https://www.slalom.com/careers
+  Found 17 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 17 below threshold
+
+  [84/90] EPAM Systems
+  https://www.epam.com/careers
+  Found 0 job link(s) on page
+  No job links detected — try checking the URL or page structure
+
+  [85/90] Capgemini
+  https://www.capgemini.com/careers/
+  Found 20 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 20 below threshold
+
+  [86/90] Cognizant
+  https://careers.cognizant.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 39 job link(s) on page
+  1 match(es) after scoring (min score: 30)
+  + UX/UI Designer [40/100] [Career Page]
+  -> 1 new | 0 already seen | 38 below threshold
+  ✓ Synced 1 job(s) to Google Sheets → Company Portal
+
+  [87/90] LTIMindtree
+  https://www.ltimindtree.com/careers/
+  Found 2 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 2 below threshold
+
+  [88/90] Infosys
+  https://www.infosys.com/careers/
+  Found 13 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 13 below threshold
+
+  [89/90] Wipro
+  https://careers.wipro.com/
+  Searched for: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""
+  Found 25 job link(s) on page
+  4 match(es) after scoring (min score: 30)
+  -> 0 new | 4 already seen | 21 below threshold
+
+  [90/90] HCL Technologies
+  https://www.hcltech.com/careers
+  Found 26 job link(s) on page
+  0 match(es) after scoring (min score: 30)
+  -> 0 new | 0 already seen | 26 below threshold
+
+  Syncing 7 job(s) missing from Google Sheets...
+  ✓ Synced 4 job(s) to Google Sheets → Company Portal (4 duplicates skipped)
+  ✓ Synced 3 job(s) to Google Sheets → LinkedIn Jobs
+
+  4 new job(s) found!
+
+  1. Product Designer Menlo Park, CA +1 locations ⋅ Design & User Experience ⋅ Design Multiple Locations Design & User Experience Design @ Meta Platforms Inc [50/100] · Product Designer
+     Product Designer Menlo Park, CA
+  2. Product Designer II Ireland, Dublin, Dublin Posted a day ago @ Microsoft Corporation [40/100] · Product Designer
+  3. Product Designer II Canada, British Columbia, Vancouver Posted a month ago @ Microsoft Corporation [40/100] · Product Designer
+  4. UX/UI Designer @ Cognizant [40/100] · UI Designer
+
+
+  1851 job(s) are waiting for your review.
   Run: node index.js --mode=apply
 
 
@@ -2576,28 +970,108 @@ Running LinkedIn scraper...
 
   Running Job Scraper
 
-  ℹ  Already tracking 1650 job(s) (1584 currently in "new").
+  ℹ  Already tracking 1917 job(s) (1851 currently in "new").
     "new portal jobs" in this run means newly discovered (not already in database).
   ℹ  Starting LinkedIn scrape (3 search terms)...
   ℹ  Easy Apply jobs are EXCLUDED — only company portal jobs will be saved.
-  ℹ  1650 job(s) already in Google Sheets — will be skipped.
-  ℹ  328 company(ies) marked as Skip — will be excluded.
-  ⚠ Local Chrome debug port not detected. Trying to start it automatically...
-    (This uses launch-chrome.js and keeps your normal profile/extensions)
+  ℹ  1917 job(s) already in Google Sheets — will be skipped.
+  ℹ  371 company(ies) marked as Skip — will be excluded.
+  ✓ Connected to your local Chrome browser
+    (Using your existing LinkedIn session, extensions and saved passwords)
+
+  ✓  LinkedIn session valid. Starting job search...
+  ℹ  Searching: ""UI/UX Designer" OR "User Experience Designer" OR "Product Designer" OR "Interaction Designer" OR "UX Interaction Designer" OR "UX Researcher" OR "User Experience Researcher""...
+     Found 22 cards on page 1
+     Found 22 cards on page 2
+     Found 22 cards on page 3
+     Found 18 cards on page 4
+  ⚠  No job cards found on page — LinkedIn may have changed layout
+     No job cards found on page 5 — stopping this term
+     → 0 new portal jobs | 10 already seen | 5 Easy Apply skipped | 3 already applied | 37 skipped companies | 0 filtered out | 29 below score threshold
+  ℹ  Waiting 45s before next search...
+  ℹ  Searching: ""User Experience Product Designer" OR "UX Designer For Web" OR "UX Designer For VR" OR "Human Computer Interaction Designer" OR "UX Designer" OR "UI Designer" OR "UI Product Designer""...
+     Found 22 cards on page 1
+     Found 19 cards on page 2
+  ⚠  No job cards found on page — LinkedIn may have changed layout
+     No job cards found on page 3 — stopping this term
+     → 0 new portal jobs | 7 already seen | 2 Easy Apply skipped | 1 already applied | 22 skipped companies | 0 filtered out | 9 below score threshold
+  ℹ  Waiting 39s before next search...
+  ℹ  Searching: ""UI/UX Design Intern" OR "User Experience Design Intern" OR "Product Design Intern" OR "Interaction Design Intern" OR "UX Research Intern" OR "UX Design Intern" OR "UI Design Intern" OR "UI Product Design Intern" OR "UX Design Internship""...
+     Found 3 cards on page 1
+  ⚠  No job cards found on page — LinkedIn may have changed layout
+     No job cards found on page 2 — stopping this term
+     → 0 new portal jobs | 0 already seen | 0 Easy Apply skipped | 0 already applied | 3 skipped companies | 0 filtered out | 0 below score threshold
+  No new matching jobs found this run.
+
+  1851 job(s) are waiting for your review.
+  Run: node index.js --mode=apply
+
+  ℹ  No newly discovered jobs this run. You still have 1851 job(s) ready to apply.
+
+  Run: node index.js --mode=apply to review and apply
+
+All scraping complete. 
+Starting scrape... 
+
+╔══════════════════════════════════════════════════════╗
+║        JOB AUTO-APPLY SYSTEM                         ║
+║        Bhairavi Jangale  |  MS HCI @ ASU             ║
+║        UX · Motion · XR · HCI · Product Design       ║
+╚══════════════════════════════════════════════════════╝
+
+  Running first-time setup...
+
+  ✓ Exists: D:\Job_Auto_Apply\data
+  ✓ Exists: D:\Job_Auto_Apply\output\resumes
+  ✓ Exists: D:\Job_Auto_Apply\output\screenshots
+  ✓ Exists: D:\Job_Auto_Apply\resume
+  ✓ Exists: D:\Job_Auto_Apply\config
+  ✓  Config found: config/profile.json
+  ✓  Config found: config/keywords.json
+  ✓  Config found: config/companies.json (183 company(ies))
+  ⚠  Resume not found at: resume/base_resume.docx
+  Copy your resume file to: D:\Job_Auto_Apply\resume\base_resume.docx
+  ✓  Google Sheets sync configured
+  ✓  Playwright is installed
+  ✓  better-sqlite3 is installed
+
+  ERROR: Database init failed
+  The module '\\?\D:\Job_Auto_Apply\node_modules\better-sqlite3\build\Release\better_sqlite3.node'
+was compiled against a different Node.js version using
+NODE_MODULE_VERSION 123. This version of Node.js requires
+NODE_MODULE_VERSION 137. Please try re-compiling or re-installing
+the module (for instance, using `npm rebuild` or `npm install`).
+
+Running career scraper... 
+
+╔══════════════════════════════════════════════════════╗
+║        JOB AUTO-APPLY SYSTEM                         ║
+║        Bhairavi Jangale  |  MS HCI @ ASU             ║
+║        UX · Motion · XR · HCI · Product Design       ║
+╚══════════════════════════════════════════════════════╝
+
+  Running Job Scraper
 
 
-  ============================================================
-   Launching YOUR Chrome with Automation Mode
-  ============================================================
+  Fatal error: The module '\\?\D:\Job_Auto_Apply\node_modules\better-sqlite3\build\Release\better_sqlite3.node'
+was compiled against a different Node.js version using
+NODE_MODULE_VERSION 123. This version of Node.js requires
+NODE_MODULE_VERSION 137. Please try re-compiling or re-installing
+the module (for instance, using `npm rebuild` or `npm install`).
+Running LinkedIn scraper... 
 
-  Chrome is already in debug mode. You are ready!
+╔══════════════════════════════════════════════════════╗
+║        JOB AUTO-APPLY SYSTEM                         ║
+║        Bhairavi Jangale  |  MS HCI @ ASU             ║
+║        UX · Motion · XR · HCI · Product Design       ║
+╚══════════════════════════════════════════════════════╝
 
-  Run in VS Code terminal:
-    node index.js --mode=scrape
-    node index.js --mode=apply
-
-  ✗  Local Chrome is required but not available on port 9222. Run launch-chrome.bat (or node launch-chrome.js) first, then re-run this command. Reason: LinkedIn scraping must use your real Chrome profile (passwords/extensions/autofill).
+  Running Job Scraper
 
 
-  Fatal error: Local Chrome is required but not available on port 9222. Run launch-chrome.bat (or node launch-chrome.js) first, then re-run this command. Reason: LinkedIn scraping must use your real Chrome profile (passwords/extensions/autofill).
+  Fatal error: The module '\\?\D:\Job_Auto_Apply\node_modules\better-sqlite3\build\Release\better_sqlite3.node'
+was compiled against a different Node.js version using
+NODE_MODULE_VERSION 123. This version of Node.js requires
+NODE_MODULE_VERSION 137. Please try re-compiling or re-installing
+the module (for instance, using `npm rebuild` or `npm install`).
 All scraping complete. 
